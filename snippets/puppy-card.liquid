@@ -1,14 +1,15 @@
 {% doc %}
   Renders a puppy product card with image, title, breed, sex, age, price, and availability status.
+  Borderless PuppySpot-style card: rounded photo directly on the page background, details below.
+  Reserved / placed puppies get a crisp top ribbon above a strongly faded photo (Option C).
   Used in homepage grid, collection pages, and product carousels.
 
   @param {object} product - The product to display
-  @param {boolean} [show_cta=true] - Whether to show the CTA button
+  @param {boolean} [show_cta=true] - Deprecated: the per-card CTA button was removed (whole card is the link)
   @param {boolean} [link_entire_card=true] - Whether to wrap the entire card in a link
 
   @example
   {% render 'puppy-card', product: product %}
-  {% render 'puppy-card', product: product, show_cta: false %}
   {% render 'puppy-card', product: product, link_entire_card: false %}
 {% enddoc %}
 
@@ -29,6 +30,7 @@
   {%- assign weeks = blank -%}
   {%- assign ready_to_go_home = false -%}
   {%- assign age_days = blank -%}
+  {%- assign ready_date = blank -%}
   {%- if dob_val != blank -%}
     {%- assign dob_ts = dob_val | date: '%s' | plus: 0 -%}
     {%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
@@ -39,73 +41,86 @@
     {%- if age_days >= 56 -%}
       {%- assign ready_to_go_home = true -%}
     {%- endif -%}
+    {%- comment -%} Ready-by date = birthdate + 8 weeks (4,838,400 seconds), e.g. "Jan 10". {%- endcomment -%}
+    {%- assign ready_ts = dob_ts | plus: 4838400 -%}
+    {%- assign ready_month = ready_ts | date: '%b' -%}
+    {%- assign ready_day = ready_ts | date: '%d' | plus: 0 -%}
+    {%- capture ready_date -%}{{ ready_month }} {{ ready_day }}{%- endcapture -%}
+  {%- endif -%}
+
+  {%- comment -%} Status: reserved | sold | available (same logic as the previous badges). {%- endcomment -%}
+  {%- assign pru_tags = p.tags | join: "|" | downcase | prepend: "|" | append: "|" -%}
+  {%- assign card_status = 'available' -%}
+  {%- if availability_val == 'Reserved' or availability_val == 'Deposit' or pru_tags contains "|reserved|" or pru_tags contains "|pending|" or pru_tags contains "|deposit|" -%}
+    {%- assign card_status = 'reserved' -%}
+  {%- elsif availability_val == 'Sold' or availability_val == 'Sold, but Show' or pru_tags contains "|sold|" or pru_tags contains "|adopted|" or p.available == false -%}
+    {%- assign card_status = 'sold' -%}
   {%- endif -%}
 
   {%- assign wrap_link = link_entire_card | default: true -%}
-  {%- assign show_cta_btn = show_cta | default: true -%}
 
   {%- capture card_inner -%}
     <div
-      class="pru-puppy-card puppy-card"
+      class="pru-puppy-card puppy-card{% if card_status != 'available' %} pru-puppy-card--{{ card_status }}{% endif %}"
       data-sex="{{ sex | escape }}"
       data-travel="{% if weeks != blank and weeks < 8 %}false{% else %}true{% endif %}"
       data-ready-to-go-home="{% if ready_to_go_home %}true{% else %}false{% endif %}"
       data-age-days="{{ age_days }}"
+      data-status="{{ card_status }}"
     >
       <div class="pru-puppy-card__media">
-        {%- if hero -%}
-          <img
-            src="{{ hero | image_url: width: 640 }}"
-            alt="{{ hero.alt | default: p.title | escape }}"
-            loading="lazy"
-            width="640"
-            height="640"
-            class="pru-puppy-card__img"
-          >
-        {%- else -%}
-          <div class="pru-breed-card__placeholder" aria-hidden="true">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="7" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><path d="M12 11c-3 0-5 2.5-5 5 0 1.7 1.3 3 3 3h4c1.7 0 3-1.3 3-3 0-2.5-2-5-5-5Z"/>
-            </svg>
-          </div>
+        {%- if card_status == 'reserved' -%}
+          <span class="pru-puppy-card__ribbon pru-puppy-card__ribbon--reserved">Reserved</span>
+        {%- elsif card_status == 'sold' -%}
+          <span class="pru-puppy-card__ribbon pru-puppy-card__ribbon--sold">I Found My New Home!</span>
         {%- endif -%}
 
-        {%- assign pru_tags = p.tags | join: "|" | downcase | prepend: "|" | append: "|" -%}
-        {%- if availability_val == 'Reserved' or availability_val == 'Deposit' or pru_tags contains "|reserved|" or pru_tags contains "|pending|" or pru_tags contains "|deposit|" -%}
-          <span class="pru-puppy-card__badge pru-puppy-card__badge--reserved">Reserved</span>
-        {%- elsif availability_val == 'Sold' or availability_val == 'Sold, but Show' or pru_tags contains "|sold|" or pru_tags contains "|adopted|" or p.available == false -%}
-          <span class="pru-puppy-card__badge pru-puppy-card__badge--sold">I Found My New Home!</span>
-        {%- endif -%}
+        <div class="pru-puppy-card__photo">
+          {%- if hero -%}
+            <img
+              src="{{ hero | image_url: width: 640 }}"
+              alt="{{ hero.alt | default: p.title | escape }}"
+              loading="lazy"
+              width="640"
+              height="640"
+              class="pru-puppy-card__img"
+            >
+          {%- else -%}
+            <div class="pru-breed-card__placeholder" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="7" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><path d="M12 11c-3 0-5 2.5-5 5 0 1.7 1.3 3 3 3h4c1.7 0 3-1.3 3-3 0-2.5-2-5-5-5Z"/>
+              </svg>
+            </div>
+          {%- endif -%}
+        </div>
       </div>
 
       <div class="pru-puppy-card__body">
-        <div class="pru-puppy-card__top">
-          <h3 class="pru-puppy-card__name">{{ p.title | escape }}</h3>
-          {%- if p.price > 0 and availability_val != 'Sold' and availability_val != 'Sold, but Show' -%}
-            <span class="pru-puppy-card__price">{{ p.price | money_without_trailing_zeros }}</span>
-          {%- endif -%}
-        </div>
-
         {%- if breed -%}
           <div class="pru-puppy-card__breed">{{ breed.title | escape }}</div>
         {%- endif -%}
 
-        <div class="pru-puppy-card__meta">
-          {%- if sex != blank -%}
-            <span class="pru-puppy-card__pill">{{ sex | escape }}</span>
-          {%- endif -%}
-          {%- if availability_val != 'Sold' and availability_val != 'Sold, but Show' and weeks != blank and weeks >= 0 -%}
-            <span class="pru-puppy-card__pill">{{ weeks }} {% if weeks == 1 %}week{% else %}weeks{% endif %} old</span>
+        <div class="pru-puppy-card__top">
+          <h3 class="pru-puppy-card__name">{{ p.title | escape }}</h3>
+          {%- if card_status != 'sold' and p.price > 0 and availability_val != 'Sold' and availability_val != 'Sold, but Show' -%}
+            <span class="pru-puppy-card__price">{{ p.price | money_without_trailing_zeros }}</span>
           {%- endif -%}
         </div>
 
-        {%- if show_cta_btn -%}
-          <div class="pru-puppy-card__cta">
-            Meet {{ p.title | escape }}
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
-            </svg>
+        {%- if sex != blank or weeks != blank and weeks >= 0 -%}
+          <div class="pru-puppy-card__meta">
+            {%- if sex != blank -%}{{ sex | escape }}{%- endif -%}
+            {%- if sex != blank and weeks != blank and weeks >= 0 %} &middot; {% endif -%}
+            {%- if weeks != blank and weeks >= 0 -%}{{ weeks }} {% if weeks == 1 %}week{% else %}weeks{% endif %} old{%- endif -%}
           </div>
+        {%- endif -%}
+
+        {%- if card_status == 'available' -%}
+          {%- if ready_to_go_home -%}
+            <div class="pru-puppy-card__ready">Ready to go home</div>
+          {%- elsif ready_date != blank -%}
+            <div class="pru-puppy-card__ready">Ready by {{ ready_date }}</div>
+          {%- endif -%}
         {%- endif -%}
       </div>
     </div>

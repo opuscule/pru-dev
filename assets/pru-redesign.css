@@ -2186,3 +2186,204 @@ h1, h2, h3, h4, h5, h6,
   color: #4B5563;
   margin-bottom: 1.25rem;
 }
+
+/* ==========================================================================
+   SB-18: Borderless PuppySpot-style puppy card + Option C (top ribbon + faded photo)
+   ========================================================================== */
+.pru-puppy-card {
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.pru-puppy-card-link:hover .pru-puppy-card,
+.pru-puppy-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.pru-puppy-card__media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(32, 68, 98, 0.08);
+  background-color: #F6F3EC;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pru-puppy-card__ribbon {
+  display: block;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  text-align: center;
+  color: #FFFFFF;
+  font-family: var(--font-body-copy, "Plus Jakarta Sans", sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pru-puppy-card__ribbon--reserved {
+  background-color: #204462;
+}
+
+.pru-puppy-card__ribbon--sold {
+  background-color: #EE6A5C;
+}
+
+.pru-puppy-card__photo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.pru-puppy-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+.pru-puppy-card-link:hover .pru-puppy-card__media,
+.pru-puppy-card:hover .pru-puppy-card__media {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(32, 68, 98, 0.14);
+}
+
+.pru-puppy-card-link:hover .pru-puppy-card__img,
+.pru-puppy-card:hover .pru-puppy-card__img {
+  transform: scale(1.04);
+}
+
+.pru-puppy-card__body {
+  padding: 0.7rem 0.15rem 0.25rem;
+  gap: 0;
+}
+
+.pru-puppy-card__breed {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4B5563;
+  line-height: 1.3;
+  margin: 0 0 0.1rem;
+}
+
+.pru-puppy-card__top {
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.pru-puppy-card__name {
+  font-family: var(--font-display, "Amatic SC", "Bradley Hand", cursive);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.05;
+  color: #1F2937;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pru-puppy-card__price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #204462;
+  white-space: nowrap;
+}
+
+.pru-puppy-card__meta {
+  display: block;
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #4B5563;
+  line-height: 1.4;
+}
+
+.pru-puppy-card__ready {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2B5F88;
+  line-height: 1.4;
+}
+
+/* Option C: reserved / placed puppies — strongly faded photo, muted text, crisp ribbon */
+.pru-puppy-card--reserved .pru-puppy-card__media,
+.pru-puppy-card--sold .pru-puppy-card__media {
+  background-color: #F6F3EC;
+}
+
+.pru-puppy-card--reserved .pru-puppy-card__img,
+.pru-puppy-card--sold .pru-puppy-card__img,
+.pru-puppy-card--reserved .pru-breed-card__placeholder,
+.pru-puppy-card--sold .pru-breed-card__placeholder {
+  opacity: 0.42;
+  filter: saturate(0.45);
+}
+
+.pru-puppy-card-link:hover .pru-puppy-card--reserved .pru-puppy-card__img,
+.pru-puppy-card-link:hover .pru-puppy-card--sold .pru-puppy-card__img,
+.pru-puppy-card--reserved:hover .pru-puppy-card__img,
+.pru-puppy-card--sold:hover .pru-puppy-card__img {
+  transform: none;
+  opacity: 0.52;
+}
+
+.pru-puppy-card-link:hover .pru-puppy-card--reserved .pru-puppy-card__media,
+.pru-puppy-card-link:hover .pru-puppy-card--sold .pru-puppy-card__media,
+.pru-puppy-card--reserved:hover .pru-puppy-card__media,
+.pru-puppy-card--sold:hover .pru-puppy-card__media {
+  transform: none;
+  box-shadow: 0 3px 12px rgba(32, 68, 98, 0.08);
+}
+
+.pru-puppy-card--reserved .pru-puppy-card__body,
+.pru-puppy-card--sold .pru-puppy-card__body {
+  opacity: 0.65;
+}
+
+.pru-puppy-card--reserved .pru-puppy-card__ribbon,
+.pru-puppy-card--sold .pru-puppy-card__ribbon {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .pru-puppy-card__ribbon {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    padding: 0.38rem 0.4rem;
+  }
+  .pru-puppy-card__name {
+    font-size: 1.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pru-puppy-card__media,
+  .pru-puppy-card__img {
+    transition: none;
+  }
+}
