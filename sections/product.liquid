@@ -188,11 +188,18 @@
             "url": "{{ shop.url }}{{ product.url }}"
         },
         "additionalProperty": [
-            {%- if product.collections.first -%}
+            {%- assign pru_breed = nil -%}
+            {%- for pru_c in product.collections -%}
+                {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
+                    {%- assign pru_breed = pru_c -%}
+                    {%- break -%}
+                {%- endif -%}
+            {%- endfor -%}
+            {%- if pru_breed -%}
             {
                 "@type": "PropertyValue",
                 "name": "Breed",
-                "value": {{ product.collections.first.title | json }}
+                "value": {{ pru_breed.title | json }}
             },
             {%- endif -%}
             {%- if product.metafields.custom.sex.value -%}
@@ -306,8 +313,8 @@
                         <p>Meet&hellip;</p>
                         <h1 class="mt-0 text-8xl leading-[1.2]">{{ product.title }}</h1>
                         <p style="line-height:1.6;">
-                            Take home {{ product.title }}, an adorable {{ product.collections.first.title }} puppy, or any of the other
-                            <a href="{{ product.collections.first.url }}" class="text-primary">{{ product.collections.first.title }}</a>
+                            Take home {{ product.title }}, an adorable {{ pru_breed.title }} puppy, or any of the other
+                            <a href="{{ pru_breed.url }}" class="text-primary">{{ pru_breed.title }}</a>
                             puppies. Puppys R Us works closely with responsible dog breeders to offer healthy designer &amp; purebred puppies for sale to loving homes.
                         </p>
 
@@ -573,13 +580,6 @@
 
                                         btnFull.addEventListener('click', function() { updateUI(false); });
                                         btnDeposit.addEventListener('click', function() { updateUI(true); });
-
-                                        /* DEBUG: type showDepo() in browser console to reveal the hidden Depo widget */
-                                        window.showDepo = function() {
-                                            var w = document.querySelector('.depo-po-container');
-                                            if (w) { w.style.cssText = 'position:static!important;width:auto!important;height:auto!important;overflow:visible!important;left:auto!important;border:3px solid red;padding:10px;margin:10px 0;'; }
-                                            else { console.log('Depo widget not found'); }
-                                        };
                                     });
                                 })();
                             </script>
@@ -860,7 +860,13 @@
 
 {% render 'wave-separator' %}
 
-{% assign current_collection = product.collections.first %}
+{%- assign current_collection = nil -%}
+{%- for pru_c in product.collections -%}
+    {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
+        {%- assign current_collection = pru_c -%}
+        {%- break -%}
+    {%- endif -%}
+{%- endfor -%}
 
 {% if current_collection and current_collection.products_count > 1 %}
     <div class="bg-bg-extralight pt-12 pb-[200px] mb-[-200px]">

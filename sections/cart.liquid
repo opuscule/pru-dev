@@ -191,8 +191,15 @@
                             </div>
                           </div>
                           
+                          {%- assign cart_item_breed = nil -%}
+                          {%- for pru_c in item.product.collections -%}
+                              {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
+                                  {%- assign cart_item_breed = pru_c -%}
+                                  {%- break -%}
+                              {%- endif -%}
+                          {%- endfor -%}
                           <div class="text-lg font-medium text-body-copy mb-3">
-                            {{ item.product.collections.first.title }}
+                            {{ cart_item_breed.title }}
                           </div>
 
                           {% comment %} Calculate age in weeks {% endcomment %}
@@ -412,7 +419,7 @@
                         <div class="mt-1 text-sm text-body-copy">
                           I have read and agree to the Puppys R Us
                           <a
-                            href="https://puppysrusdev.myshopify.com/pages/health-guarantee"
+                            href="/pages/health-guarantee"
                             class="text-primary no-underline hover:underline"
                             onclick="event.stopPropagation();"
                             >Health Guarantee</a
@@ -432,7 +439,7 @@
                         <div class="text-sm mt-1 text-body-copy">
                           I confirm I am 18+ and agree to the Puppys R Us
                           <a
-                            href="https://puppysrusdev.myshopify.com/pages/terms-of-service"
+                            href="/pages/terms-of-service"
                             class="text-primary no-underline hover:underline"
                             onclick="event.stopPropagation();"
                             >Terms & Conditions</a

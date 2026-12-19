@@ -1,39 +1,53 @@
-/** Critical CSS for the theme. This file is included on every page. */
+/** Critical CSS for the Puppys R Us "Classic Warm Trust" theme. Included on every page. */
 * {
   box-sizing: border-box;
   margin: 0;
 }
 
 :root {
-  --color-primary: oklch(0.68 0.17 28.69);
-  --card-primary: #bb3c2e;
-  --color-primary-hover: oklch(0.69 0.16 28.69);
-  --color-secondary: oklch(0.7057 0.158 124.46);
-  --color-body-copy: oklch(0.4764 0 0);
-  --color-bg-light: oklch(0.9391 0.0204 94.53);
-  --color-bg-extralight: oklch(0.9815 0.0067 97.35);
-  --color-bg-card: oklch(0.9 0.02 93.55);
-  --color-white: oklch(0.99 0 0);
-  --color-black: oklch(0.2 0 0);
-  --font-titles: "Amatic SC",sans-serif;
-  --font-body-copy: "Open Sans",sans-serif;
-  --width-container-content: 1280px;
+  /* Classic Warm Trust — Brand Palette */
+  --color-navy: #102A43;
+  --color-trust-blue: #1D4E89;
+  --color-trust-blue-hover: #163C6B;
+  --color-sky-soft: #EAF3FA;
+  --color-sky-tint: #D6E8F7;
+  --color-cream: #FAF7F2;
+  --color-white: #FFFFFF;
+  --color-border: #D9E2EC;
+  --color-amber: #D97706;
+  --color-text-heading: #102A43;
+  --color-text-body: #334E68;
+  --color-text-muted: #627D98;
+
+  /* Mapped legacy theme tokens so inner pages inherit the Classic Warm Trust palette */
+  --color-primary: #1D4E89;
+  --card-primary: #102A43;
+  --color-primary-hover: #163C6B;
+  --color-secondary: #102A43;
+  --color-body-copy: #334E68;
+  --color-bg-light: #EAF3FA;
+  --color-bg-extralight: #FAF7F2;
+  --color-bg-card: #FFFFFF;
+  --color-black: #102A43;
+  --font-titles: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body-copy: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-body-copy);
+  --width-container-content: 1240px;
 }
 
-/* Inline critical font (Amatic SC 700 Latin subset) */
-@font-face {
-  font-family: 'Amatic SC';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('amatic-sc-700.woff2') format('woff2');
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100svh;
   font-family: var(--font-body-copy);
-  color: var(--color-body-copy);
+  color: var(--color-text-body);
+  background-color: var(--color-cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
@@ -54,17 +68,17 @@ input,
 textarea,
 select {
   font: inherit;
-  border-radius: var(--style-border-radius-inputs);
+  border-radius: var(--style-border-radius-inputs, 0.5rem);
 }
 
 select {
-  background-color: var(--color-background);
-  color: currentcolor;
+  background-color: var(--color-white);
+  color: var(--color-text-heading);
 }
 
 dialog {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  background-color: var(--color-white);
+  color: var(--color-text-heading);
 }
 
 p {
@@ -72,6 +86,7 @@ p {
   font-family: var(--font-body-copy);
   overflow-wrap: break-word;
 }
+
 h1,
 h2,
 h3,
@@ -80,6 +95,8 @@ h5,
 h6 {
   overflow-wrap: break-word;
   font-family: var(--font-titles);
+  color: var(--color-text-heading);
+  letter-spacing: -0.015em;
 }
 
 p:empty {

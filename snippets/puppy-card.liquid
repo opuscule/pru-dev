@@ -1,100 +1,118 @@
 {% doc %}
-    Renders a puppy product card with image, title, breed, sex, age and availability status.
-  Used in collection pages and product carousels.
+  Renders a puppy product card with image, title, breed, sex, age, price, and availability status.
+  Used in homepage grid, collection pages, and product carousels.
 
-    @param {object} product - The product to display
+  @param {object} product - The product to display
+  @param {boolean} [show_cta=true] - Whether to show the CTA button
+  @param {boolean} [link_entire_card=true] - Whether to wrap the entire card in a link
 
-    @param {boolean} [show_cta=true] - Whether to show the CTA button
-    @param {boolean} [link_entire_card=true] - Whether to wrap the entire card in a link
-
-    @example
-    {% render 'puppy-card', product: product %}
+  @example
+  {% render 'puppy-card', product: product %}
   {% render 'puppy-card', product: product, show_cta: false %}
   {% render 'puppy-card', product: product, link_entire_card: false %}
 {% enddoc %}
 
 {%- assign p = product -%}
 {%- if p != blank -%}
-    {%- assign hero = p.featured_image | default: p.images.first -%}
-    {%- assign breed = p.collections.first -%}
-    {%- assign sex = p.metafields.custom.sex.value | default: p.metafields.custom.sex -%}
-
-    {%- assign dob_val = p.metafields.custom.dob.value | default: p.metafields.custom.dob -%}
-    {%- if dob_val -%}
-        {%- assign dob_ts = dob_val | date: '%s' | plus: 0 -%}
-        {%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
-        {%- assign diff = now_ts | minus: dob_ts -%}
-        {%- assign weeks = diff | divided_by: 604800 | round: 0 -%}
+  {%- assign hero = p.featured_image | default: p.images.first -%}
+  {%- assign breed = nil -%}
+  {%- for pru_c in p.collections -%}
+    {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
+      {%- assign breed = pru_c -%}
+      {%- break -%}
     {%- endif -%}
+  {%- endfor -%}
 
-    {%- assign wrap_link = link_entire_card | default: true -%}
-    {%- assign show_cta = show_cta | default: true -%}
+  {%- assign sex = p.metafields.custom.sex.value | default: p.metafields.custom.sex -%}
+  {%- assign availability_val = p.metafields.custom.availability.value | default: p.metafields.custom.availability -%}
+  {%- assign dob_val = p.metafields.custom.dob.value | default: p.metafields.custom.dob -%}
+  {%- assign weeks = blank -%}
+  {%- if dob_val != blank -%}
+    {%- assign dob_ts = dob_val | date: '%s' | plus: 0 -%}
+    {%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
+    {%- assign diff = now_ts | minus: dob_ts -%}
+    {%- assign weeks = diff | divided_by: 604800 | round: 0 -%}
+  {%- endif -%}
 
-    {%- capture card_inner -%}
-  <div class="flex flex-col bg-bg-card rounded-3xl overflow-hidden transition-all duration-200 puppy-card adding-margins" data-sex="{{ sex | escape }}" data-travel="{% if weeks != blank and weeks < 8 %}false{% else %}true{% endif %}">
-      <div class="relative cards-inners">
+  {%- assign wrap_link = link_entire_card | default: true -%}
+  {%- assign show_cta_btn = show_cta | default: true -%}
+
+  {%- capture card_inner -%}
+    <div
+      class="pru-puppy-card puppy-card"
+      data-sex="{{ sex | escape }}"
+      data-travel="{% if weeks != blank and weeks < 8 %}false{% else %}true{% endif %}"
+    >
+      <div class="pru-puppy-card__media">
         {%- if hero -%}
           <img
-            src="{{ hero | image_url: width: 600 }}"
+            src="{{ hero | image_url: width: 640 }}"
             alt="{{ hero.alt | default: p.title | escape }}"
             loading="lazy"
-            width="600"
-            height="600"
-            class="aspect-square object-cover rounded-t-xl"
+            width="640"
+            height="640"
+            class="pru-puppy-card__img"
           >
-          <!--h-auto-->  
-        {%- endif -%}
-
-        {%- if p.metafields.custom.availability.value == 'Reserved' or p.metafields.custom.availability.value == 'Deposit' -%}
-          <div class="absolute inset-x-0 bottom-0 w-[90%] ml-auto mr-auto bg-primary text-white font-body-copy text-center uppercase font-semibold pt-1 rounded-t-md tracking-wide">
-            I Am Reserved
+        {%- else -%}
+          <div class="pru-breed-card__placeholder" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="7" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><path d="M12 11c-3 0-5 2.5-5 5 0 1.7 1.3 3 3 3h4c1.7 0 3-1.3 3-3 0-2.5-2-5-5-5Z"/>
+            </svg>
           </div>
         {%- endif -%}
 
-        {%- if p.metafields.custom.availability.value == 'Sold' or p.metafields.custom.availability.value == 'Sold, but Show' -%}
-          <div class="absolute inset-x-0 bottom-0 w-[90%] ml-auto mr-auto bg-primary text-white font-body-copy text-center uppercase font-semibold pt-1 rounded-t-md tracking-wide">
-            I Found My New Home
-          </div>
+        {%- if availability_val == 'Reserved' or availability_val == 'Deposit' -%}
+          <span class="pru-puppy-card__badge pru-puppy-card__badge--reserved">Reserved</span>
+        {%- elsif availability_val == 'Sold' or availability_val == 'Sold, but Show' -%}
+          <span class="pru-puppy-card__badge pru-puppy-card__badge--sold">Found My Home</span>
+        {%- else -%}
+          <span class="pru-puppy-card__badge pru-puppy-card__badge--available">Available</span>
         {%- endif -%}
       </div>
 
-      <div class="flex flex-col p-4 border-t-[6px] border-t-primary">
-        <div class="flex flex-col gap-2">
-          <h3 class="font-titles font-bold text-center text-4xl leading-[1.2]">{{ p.title | escape }}</h3>
-
-          {%- if breed -%}
-            <div class="font-body-copy text-body-copy text-center text-base">{{ breed.title }}</div>
+      <div class="pru-puppy-card__body">
+        <div class="pru-puppy-card__top">
+          <h3 class="pru-puppy-card__name">{{ p.title | escape }}</h3>
+          {%- if p.price > 0 and availability_val != 'Sold' and availability_val != 'Sold, but Show' -%}
+            <span class="pru-puppy-card__price">{{ p.price | money_without_trailing_zeros }}</span>
           {%- endif -%}
-
-            <div class="flex gap-2 justify-around text-base text-primary">
-              <span>{{ sex }}</span>
-            {%- if p.metafields.custom.availability.value == 'Sold' or p.metafields.custom.availability.value == 'Sold, but Show' -%}
-             {% else %}      
-            {%- if weeks != blank -%}
-              <span>{{ weeks }}{% if weeks == 1 %} week{% else %} weeks{% endif %} old</span>
-            {%- endif -%}
-             {%- endif -%}
-          </div>
         </div>
-      </div>
-      <div class="text-center">
-        <span class="block w-full bg-primary text-white text-center rounded-br-[1.5rem] rounded-bl-[1.5rem] py-[0.8rem] px-[5%] transition-colors duration-200">
-          Details
-        </span>
+
+        {%- if breed -%}
+          <div class="pru-puppy-card__breed">{{ breed.title | escape }}</div>
+        {%- endif -%}
+
+        <div class="pru-puppy-card__meta">
+          {%- if sex != blank -%}
+            <span class="pru-puppy-card__pill">{{ sex | escape }}</span>
+          {%- endif -%}
+          {%- if availability_val != 'Sold' and availability_val != 'Sold, but Show' and weeks != blank and weeks >= 0 -%}
+            <span class="pru-puppy-card__pill">{{ weeks }} {% if weeks == 1 %}week{% else %}weeks{% endif %} old</span>
+          {%- endif -%}
+        </div>
+
+        {%- if show_cta_btn -%}
+          <div class="pru-puppy-card__cta">
+            Meet {{ p.title | escape }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+            </svg>
+          </div>
+        {%- endif -%}
       </div>
     </div>
   {%- endcapture -%}
 
-    {%- if wrap_link -%}
-        <a
-            href="{{ p.url }}"
-            class="block no-underline text-body-copy hover:no-underline max-w-[500px] puppy-card"
-            data-sex="{{ sex | escape }}"
-            data-travel="{% if weeks != blank and weeks < 8 %}false{% else %}true{% endif %}"
-        >
-            {{ card_inner }}
-        </a>
-    {%- else -%}
-        {{ card_inner }}
-    {%- endif -%}
+  {%- if wrap_link -%}
+    <a
+      href="{{ p.url }}"
+      class="pru-puppy-card-link puppy-card"
+      data-sex="{{ sex | escape }}"
+      data-travel="{% if weeks != blank and weeks < 8 %}false{% else %}true{% endif %}"
+    >
+      {{ card_inner }}
+    </a>
+  {%- else -%}
+    {{ card_inner }}
+  {%- endif -%}
 {%- endif -%}

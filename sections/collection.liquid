@@ -67,7 +67,7 @@
                                             <select id="breed-select" class="border border-gray-300 px-3 py-1 rounded">
                                                 <option value="">All Breeds</option>
                                                 {% for c in collections %}
-                                                    {% if c.products_count > 0 %}
+                                                    {% if c.products_count > 0 and c.handle != 'orderly-emails-recommended-products' and c.handle != 'all' and c.handle != 'frontpage' %}
                                                         <option
                                                             value="{{ c.url }}"
                                                             {% if collection.handle == c.handle %}
@@ -246,6 +246,21 @@
                 }
             }
         }
+
+        // Apply ?sex=Male|Female from the homepage Quick Puppy Finder
+        (function () {
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var sexParam = (params.get('sex') || '').toLowerCase();
+                if (sexParam === 'male' || sexParam === 'female') {
+                    var radio = document.querySelector('input[name="gender"][value="' + (sexParam === 'male' ? 'Male' : 'Female') + '"]');
+                    if (radio) {
+                        radio.checked = true;
+                        applyFilters();
+                    }
+                }
+            } catch (e) {}
+        })();
 
         // Breed Selector Redirect
         document.getElementById('breed-select')?.addEventListener('change', function () {

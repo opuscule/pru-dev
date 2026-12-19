@@ -1,49 +1,89 @@
 {% doc %}
-    Renders the "Puppys R Us Difference" section with three feature columns.
-  
-  This is a reusable component that can be included on any page to showcase
-  the three main differentiators: We Take it Personal, Health Guarantee, and We Come to You.
+  Renders the "Puppys R Us Difference" section with four trust pillars.
 
-    @example
-    {% render 'puppiesrus-difference' %}
+  @example
+  {% render 'puppiesrus-difference' %}
 {% enddoc %}
 
-<div class="text-center pt-10">
-    <h2
-        class="inline-block bg-primary text-white font-titles text-center mx-auto mb-0 pt-0.5 px-4 text-5xl leading-tight"
-        style="border-top-left-radius:.25em;border-top-right-radius:.25em;"
-    >
-        The Puppys R Us Difference
-    </h2>
-</div>
-
-<section id="puppiesrus-difference" class="bg-bg-light border-t-[0.65rem] border-t-primary">
-    <div class="container mt-5 pb-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 py-12 justify-items-center">
-            <div class="text-center mb-6">
-                <img class="mx-auto" src="https://dr9yafd9jyp80.cloudfront.net/pru/we-take-it-personal.webp" alt="We Take it Personal" width="140" height="140" title="We Take it Personal" decoding="async" loading="lazy">
-                <h3 class="mt-6 mb-1 text-primary font-titles text-4xl leading-tight font-bold">We Take it Personal!</h3>
-                <p>We have decades of experience in caring for and raising our own puppies, and we work only with other breeders who share our passion and commitment for&hellip;</p>
-                <p class="mt-4">
-                    <a class="btn btn-secondary inline-flex" href="/pages/about">Learn more</a>
-                </p>
-            </div>
-            <div class="text-center mb-6">
-                <img class="mx-auto" src="https://dr9yafd9jyp80.cloudfront.net/pru/health-guarantee.webp" alt="Health Guarantee" width="140" height="140" title="Health Guarantee" decoding="async" loading="lazy">
-                <h3 class="mt-6 mb-1 text-primary font-titles text-4xl leading-tight font-bold">Health Guarantee</h3>
-                <p>Our commitment to you, our new puppy family, is for a lifetime. We understand the importance of receiving a healthy happy puppy, and we work hard every day...</p>
-                <p class="mt-4">
-                    <a class="btn btn-secondary inline-flex" href="/pages/health-guarantee">Learn more</a>
-                </p>
-            </div>
-            <div class="text-center mb-6">
-                <img class="mx-auto" src="https://dr9yafd9jyp80.cloudfront.net/pru/travel.webp" alt="We Come to You" width="140" height="140" title="We Come to You" decoding="async" loading="lazy">
-                <h3 class="mt-6 mb-1 text-primary font-titles text-4xl leading-tight font-bold">We Come to You</h3>
-                <p>We offer several travel options to choose from and will help you find the one that meets the needs of your family. We handle the details from start to finish so the&hellip;</p>
-                <p class="mt-4">
-                    <a class="btn btn-secondary inline-flex" href="/pages/travel">Learn more</a>
-                </p>
-            </div>
-        </div>
+<section id="puppiesrus-difference" class="pru-section pru-section--sky">
+  <div class="pru-container">
+    <div class="pru-section-head">
+      <span class="pru-eyebrow">Why Families Choose Us</span>
+      <h2 class="pru-section-title">The Puppys R Us Difference</h2>
+      <p class="pru-section-sub">
+        Every puppy is raised with hands-on family care, vetted health standards, and transparent guidance from your first question to arrival day.
+      </p>
     </div>
+
+    <div class="pru-diff-grid">
+      <div class="pru-diff-card">
+        <div class="pru-diff-icon-wrap">
+          <img
+            src="https://dr9yafd9jyp80.cloudfront.net/pru/we-take-it-personal.webp"
+            alt="We Take it Personal"
+            width="140"
+            height="140"
+            decoding="async"
+            loading="lazy"
+          >
+        </div>
+        <h3 class="pru-diff-title">Family-Owned Care</h3>
+        <p class="pru-diff-desc">
+          We have decades of experience raising our own puppies and partner exclusively with vetted breeder families who share our standards.
+        </p>
+        <a class="pru-btn pru-btn-secondary pru-btn-sm" href="/pages/about-us">Our Story</a>
+      </div>
+
+      <div class="pru-diff-card">
+        <div class="pru-diff-icon-wrap">
+          <img
+            src="https://dr9yafd9jyp80.cloudfront.net/pru/health-guarantee.webp"
+            alt="Comprehensive Health Guarantee"
+            width="140"
+            height="140"
+            decoding="async"
+            loading="lazy"
+          >
+        </div>
+        <h3 class="pru-diff-title">Health Guarantee</h3>
+        <p class="pru-diff-desc">
+          Every puppy receives thorough veterinary exams, age-appropriate vaccinations, and our comprehensive health guarantee for peace of mind.
+        </p>
+        <a class="pru-btn pru-btn-secondary pru-btn-sm" href="/pages/health-guarantee">Read Guarantee</a>
+      </div>
+
+      <div class="pru-diff-card">
+        <div class="pru-diff-icon-wrap">
+          <img
+            src="https://dr9yafd9jyp80.cloudfront.net/pru/travel.webp"
+            alt="Safe Nationwide Delivery"
+            width="140"
+            height="140"
+            decoding="async"
+            loading="lazy"
+          >
+        </div>
+        <h3 class="pru-diff-title">We Come to You</h3>
+        <p class="pru-diff-desc">
+          Choose local pickup, convenient regional hub delivery, or trusted doorstep transport so your puppy arrives safe, calm, and happy.
+        </p>
+        <a class="pru-btn pru-btn-secondary pru-btn-sm" href="/pages/travel">Travel Options</a>
+      </div>
+
+      <div class="pru-diff-card">
+        <div class="pru-diff-icon-wrap" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="1.8">
+            <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+            <path d="M2 10h20"/>
+            <path d="M6 15h4"/>
+          </svg>
+        </div>
+        <h3 class="pru-diff-title">Transparent Financing</h3>
+        <p class="pru-diff-desc">
+          Clear, upfront pricing with pay-in-full, 50% deposit reservation, and flexible monthly financing options to fit your family's budget.
+        </p>
+        <a class="pru-btn pru-btn-secondary pru-btn-sm" href="/pages/financing">Explore Financing</a>
+      </div>
+    </div>
+  </div>
 </section>

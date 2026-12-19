@@ -1,0 +1,111 @@
+{% doc %}
+  Renders the "Browse by Lifestyle" section with four buyer-focused lifestyle cards.
+  Shown on the homepage and breed landing pages.
+
+  @param {string} [heading] - Optional section heading override
+  @param {string} [subheading] - Optional section subheading override
+
+  @example
+  {% render 'browse-by-lifestyle' %}
+  {% render 'browse-by-lifestyle', heading: section.settings.lifestyle_heading, subheading: section.settings.lifestyle_subheading %}
+{% enddoc %}
+
+{%- assign lifestyle_heading = heading | default: 'Browse by Lifestyle' -%}
+{%- assign lifestyle_subheading = subheading | default: 'Every home is different. Start with the lifestyle that fits your family and discover puppies raised with love by vetted family breeders.' -%}
+
+<section id="browse-by-lifestyle" class="pru-section pru-section--cream pru-lifestyle">
+  <div class="pru-container">
+    <div class="pru-section-head">
+      <span class="pru-eyebrow">Find Your Perfect Match</span>
+      <h2 class="pru-section-title">{{ lifestyle_heading | escape }}</h2>
+      <p class="pru-section-sub">{{ lifestyle_subheading | escape }}</p>
+    </div>
+
+    <div class="pru-lifestyle-grid">
+      <a href="/collections/all?lifestyle=family" class="pru-lifestyle-card">
+        <span class="pru-lifestyle-card__icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V20h14V9.5"/>
+            <circle cx="9" cy="13.5" r="1.2"/>
+            <circle cx="15" cy="13.5" r="1.2"/>
+            <path d="M12 15.2v1.2"/>
+            <path d="M10.6 17.4c.8.7 2 .7 2.8 0"/>
+          </svg>
+        </span>
+        <h3 class="pru-lifestyle-card__title">Family-Friendly</h3>
+        <p class="pru-lifestyle-card__desc">Gentle, playful companions great with kids.</p>
+        <p class="pru-lifestyle-card__examples">Goldendoodle &bull; Golden Retriever &bull; Cavapoo &bull; Labrador</p>
+        <span class="pru-lifestyle-card__link">
+          Shop Family-Friendly
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a href="/collections/all?lifestyle=hypoallergenic" class="pru-lifestyle-card">
+        <span class="pru-lifestyle-card__icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c4.5-2.2 7-5.6 7-9.5C19 7 16 4.5 12 3 8 4.5 5 7 5 11.5c0 3.9 2.5 7.3 7 9.5Z"/>
+            <path d="M12 18V8"/>
+            <path d="M12 12.5 9 10"/>
+            <path d="M12 15 15.2 12.4"/>
+          </svg>
+        </span>
+        <h3 class="pru-lifestyle-card__title">Hypoallergenic &amp; Low-Shedding</h3>
+        <p class="pru-lifestyle-card__desc">Allergy-friendly coats with minimal shedding.</p>
+        <p class="pru-lifestyle-card__examples">Cavapoo &bull; Goldendoodle &bull; Maltipoo &bull; Poodle mixes</p>
+        <span class="pru-lifestyle-card__link">
+          Shop Low-Shedding
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a href="/collections/all?lifestyle=small" class="pru-lifestyle-card">
+        <span class="pru-lifestyle-card__icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="1.5"/>
+            <path d="M4 12h16M12 3v18"/>
+            <path d="M9.5 14.8h1.2M13.3 9.2h1.2"/>
+            <ellipse cx="8" cy="18.2" rx="1.5" ry="1.2"/>
+            <circle cx="6.4" cy="16.3" r="0.6"/>
+            <circle cx="8" cy="15.7" r="0.6"/>
+            <circle cx="9.6" cy="16.3" r="0.6"/>
+          </svg>
+        </span>
+        <h3 class="pru-lifestyle-card__title">Small &amp; Apartment-Friendly</h3>
+        <p class="pru-lifestyle-card__desc">Compact, easy-going breeds suited for cozy spaces.</p>
+        <p class="pru-lifestyle-card__examples">Compact breeds for condos, apartments &amp; smaller homes</p>
+        <span class="pru-lifestyle-card__link">
+          Shop Small Breeds
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a href="/collections/all?travel=ready" class="pru-lifestyle-card pru-lifestyle-card--ready">
+        <span class="pru-lifestyle-card__icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h11v10H3z"/>
+            <path d="M14 10h4l3 3v4h-7v-7Z"/>
+            <circle cx="7.5" cy="17.5" r="2"/>
+            <circle cx="17.5" cy="17.5" r="2"/>
+            <path d="m5.8 11.8 1.4 1.4 2.8-2.8"/>
+          </svg>
+        </span>
+        <h3 class="pru-lifestyle-card__title">Ready to Go Home Now</h3>
+        <p class="pru-lifestyle-card__desc">Puppies 8+ weeks old, ready for pickup or nationwide delivery right away.</p>
+        <p class="pru-lifestyle-card__examples">Pickup &bull; Regional hubs &bull; Doorstep delivery</p>
+        <span class="pru-lifestyle-card__link">
+          See Ready Puppies
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <div class="pru-lifestyle__footer">
+      <a href="/collections/all" class="pru-btn pru-btn-primary">
+        Browse All Available Puppies
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>

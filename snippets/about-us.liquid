@@ -1,25 +1,43 @@
 {% doc %}
-  Renders the About Us section with owners info and image.
+  Renders the About Us section introducing owners Sonny & Amy Smith.
 
   @example
   {% render 'about-us' %}
 {% enddoc %}
 
-<section id="about_us">
-    <div class="max-w-[var(--width-container-content)] mx-auto px-4 mb-16">
-        <div class="flex items-center flex-wrap justify-between">
-            <div class="pr-0 md:pr-5 w-full md:w-2/5 mb-4 md:mb-0">
-                <h2 class="font-titles text-6xl font-semibold leading-tight">About Us</h2>
-                <h3 class="font-titles text-4xl leading-tight mb-4">Sonny &amp; Amy Smith - Owners</h3>
-                <p class="mb-4">We are passionate about finding and connecting families with their perfect puppy through responsible breeding. We've spent time building relationships with our breeder families to ensure we are providing families with healthy &amp; happy puppies!</p>
-                <p class="mb-4">All puppies are raised around families, are well cared for and socialized before being placed with their furever homes. Above all, we understand adding a puppy to your family can be an overwhelming experience, for that reason, we take the time to understand your lifestyle and needs that way you end up with your perfect puppy!</p>
-                <p>
-                    <a class="btn btn-secondary inline-flex" href="/pages/about-us/">Learn more</a>
-                </p>
-            </div>
-            <div class="w-full md:w-2/5">
-                <img class="w-full border-b-8 border-l-8 border-solid border-[var(--color-primary)] rounded-l-3xl" src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/amy-sonny-puppysrus_6d40c565-4def-4214-9bd3-08ad8f87bd46.webp?v=1772422632" alt="Owners Amy and Sonny" width="750" height="800" title="Owners Amy and Sonny Smith" decoding="async" loading="lazy">
-            </div>
+<section id="about_us" class="pru-section pru-section--white">
+  <div class="pru-container">
+    <div class="pru-about-grid">
+      <div>
+        <span class="pru-eyebrow">Family-Owned &amp; Operated</span>
+        <h2 class="pru-section-title" style="text-align:left;">Meet Sonny &amp; Amy Smith</h2>
+        <p style="font-size:1.05rem;font-weight:600;color:var(--color-trust-blue);margin-bottom:1rem;">
+          Owners of Puppys R Us
+        </p>
+        <p style="margin-bottom:1rem;font-size:1rem;line-height:1.7;">
+          We are passionate about connecting loving families with healthy, happy puppies through responsible, relationship-based breeding. We personally build lasting relationships with every breeder family we partner with so you can adopt with complete confidence.
+        </p>
+        <p style="margin-bottom:1.75rem;font-size:1rem;line-height:1.7;">
+          Every puppy is raised around families, well cared for, and socialized before heading to their forever home. Adding a puppy is a big decision — we take the time to understand your lifestyle and answer every question along the way.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
+          <a class="pru-btn pru-btn-primary" href="/pages/about-us">Read Our Story</a>
+          <a class="pru-btn pru-btn-secondary" href="/pages/contact">Talk With Our Team</a>
         </div>
+      </div>
+
+      <div class="pru-about-photo-wrap">
+        <img
+          class="pru-about-photo"
+          src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/amy-sonny-puppysrus_6d40c565-4def-4214-9bd3-08ad8f87bd46.webp?v=1772422632"
+          alt="Owners Amy and Sonny Smith"
+          width="750"
+          height="800"
+          title="Owners Amy and Sonny Smith"
+          decoding="async"
+          loading="lazy"
+        >
+      </div>
     </div>
+  </div>
 </section>

@@ -73,7 +73,13 @@
             Pattern (Description): Take home <Product Title>, or any of the other <Primary Collection Title> puppies. Puppys R Us works closely with responsible dog breeders to offer healthy designer & purebred puppies for sale to loving homes.
         endcomment
         if request.page_type == 'product' and product
-            assign primary_collection = product.collections.first
+            assign primary_collection = nil
+            for pru_c in product.collections
+                if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage'
+                    assign primary_collection = pru_c
+                    break
+                endif
+            endfor
             assign product_sex = product.metafields.custom.sex.value | default: ''
             if product_sex != '' and primary_collection
                 assign base_title = 'Buy a ' | append: product_sex | append: ' ' | append: primary_collection.title | append: ' Puppy - Designer & Purebred Puppies for Sale'

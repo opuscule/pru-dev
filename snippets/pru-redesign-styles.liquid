@@ -1,0 +1,1694 @@
+{% doc %}
+  Inlines the Puppys R Us "Classic Warm Trust" design system styles (palette tokens, base styles, header, footer, homepage, puppy cards, Browse by Lifestyle, and dropdown fixes) so they render even when unpublished asset CSS files are not served.
+
+  @example
+  {% render 'pru-redesign-styles' %}
+{% enddoc %}
+<style id="pru-redesign-styles">
+/* ===== assets/critical.css (Classic Warm Trust tokens + base) ===== */
+/** Critical CSS for the Puppys R Us "Classic Warm Trust" theme. Included on every page. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  /* Classic Warm Trust — Brand Palette */
+  --color-navy: #102A43;
+  --color-trust-blue: #1D4E89;
+  --color-trust-blue-hover: #163C6B;
+  --color-sky-soft: #EAF3FA;
+  --color-sky-tint: #D6E8F7;
+  --color-cream: #FAF7F2;
+  --color-white: #FFFFFF;
+  --color-border: #D9E2EC;
+  --color-amber: #D97706;
+  --color-text-heading: #102A43;
+  --color-text-body: #334E68;
+  --color-text-muted: #627D98;
+
+  /* Mapped legacy theme tokens so inner pages inherit the Classic Warm Trust palette */
+  --color-primary: #1D4E89;
+  --card-primary: #102A43;
+  --color-primary-hover: #163C6B;
+  --color-secondary: #102A43;
+  --color-body-copy: #334E68;
+  --color-bg-light: #EAF3FA;
+  --color-bg-extralight: #FAF7F2;
+  --color-bg-card: #FFFFFF;
+  --color-black: #102A43;
+  --font-titles: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body-copy: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-body-copy);
+  --width-container-content: 1240px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-body-copy);
+  color: var(--color-text-body);
+  background-color: var(--color-cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
+  overflow: hidden;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  border-radius: var(--style-border-radius-inputs, 0.5rem);
+}
+
+select {
+  background-color: var(--color-white);
+  color: var(--color-text-heading);
+}
+
+dialog {
+  background-color: var(--color-white);
+  color: var(--color-text-heading);
+}
+
+p {
+  text-wrap: pretty;
+  font-family: var(--font-body-copy);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+  font-family: var(--font-titles);
+  color: var(--color-text-heading);
+  letter-spacing: -0.015em;
+}
+
+p:empty {
+  display: none;
+}
+
+/* ===== assets/pru-redesign.css (components, homepage, dropdowns) ===== */
+/* Puppys R Us — Classic Warm Trust Design System */
+
+.pru-container {
+  width: 100%;
+  max-width: var(--width-container-content, 1240px);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .pru-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* Global button alignment across redesigned + inner pages */
+.btn,
+.pru-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body-copy);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  padding: 0.85rem 1.5rem;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary,
+.pru-btn-primary {
+  background-color: var(--color-trust-blue);
+  color: #FFFFFF;
+  border-color: var(--color-trust-blue);
+  box-shadow: 0 4px 12px rgba(29, 78, 137, 0.22);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.pru-btn-primary:hover,
+.pru-btn-primary:focus-visible {
+  background-color: var(--color-trust-blue-hover);
+  border-color: var(--color-trust-blue-hover);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(16, 42, 67, 0.28);
+}
+
+.btn-secondary,
+.pru-btn-secondary {
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible,
+.pru-btn-secondary:hover,
+.pru-btn-secondary:focus-visible {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  border-color: var(--color-navy);
+}
+
+.pru-btn-white {
+  background-color: #FFFFFF;
+  color: var(--color-navy);
+  border-color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(16, 42, 67, 0.22);
+}
+
+.pru-btn-white:hover,
+.pru-btn-white:focus-visible {
+  background-color: var(--color-sky-soft);
+  border-color: var(--color-sky-soft);
+  color: var(--color-navy);
+  transform: translateY(-1px);
+}
+
+.pru-btn-outline-light {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.pru-btn-outline-light:hover,
+.pru-btn-outline-light:focus-visible {
+  background-color: #FFFFFF;
+  color: var(--color-navy);
+  border-color: #FFFFFF;
+}
+
+.pru-btn-sm {
+  padding: 0.62rem 1.2rem;
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   TOP TRUST BAR & HEADER
+   ========================================================================== */
+.pru-topbar {
+  background-color: var(--color-navy);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.8125rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pru-topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  padding-block: 0.55rem;
+}
+
+.pru-topbar__trust {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: #D6E8F7;
+  letter-spacing: 0.01em;
+}
+
+.pru-topbar__dot {
+  opacity: 0.45;
+}
+
+.pru-topbar__contact {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pru-topbar__link {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.15s ease;
+}
+
+.pru-topbar__link:hover {
+  color: #D6E8F7;
+}
+
+.pru-topbar__social {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (min-width: 1024px) {
+  .pru-topbar__social {
+    display: inline-flex;
+  }
+}
+
+.pru-topbar__social a {
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.15s ease;
+}
+
+.pru-topbar__social a:hover {
+  color: #FFFFFF;
+}
+
+@media (max-width: 767px) {
+  .pru-topbar__trust {
+    display: none;
+  }
+  .pru-topbar__inner {
+    justify-content: center;
+  }
+}
+
+.pru-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  overflow: visible;
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 2px 12px rgba(16, 42, 67, 0.05);
+}
+
+.pru-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 76px;
+}
+
+.pru-header__logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-block: 0.45rem;
+}
+
+.pru-header__logo svg {
+  width: 132px;
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+  .pru-header__logo svg {
+    width: 150px;
+  }
+}
+
+.pru-nav {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pru-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+.pru-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pru-nav__item {
+  position: relative;
+}
+
+.pru-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pru-nav__link:hover,
+.pru-nav__item:focus-within > .pru-nav__link {
+  background-color: var(--color-sky-soft);
+  color: var(--color-trust-blue);
+}
+
+.pru-nav__chevron {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.pru-nav__item:hover .pru-nav__chevron {
+  transform: rotate(180deg);
+}
+
+.pru-nav__dropdown {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 80;
+  display: none;
+  min-width: 220px;
+  padding: 0.75rem;
+  margin: 0;
+  list-style: none;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  box-shadow: 0 14px 36px rgba(16, 42, 67, 0.14);
+}
+
+.pru-nav__dropdown--breeds {
+  min-width: 440px;
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.75rem;
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.pru-nav__dropdown::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+
+.pru-nav__item:hover > .pru-nav__dropdown,
+.pru-nav__item:focus-within > .pru-nav__dropdown,
+.pru-nav__item.is-open > .pru-nav__dropdown {
+  display: block;
+}
+
+.pru-nav__item:hover > .pru-nav__dropdown--breeds,
+.pru-nav__item:focus-within > .pru-nav__dropdown--breeds,
+.pru-nav__item.is-open > .pru-nav__dropdown--breeds {
+  display: grid;
+}
+
+.pru-nav__item.is-open > .pru-nav__link .pru-nav__chevron,
+.pru-nav__item:focus-within .pru-nav__chevron {
+  transform: rotate(180deg);
+}
+
+.pru-header .hidden,
+.pru-mobile-menu .hidden {
+  display: none;
+}
+
+.pru-mobile-menu {
+  max-height: calc(100svh - 70px);
+  overflow-y: auto;
+}
+
+.pru-nav__sublink {
+  display: block;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-body);
+  text-decoration: none;
+  border-radius: 0.5rem;
+  break-inside: avoid;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pru-nav__sublink:hover {
+  background-color: var(--color-sky-soft);
+  color: var(--color-navy);
+}
+
+.pru-nav__sublink--all {
+  font-weight: 700;
+  color: var(--color-trust-blue);
+}
+
+.pru-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pru-cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  color: var(--color-navy);
+  background-color: var(--color-sky-soft);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pru-cart-link:hover {
+  background-color: var(--color-sky-tint);
+  color: var(--color-trust-blue);
+}
+
+.pru-cart-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border-radius: 9999px;
+  background-color: var(--color-trust-blue);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pru-header__cta {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pru-header__cta {
+    display: inline-flex;
+  }
+}
+
+.pru-mobile-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 0.625rem;
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+  color: var(--color-navy);
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .pru-mobile-toggle {
+    display: none;
+  }
+}
+
+.pru-mobile-menu {
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 14px 28px rgba(16, 42, 67, 0.12);
+}
+
+.pru-mobile-menu.hidden {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pru-mobile-menu {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   HOMEPAGE HERO + QUICK PUPPY FINDER
+   ========================================================================== */
+.pru-hero {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-navy);
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+  padding-top: 4.5rem;
+  padding-bottom: 5.5rem;
+  color: #FFFFFF;
+  overflow: visible;
+}
+
+@media (min-width: 1024px) {
+  .pru-hero {
+    padding-top: 5.75rem;
+    padding-bottom: 6.75rem;
+  }
+}
+
+.pru-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    96deg,
+    rgba(16, 42, 67, 0.96) 0%,
+    rgba(16, 42, 67, 0.88) 46%,
+    rgba(16, 42, 67, 0.58) 78%,
+    rgba(29, 78, 137, 0.38) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .pru-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 42, 67, 0.88) 0%,
+      rgba(16, 42, 67, 0.78) 65%,
+      rgba(16, 42, 67, 0.9) 100%
+    );
+  }
+}
+
+.pru-hero__content {
+  max-width: 680px;
+}
+
+.pru-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 9999px;
+  background-color: rgba(234, 243, 250, 0.16);
+  border: 1px solid rgba(214, 232, 247, 0.35);
+  color: #EAF3FA;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.25rem;
+  backdrop-filter: blur(6px);
+}
+
+.pru-hero__badge-star {
+  color: #F59E0B;
+}
+
+.pru-hero__title {
+  font-family: var(--font-titles);
+  color: #FFFFFF;
+  font-size: clamp(2.35rem, 1.5rem + 2.9vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.08;
+  margin-bottom: 1.15rem;
+}
+
+.pru-hero__subtitle {
+  color: rgba(234, 243, 250, 0.93);
+  font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.2rem);
+  line-height: 1.6;
+  max-width: 580px;
+  margin-bottom: 1.85rem;
+}
+
+.pru-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+/* Quick Puppy Finder Bar */
+.pru-finder {
+  background-color: #FFFFFF;
+  border-radius: 1rem;
+  padding: 0.85rem;
+  box-shadow: 0 18px 42px rgba(16, 42, 67, 0.28);
+  border: 1px solid rgba(217, 226, 236, 0.9);
+  max-width: 680px;
+}
+
+.pru-finder__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .pru-finder__grid {
+    grid-template-columns: 1.5fr 0.85fr auto;
+  }
+}
+
+.pru-finder__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.45rem 0.85rem;
+}
+
+.pru-finder__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.pru-finder__select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--color-navy);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.15rem 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.pru-finder__btn {
+  border-radius: 0.75rem;
+  padding-inline: 1.5rem;
+  white-space: nowrap;
+  min-height: 52px;
+}
+
+/* ==========================================================================
+   4-PILL TRUST PROOF BAR
+   ========================================================================== */
+.pru-trust-wrap {
+  position: relative;
+  z-index: 20;
+  margin-top: -2.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.pru-trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 0 12px 32px rgba(16, 42, 67, 0.08);
+}
+
+@media (min-width: 640px) {
+  .pru-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pru-trust-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem 1.75rem;
+  }
+}
+
+.pru-trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.pru-trust-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 0.75rem;
+  background-color: var(--color-sky-soft);
+  color: var(--color-trust-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pru-trust-title {
+  font-family: var(--font-body-copy);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.3;
+  margin-bottom: 0.15rem;
+}
+
+.pru-trust-sub {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   SHARED SECTION BANDS & HEADERS
+   ========================================================================== */
+.pru-section {
+  padding-block: 4.25rem;
+}
+
+@media (min-width: 1024px) {
+  .pru-section {
+    padding-block: 5.25rem;
+  }
+}
+
+.pru-section--cream {
+  background-color: var(--color-cream);
+}
+
+.pru-section--sky {
+  background-color: var(--color-sky-soft);
+}
+
+.pru-section--white {
+  background-color: #FFFFFF;
+}
+
+.pru-section-head {
+  text-align: center;
+  max-width: 700px;
+  margin-inline: auto;
+  margin-bottom: 2.75rem;
+}
+
+.pru-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body-copy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-trust-blue);
+  background-color: var(--color-sky-tint);
+  padding: 0.32rem 0.85rem;
+  border-radius: 9999px;
+  margin-bottom: 0.85rem;
+}
+
+.pru-section--sky .pru-eyebrow {
+  background-color: #FFFFFF;
+}
+
+.pru-section-title {
+  font-family: var(--font-titles);
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.85rem);
+  font-weight: 600;
+  color: var(--color-navy);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.pru-section-sub {
+  font-size: 1.02rem;
+  color: var(--color-text-body);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   PUPPY GRID & UPGRADED PUPPY CARD
+   ========================================================================== */
+.pru-puppy-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .pru-puppy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pru-puppy-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pru-puppy-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.pru-puppy-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.125rem;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(16, 42, 67, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.pru-puppy-card-link:hover .pru-puppy-card,
+.pru-puppy-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(16, 42, 67, 0.12);
+  border-color: #BCCCDC;
+}
+
+.pru-puppy-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-sky-soft);
+  overflow: hidden;
+}
+
+.pru-puppy-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.pru-puppy-card-link:hover .pru-puppy-card__img,
+.pru-puppy-card:hover .pru-puppy-card__img {
+  transform: scale(1.04);
+}
+
+.pru-puppy-card__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(16, 42, 67, 0.16);
+}
+
+.pru-puppy-card__badge--available {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--color-trust-blue);
+}
+
+.pru-puppy-card__badge--reserved {
+  background-color: var(--color-amber);
+  color: #FFFFFF;
+}
+
+.pru-puppy-card__badge--sold {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+}
+
+.pru-puppy-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.15rem 1.2rem 1.2rem;
+}
+
+.pru-puppy-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.pru-puppy-card__name {
+  font-family: var(--font-titles);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  line-height: 1.2;
+}
+
+.pru-puppy-card__price {
+  font-family: var(--font-body-copy);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-trust-blue);
+  white-space: nowrap;
+}
+
+.pru-puppy-card__breed {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.pru-puppy-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+  margin-top: auto;
+}
+
+.pru-puppy-card__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.65rem;
+  border-radius: 9999px;
+  background-color: var(--color-sky-soft);
+  color: var(--color-navy);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.pru-puppy-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 0.65rem;
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.pru-puppy-card-link:hover .pru-puppy-card__cta,
+.pru-puppy-card:hover .pru-puppy-card__cta {
+  background-color: var(--color-trust-blue);
+}
+
+/* ==========================================================================
+   POPULAR BREEDS SHOWCASE
+   ========================================================================== */
+.pru-breeds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .pru-breeds-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pru-breeds-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pru-breed-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 14px rgba(16, 42, 67, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pru-breed-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(16, 42, 67, 0.11);
+  border-color: var(--color-trust-blue);
+}
+
+.pru-breed-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-sky-tint);
+  overflow: hidden;
+}
+
+.pru-breed-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.pru-breed-card:hover .pru-breed-card__img {
+  transform: scale(1.05);
+}
+
+.pru-breed-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-trust-blue);
+  background: linear-gradient(135deg, #EAF3FA 0%, #D6E8F7 100%);
+}
+
+.pru-breed-card__body {
+  padding: 1rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pru-breed-card__title {
+  font-family: var(--font-titles);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  line-height: 1.25;
+}
+
+.pru-breed-card__count {
+  flex-shrink: 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  background-color: var(--color-sky-soft);
+  color: var(--color-trust-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   3-STEP HOW IT WORKS
+   ========================================================================== */
+.pru-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .pru-steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pru-step-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 6px 20px rgba(16, 42, 67, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.pru-step-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.875rem;
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  font-family: var(--font-titles);
+  font-size: 1.35rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.pru-step-title {
+  font-family: var(--font-titles);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: 0.65rem;
+}
+
+.pru-step-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-body);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.pru-step-link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-trust-blue);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pru-step-link:hover {
+  color: var(--color-navy);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   PUPPYS R US DIFFERENCE
+   ========================================================================== */
+.pru-diff-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .pru-diff-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pru-diff-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pru-diff-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(16, 42, 67, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pru-diff-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(16, 42, 67, 0.1);
+}
+
+.pru-diff-icon-wrap {
+  width: 92px;
+  height: 92px;
+  border-radius: 9999px;
+  background-color: var(--color-sky-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  padding: 0.75rem;
+}
+
+.pru-diff-icon-wrap img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.pru-diff-title {
+  font-family: var(--font-titles);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: 0.65rem;
+}
+
+.pru-diff-desc {
+  font-size: 0.92rem;
+  color: var(--color-text-body);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+/* ==========================================================================
+   BROWSE BY LIFESTYLE
+   ========================================================================== */
+.pru-lifestyle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .pru-lifestyle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pru-lifestyle-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.pru-lifestyle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: 1.75rem 1.5rem 1.6rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 6px 20px rgba(16, 42, 67, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.pru-lifestyle-card:hover,
+.pru-lifestyle-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(16, 42, 67, 0.12);
+  border-color: var(--color-trust-blue);
+}
+
+.pru-lifestyle-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 1.125rem;
+  background-color: var(--color-sky-soft);
+  margin-bottom: 1.2rem;
+  transition: background-color 0.2s ease;
+}
+
+.pru-lifestyle-card:hover .pru-lifestyle-card__icon {
+  background-color: var(--color-sky-tint);
+}
+
+.pru-lifestyle-card__title {
+  font-family: var(--font-titles);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  line-height: 1.25;
+  margin-bottom: 0.55rem;
+}
+
+.pru-lifestyle-card__desc {
+  font-size: 0.93rem;
+  color: var(--color-text-body);
+  line-height: 1.6;
+  margin-bottom: 0.85rem;
+}
+
+.pru-lifestyle-card__examples {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.pru-lifestyle-card__link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-trust-blue);
+}
+
+.pru-lifestyle-card:hover .pru-lifestyle-card__link {
+  color: var(--color-navy);
+}
+
+.pru-lifestyle-card--ready {
+  border-top: 4px solid var(--color-trust-blue);
+}
+
+.pru-lifestyle__footer {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+/* ==========================================================================
+   ABOUT US (SONNY & AMY SMITH)
+   ========================================================================== */
+.pru-about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .pru-about-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3.5rem;
+  }
+}
+
+.pru-about-photo-wrap {
+  position: relative;
+}
+
+.pru-about-photo {
+  width: 100%;
+  border-radius: 1.5rem;
+  border: 6px solid #FFFFFF;
+  box-shadow: 0 18px 42px rgba(16, 42, 67, 0.14);
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   HAPPY FAMILIES TESTIMONIALS (CONTENTFUL)
+   ========================================================================== */
+.pru-testimonials-shell {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.pru-review-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 12px 32px rgba(16, 42, 67, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  align-items: center;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .pru-review-card {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 2.5rem;
+    gap: 2.25rem;
+  }
+}
+
+.pru-review-photo-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.pru-review-photo-accent {
+  position: absolute;
+  left: -8px;
+  top: 8px;
+  width: 156px;
+  height: 156px;
+  border-radius: 1.25rem;
+  background-color: var(--color-sky-tint);
+}
+
+.pru-review-photo {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  border-radius: 1.25rem;
+  object-fit: cover;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 8px 20px rgba(16, 42, 67, 0.12);
+}
+
+.pru-stars {
+  color: var(--color-amber);
+  letter-spacing: 0.1em;
+  font-size: 1.15rem;
+}
+
+.pru-review-title {
+  font-family: var(--font-titles);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-block: 0.5rem 0.75rem;
+  line-height: 1.25;
+}
+
+.pru-review-quote {
+  font-size: 1rem;
+  color: var(--color-text-body);
+  line-height: 1.7;
+}
+
+.pru-review-meta {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.pru-review-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.pru-review-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--color-navy);
+  opacity: 0.25;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pru-review-dot.is-active {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* ==========================================================================
+   FINAL DEEP-NAVY CONVERSION BANNER
+   ========================================================================== */
+.pru-final-cta {
+  background: radial-gradient(circle at 82% 20%, rgba(29, 78, 137, 0.55) 0%, rgba(16, 42, 67, 1) 62%);
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  padding-block: 4.75rem;
+  text-align: center;
+}
+
+.pru-final-cta__title {
+  font-family: var(--font-titles);
+  color: #FFFFFF;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.15rem);
+  font-weight: 600;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+.pru-final-cta__sub {
+  color: #D6E8F7;
+  font-size: 1.08rem;
+  max-width: 620px;
+  margin-inline: auto;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.pru-final-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.pru-final-cta__phone {
+  font-size: 0.92rem;
+  color: rgba(214, 232, 247, 0.9);
+}
+
+.pru-final-cta__phone a {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   DEEP-NAVY FOOTER
+   ========================================================================== */
+.pru-footer {
+  background-color: var(--color-navy);
+  color: #D6E8F7;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 3.75rem;
+  padding-bottom: 2rem;
+}
+
+.pru-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (min-width: 640px) {
+  .pru-footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pru-footer__grid {
+    grid-template-columns: 1.35fr 1fr 1fr 1.1fr;
+  }
+}
+
+.pru-footer__brand-text {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(214, 232, 247, 0.86);
+  max-width: 280px;
+}
+
+.pru-footer__heading {
+  font-family: var(--font-body-copy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+
+.pru-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pru-footer__link {
+  color: #D6E8F7;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  transition: color 0.15s ease;
+}
+
+.pru-footer__link:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pru-footer__social {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+}
+
+.pru-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 0.625rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.pru-footer__social a:hover {
+  background-color: var(--color-trust-blue);
+  transform: translateY(-2px);
+}
+
+.pru-footer__bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: rgba(214, 232, 247, 0.8);
+}
+
+@media (min-width: 768px) {
+  .pru-footer__bottom {
+    flex-direction: row;
+  }
+}
+
+.pru-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.15rem;
+}
+
+.pru-footer__legal a {
+  color: rgba(214, 232, 247, 0.85);
+  text-decoration: none;
+}
+
+.pru-footer__legal a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.pru-footer-icon path {
+  fill: #FFFFFF !important;
+}
+</style>
