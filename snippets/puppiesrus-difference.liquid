@@ -1,88 +1,60 @@
 {% doc %}
-  Renders the "Puppys R Us Difference" section with four trust pillars.
+  Renders the "Puppys R Us Difference" section: the signature coral ribbon-tab header
+  over a full-width coral rule, with three icon pillars (We Take it Personal,
+  Health Guarantee, We Come to You), echoing the classic puppysrus.com layout.
 
   @example
   {% render 'puppiesrus-difference' %}
 {% enddoc %}
 
-<section id="puppiesrus-difference" class="pru-section pru-section--sky">
+<div class="pru-diff-tabwrap">
+  <h2 class="pru-diff-tab" id="puppiesrus-difference-heading">The Puppys R Us Difference</h2>
+</div>
+<section id="puppiesrus-difference" class="pru-diff-band" aria-labelledby="puppiesrus-difference-heading">
   <div class="pru-container">
-    <div class="pru-section-head">
-      <span class="pru-eyebrow">Why Families Choose Us</span>
-      <h2 class="pru-section-title">The Puppys R Us Difference</h2>
-      <p class="pru-section-sub">
-        Every puppy is raised with hands-on family care, vetted health standards, and transparent guidance from your first question to arrival day.
-      </p>
-    </div>
-
-    <div class="pru-diff-grid">
-      <div class="pru-diff-card">
-        <div class="pru-diff-icon-wrap">
-          <img
-            src="https://dr9yafd9jyp80.cloudfront.net/pru/we-take-it-personal.webp"
-            alt="We Take it Personal"
-            width="140"
-            height="140"
-            decoding="async"
-            loading="lazy"
-          >
-        </div>
-        <h3 class="pru-diff-title">Family-Owned Care</h3>
-        <p class="pru-diff-desc">
-          We have decades of experience raising our own puppies and partner exclusively with vetted breeder families who share our standards.
-        </p>
-        <a class="pru-btn pru-btn-secondary pru-btn-sm" href="/pages/about-us">Our Story</a>
-      </div>
-
-      <div class="pru-diff-card">
-        <div class="pru-diff-icon-wrap">
-          <img
-            src="https://dr9yafd9jyp80.cloudfront.net/pru/health-guarantee.webp"
-            alt="Comprehensive Health Guarantee"
-            width="140"
-            height="140"
-            decoding="async"
-            loading="lazy"
-          >
-        </div>
-        <h3 class="pru-diff-title">Health Guarantee</h3>
-        <p class="pru-diff-desc">
-          Every puppy receives thorough veterinary exams, age-appropriate vaccinations, and our comprehensive health guarantee for peace of mind.
-        </p>
-        <a class="pru-btn pru-btn-secondary pru-btn-sm" href="/pages/health-guarantee">Read Guarantee</a>
-      </div>
-
-      <div class="pru-diff-card">
-        <div class="pru-diff-icon-wrap">
-          <img
-            src="https://dr9yafd9jyp80.cloudfront.net/pru/travel.webp"
-            alt="Safe Nationwide Delivery"
-            width="140"
-            height="140"
-            decoding="async"
-            loading="lazy"
-          >
-        </div>
-        <h3 class="pru-diff-title">We Come to You</h3>
-        <p class="pru-diff-desc">
-          Choose local pickup, convenient regional hub delivery, or trusted doorstep transport so your puppy arrives safe, calm, and happy.
-        </p>
-        <a class="pru-btn pru-btn-secondary pru-btn-sm" href="/pages/travel">Travel Options</a>
-      </div>
-
-      <div class="pru-diff-card">
-        <div class="pru-diff-icon-wrap" aria-hidden="true">
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2B5F88" stroke-width="1.8">
-            <rect x="2" y="5" width="20" height="14" rx="2.5"/>
-            <path d="M2 10h20"/>
-            <path d="M6 15h4"/>
+    <div class="pru-diff3-grid">
+      <div class="pru-diff3-col">
+        <div class="pru-diff3-icon" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="#EE6A5C">
+            <ellipse cx="5.2" cy="10.2" rx="1.9" ry="2.5" transform="rotate(-20 5.2 10.2)"/>
+            <ellipse cx="9.1" cy="6.3" rx="1.9" ry="2.5" transform="rotate(-7 9.1 6.3)"/>
+            <ellipse cx="14.9" cy="6.3" rx="1.9" ry="2.5" transform="rotate(7 14.9 6.3)"/>
+            <ellipse cx="18.8" cy="10.2" rx="1.9" ry="2.5" transform="rotate(20 18.8 10.2)"/>
+            <path d="M12 11.2c-2.6 0-5.6 3.1-5.6 5.6 0 1.7 1.3 2.8 2.9 2.8 1 0 1.8-.5 2.7-.5s1.7.5 2.7.5c1.6 0 2.9-1.1 2.9-2.8 0-2.5-3-5.6-5.6-5.6z"/>
           </svg>
         </div>
-        <h3 class="pru-diff-title">Transparent Financing</h3>
-        <p class="pru-diff-desc">
-          Clear, upfront pricing with pay-in-full, 50% deposit reservation, and flexible monthly financing options to fit your family's budget.
+        <h3 class="pru-diff3-title">We Take it Personal</h3>
+        <p class="pru-diff3-desc">
+          We have decades of experience raising our own puppies and partner exclusively with vetted breeder families who share our standards.
         </p>
-        <a class="pru-btn pru-btn-secondary pru-btn-sm" href="/pages/financing">Explore Financing</a>
+        <a class="pru-diff3-btn" href="/pages/about-us">Learn more</a>
+      </div>
+
+      <div class="pru-diff3-col">
+        <div class="pru-diff3-icon" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#EE6A5C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 6.9 4.5c2 0 3.6 1.1 5.1 2.9 1.5-1.8 3.1-2.9 5.1-2.9 3.3 0 5.5 3.3 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="#EE6A5C" stroke="none"/>
+            <path d="M4.2 12.2h3.3l1.4-2.8 2.2 5.2 1.6-3.4 1 1h6.1" stroke="#FFFFFF"/>
+          </svg>
+        </div>
+        <h3 class="pru-diff3-title">Health Guarantee</h3>
+        <p class="pru-diff3-desc">
+          Every puppy receives thorough veterinary exams, age-appropriate vaccinations, and our comprehensive health guarantee for peace of mind.
+        </p>
+        <a class="pru-diff3-btn" href="/pages/health-guarantee">Learn more</a>
+      </div>
+
+      <div class="pru-diff3-col">
+        <div class="pru-diff3-icon" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="#EE6A5C">
+            <path fill-rule="evenodd" d="M12 2.2c-3.9 0-7 3-7 6.9 0 5.1 7 12.7 7 12.7s7-7.6 7-12.7c0-3.9-3.1-6.9-7-6.9zm0 9.6a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/>
+          </svg>
+        </div>
+        <h3 class="pru-diff3-title">We Come to You</h3>
+        <p class="pru-diff3-desc">
+          Choose local pickup, convenient regional hub delivery, or trusted doorstep transport so your puppy arrives safe, calm, and happy.
+        </p>
+        <a class="pru-diff3-btn" href="/pages/travel">Learn more</a>
       </div>
     </div>
   </div>

@@ -37,7 +37,7 @@
         <link href="{{ 'choices.min.css' | asset_url }}" rel="stylesheet">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link href="{{ 'theme.css' | asset_url }}" rel="stylesheet">
         {% render 'pru-redesign-styles' %}
 
@@ -152,6 +152,9 @@
                 <nav class="pru-nav" aria-label="{{ 'general.accessibility.nav_main' | t | default: 'Main navigation' }}">
                     <ul class="pru-nav__list" role="list">
                         <li class="pru-nav__item">
+                            <a href="/collections/all?sort_by=created-descending" class="pru-nav__link">Available Puppies</a>
+                        </li>
+                        <li class="pru-nav__item">
                             <a href="/collections/all" class="pru-nav__link" aria-haspopup="true" aria-expanded="false" aria-controls="breeds-menu">
                                 Breeds
                                 <svg class="pru-nav__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -247,8 +250,8 @@
                 </nav>
 
                 <div class="pru-header__actions">
-                    <a href="/collections/all" class="pru-btn pru-btn-primary pru-btn-sm pru-header__cta">
-                        Available Puppies
+                    <a href="/pages/contact" class="pru-btn pru-btn-primary pru-btn-sm pru-header__cta">
+                        Contact Us
                     </a>
 
                     <a href="{{ routes.cart_url }}" class="pru-cart-link" aria-label="{{ 'general.accessibility.cart' | t | default: 'Cart' }}">
@@ -281,7 +284,7 @@
             <div id="mobile-menu" class="hidden pru-mobile-menu">
                 <nav class="pru-container" style="padding-block: 1rem;" aria-label="Mobile Navigation">
                     <div style="margin-bottom: 1rem;">
-                        <a href="/collections/all" class="pru-btn pru-btn-primary" style="width:100%;">Browse Available Puppies</a>
+                        <a href="/collections/all?sort_by=created-descending" class="pru-btn pru-btn-primary" style="width:100%;">Available Puppies</a>
                     </div>
                     <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.25rem;" role="list">
                         <li class="mobile-accordion" style="border-bottom:1px solid var(--color-border);">
