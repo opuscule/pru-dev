@@ -28,7 +28,7 @@ From local pickup to nationwide home delivery, discover how your puppy travels s
   endif
 -%}
 
-{%- capture pru_check -%}<svg class="pru-travel-check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10" fill="#E0F2FE"/><path d="M5.8 10.4l2.7 2.7 5.7-6" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture pru_check -%}<svg class="pru-travel-check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10" fill="#E6F0F7"/><path d="M5.8 10.4l2.7 2.7 5.7-6" fill="none" stroke="#2B5F88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
 {%- capture pru_chevron -%}<svg class="pru-travel-chevron" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
 
 <div class="pru-travel">
@@ -323,29 +323,29 @@ From local pickup to nationwide home delivery, discover how your puppy travels s
 </div>
 
 <style>
-  .pru-travel { background: #FFFFFF; color: #334155; font-size: 16px; line-height: 1.6; }
+  .pru-travel { background: #EAE3D2; color: #4B5563; font-size: 16px; line-height: 1.6; }
   .pru-travel *, .pru-travel *::before, .pru-travel *::after { box-sizing: border-box; }
   .pru-travel-wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
   .pru-travel-wrap--narrow { max-width: 880px; }
-  .pru-travel h1, .pru-travel h2 { color: #0F172A; margin: 0; letter-spacing: -0.01em; }
+  .pru-travel h1, .pru-travel h2 { color: #1F2937; margin: 0; letter-spacing: -0.01em; }
   .pru-travel p { margin: 0; }
-  .pru-travel a:focus-visible, .pru-travel summary:focus-visible { outline: 3px solid #7DD3FC; outline-offset: 3px; border-radius: 6px; }
+  .pru-travel a:focus-visible, .pru-travel summary:focus-visible { outline: 3px solid #2B5F88; outline-offset: 3px; border-radius: 6px; }
 
   /* 1. Intro */
-  .pru-travel-intro { background: #F0F9FF; padding: 64px 0 56px; padding-top: 64px; text-align: center; }
+  .pru-travel-intro { background: #EAE3D2; padding: 64px 0 56px; padding-top: 64px; text-align: center; }
   .pru-travel-h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 700; line-height: 1.15; }
-  .pru-travel-lead { max-width: 720px; margin: 18px auto 0 !important; font-size: clamp(1rem, 1.4vw, 1.15rem); color: #334155; text-wrap: balance; }
+  .pru-travel-lead { max-width: 720px; margin: 18px auto 0 !important; font-size: clamp(1rem, 1.4vw, 1.15rem); color: #4B5563; text-wrap: balance; }
   .pru-travel-pills { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .pru-travel-intro .pru-travel-wrap { max-width: 1240px; }
-  .pru-travel-pill { display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E0F2FE; border-radius: 999px; padding: 8px 16px 8px 12px; font-size: 0.92rem; font-weight: 600; color: #0F172A; box-shadow: 0 1px 2px rgba(12, 74, 110, 0.05); }
-  .pru-travel-pill svg { color: #0284C7; flex: 0 0 auto; }
+  .pru-travel-pill { display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E6F0F7; border-radius: 999px; padding: 8px 16px 8px 12px; font-size: 0.92rem; font-weight: 600; color: #1F2937; box-shadow: 0 1px 2px rgba(12, 74, 110, 0.05); }
+  .pru-travel-pill svg { color: #2B5F88; flex: 0 0 auto; }
 
   /* 2. Cards */
-  .pru-travel-options { padding: 56px 0 48px; background: #FFFFFF; }
+  .pru-travel-options { padding: 56px 0 48px; background: #EAE3D2; }
   .pru-travel-cards { display: grid; grid-template-columns: 1fr; gap: 24px; }
-  .pru-travel-card { display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(12, 74, 110, 0.12); transition: box-shadow .2s ease, transform .2s ease; }
+  .pru-travel-card { display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DDD4C1; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(12, 74, 110, 0.12); transition: box-shadow .2s ease, transform .2s ease; }
   .pru-travel-card:hover { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), 0 16px 32px -14px rgba(12, 74, 110, 0.22); transform: translateY(-2px); }
-  .pru-travel-card__media { aspect-ratio: 4 / 3; overflow: hidden; background: #F0F9FF; }
+  .pru-travel-card__media { aspect-ratio: 4 / 3; overflow: hidden; background: #F3EFE4; }
   .pru-travel-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
   .pru-travel-card__body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 22px 22px 20px; }
   .pru-travel-card__head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
@@ -353,86 +353,86 @@ From local pickup to nationwide home delivery, discover how your puppy travels s
   .pru-travel-cards { align-items: stretch; }
   .pru-travel-cards:has(.pru-travel-card__more[open]) { align-items: start; }
   .pru-travel-card__title { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
-  .pru-travel-badge { display: inline-block; background: #E0F2FE; color: #0369A1; border-radius: 999px; padding: 3px 11px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; line-height: 1.5; }
-  .pru-travel-card__text { color: #334155; font-size: 0.96rem; margin-bottom: 16px !important; }
+  .pru-travel-badge { display: inline-block; background: #E6F0F7; color: #1F4A6D; border-radius: 999px; padding: 3px 11px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; line-height: 1.5; }
+  .pru-travel-card__text { color: #4B5563; font-size: 0.96rem; margin-bottom: 16px !important; }
   .pru-travel-highlights, .pru-travel-list { list-style: none; margin: 0; padding: 0; }
-  .pru-travel-highlights li, .pru-travel-list li { display: flex; align-items: flex-start; gap: 10px; color: #334155; line-height: 1.5; }
+  .pru-travel-highlights li, .pru-travel-list li { display: flex; align-items: flex-start; gap: 10px; color: #4B5563; line-height: 1.5; }
   .pru-travel-highlights li { font-size: 0.94rem; margin-bottom: 9px; }
   .pru-travel-list li { margin-bottom: 10px; }
   .pru-travel-check { flex: 0 0 auto; margin-top: 3px; }
-  .pru-travel-more { margin-top: auto; padding-top: 14px; align-self: flex-start; color: #0284C7; font-weight: 700; font-size: 0.95rem; text-decoration: none; }
-  .pru-travel-more:hover { color: #0369A1; text-decoration: underline; }
+  .pru-travel-more { margin-top: auto; padding-top: 14px; align-self: flex-start; color: #2B5F88; font-weight: 700; font-size: 0.95rem; text-decoration: none; }
+  .pru-travel-more:hover { color: #1F4A6D; text-decoration: underline; }
 
   /* Inline card details */
   .pru-travel-card__more { margin-top: auto; padding-top: 6px; border-top: 1px solid #F1F5F9; }
-  .pru-travel-card__more-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; color: #0284C7; font-weight: 700; font-size: 0.95rem; padding-top: 10px; }
+  .pru-travel-card__more-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; color: #2B5F88; font-weight: 700; font-size: 0.95rem; padding-top: 10px; }
   .pru-travel-card__more-summary::-webkit-details-marker { display: none; }
   .pru-travel-card__more-summary::marker { content: ""; }
-  .pru-travel-card__more-summary:hover { color: #0369A1; }
+  .pru-travel-card__more-summary:hover { color: #1F4A6D; }
   .pru-travel-card__more-summary .pru-travel-chevron { width: 18px; height: 18px; }
-  .pru-travel-card__more-body { padding-top: 12px; color: #334155; font-size: 0.92rem; }
+  .pru-travel-card__more-body { padding-top: 12px; color: #4B5563; font-size: 0.92rem; }
   .pru-travel-card__more-body .pru-travel-list li { margin-bottom: 8px; font-size: 0.92rem; }
   .pru-travel-card__more-body p + ul, .pru-travel-card__more-body ul + p { margin-top: 10px !important; }
   .pru-travel-card__more-body .pru-travel-reminder { margin-top: 12px; padding: 12px; font-size: 0.9rem; }
   .pru-travel-options .pru-travel-eligibility { max-width: 880px; margin: 24px auto 0; }
 
   /* 5. FAQ accordions */
-  .pru-travel-details { padding: 64px 0 56px; background: #FFFFFF; }
+  .pru-travel-details { padding: 64px 0 56px; background: #F3EFE4; }
   .pru-travel-h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; text-align: center; margin-bottom: 28px !important; line-height: 1.25; }
   .pru-travel-accordions { display: flex; flex-direction: column; gap: 12px; }
-  .pru-travel-acc { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; scroll-margin-top: 110px; transition: border-color .2s ease; }
-  .pru-travel-acc[open] { border-color: #BAE6FD; }
+  .pru-travel-acc { background: #FFFFFF; border: 1px solid #DDD4C1; border-radius: 12px; scroll-margin-top: 110px; transition: border-color .2s ease; }
+  .pru-travel-acc[open] { border-color: #2B5F88; }
   .pru-travel-acc__summary { display: flex; align-items: center; gap: 12px; padding: 18px 22px; cursor: pointer; list-style: none; }
   .pru-travel-acc__summary::-webkit-details-marker { display: none; }
   .pru-travel-acc__summary::marker { content: ""; }
-  .pru-travel-acc__title { flex: 1 1 auto; font-size: 1.15rem; font-weight: 700; color: #0F172A; }
+  .pru-travel-acc__title { flex: 1 1 auto; font-size: 1.15rem; font-weight: 700; color: #1F2937; }
   .pru-travel-acc__sub { font-weight: 500; color: #64748B; font-size: 0.95rem; }
-  .pru-travel-chevron { flex: 0 0 auto; color: #0284C7; transition: transform .25s ease; }
+  .pru-travel-chevron { flex: 0 0 auto; color: #2B5F88; transition: transform .25s ease; }
   details[open] > summary .pru-travel-chevron { transform: rotate(180deg); }
-  .pru-travel-acc__body { padding: 0 22px 22px; color: #334155; }
+  .pru-travel-acc__body { padding: 0 22px 22px; color: #4B5563; }
   .pru-travel-acc__body p + p, .pru-travel-acc__body ul + p, .pru-travel-acc__body p + ul { margin-top: 12px !important; }
   .pru-travel-acc__body .pru-travel-list { margin-top: 14px; }
   .pru-travel-note { color: #64748B; font-style: italic; }
-  .pru-travel-reminder { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 14px 16px; background: #F0F9FF; border: 1px solid #E0F2FE; border-radius: 10px; }
-  .pru-travel-reminder svg { color: #0284C7; flex: 0 0 auto; margin-top: 2px; }
-  .pru-travel-eligibility { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; font-size: 0.94rem; color: #475569; }
-  .pru-travel-eligibility svg { color: #0284C7; flex: 0 0 auto; margin-top: 2px; }
-  .pru-travel-acc.is-target { border-color: #0284C7; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
+  .pru-travel-reminder { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 14px 16px; background: #F3EFE4; border: 1px solid #E6F0F7; border-radius: 10px; }
+  .pru-travel-reminder svg { color: #2B5F88; flex: 0 0 auto; margin-top: 2px; }
+  .pru-travel-eligibility { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; padding: 14px 16px; background: #F3EFE4; border: 1px solid #DDD4C1; border-radius: 10px; font-size: 0.94rem; color: #475569; }
+  .pru-travel-eligibility svg { color: #2B5F88; flex: 0 0 auto; margin-top: 2px; }
+  .pru-travel-acc.is-target { border-color: #2B5F88; box-shadow: 0 0 0 3px rgba(43, 95, 136, 0.18); }
 
   /* 4. Steps */
-  .pru-travel-steps { background: #F0F9FF; padding: 56px 0; }
+  .pru-travel-steps { background: #F3EFE4; padding: 56px 0; }
   .pru-travel-steps__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 20px; counter-reset: pru-step; }
-  .pru-travel-step { display: flex; gap: 16px; align-items: flex-start; background: #FFFFFF; border: 1px solid #E0F2FE; border-radius: 14px; padding: 22px; }
-  .pru-travel-step__num { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; background: #0284C7; color: #FFFFFF; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
-  .pru-travel-step p { color: #334155; padding-top: 6px; }
+  .pru-travel-step { display: flex; gap: 16px; align-items: flex-start; background: #FFFFFF; border: 1px solid #DDD4C1; border-radius: 14px; padding: 22px; }
+  .pru-travel-step__num { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; background: #2B5F88; color: #FFFFFF; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+  .pru-travel-step p { color: #4B5563; padding-top: 6px; }
 
   /* 5. FAQ */
-  .pru-travel-faq { padding: 64px 0 48px; background: #FFFFFF; }
+  .pru-travel-faq { padding: 64px 0 48px; background: #EAE3D2; }
   .pru-travel-acc--faq .pru-travel-acc__summary { padding: 15px 20px; }
   .pru-travel-acc--faq .pru-travel-acc__title { font-size: 1.02rem; font-weight: 600; }
   .pru-travel-acc--faq .pru-travel-acc__body { padding: 0 20px 18px; font-size: 0.96rem; }
 
   /* 6. CTA */
-  .pru-travel-cta { padding: 16px 0 48px; background: #FFFFFF; }
-  .pru-travel-cta__box { background: #0C4A6E; border-radius: 18px; padding: 48px 24px; text-align: center; }
+  .pru-travel-cta { padding: 16px 0 48px; background: #EAE3D2; }
+  .pru-travel-cta__box { background: #204462; border-radius: 18px; padding: 48px 24px; text-align: center; }
   .pru-travel-cta__title { color: #FFFFFF !important; font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 700; margin-bottom: 26px !important; }
   .pru-travel-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   .pru-travel-btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 26px; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid transparent; transition: background .2s ease, color .2s ease, border-color .2s ease; }
-  .pru-travel-btn--primary { background: #FFFFFF; color: #0C4A6E; }
-  .pru-travel-btn--primary:hover { background: #E0F2FE; color: #0C4A6E; }
+  .pru-travel-btn--primary { background: #EE6A5C; color: #FFFFFF; border-color: #EE6A5C; }
+  .pru-travel-btn--primary:hover { background: #D8574A; color: #FFFFFF; border-color: #D8574A; }
   .pru-travel-btn--outline { background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.7); }
   .pru-travel-btn--outline:hover { background: rgba(255, 255, 255, 0.12); border-color: #FFFFFF; color: #FFFFFF; }
 
   /* 7. Disclaimer */
-  .pru-travel-legal { padding: 0 0 56px; background: #FFFFFF; }
-  .pru-travel-disclaimer { border-top: 1px solid #E2E8F0; }
+  .pru-travel-legal { padding: 0 0 56px; background: #EAE3D2; }
+  .pru-travel-disclaimer { border-top: 1px solid #DDD4C1; }
   .pru-travel-disclaimer__summary { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 18px 0 6px; cursor: pointer; list-style: none; color: #64748B; font-size: 0.85rem; font-weight: 600; }
   .pru-travel-disclaimer__summary::-webkit-details-marker { display: none; }
   .pru-travel-disclaimer__summary::marker { content: ""; }
   .pru-travel-disclaimer__summary .pru-travel-chevron { width: 16px; height: 16px; color: #64748B; }
   .pru-travel-disclaimer__body { padding: 10px 0 0; color: #64748B; font-size: 0.82rem; line-height: 1.6; }
   .pru-travel-disclaimer__body p + p { margin-top: 10px !important; }
-  .pru-travel-disclaimer__body a { color: #0369A1; text-decoration: underline; }
+  .pru-travel-disclaimer__body a { color: #1F4A6D; text-decoration: underline; }
 
   @media (min-width: 640px) {
     .pru-travel-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }

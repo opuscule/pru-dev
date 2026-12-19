@@ -28,9 +28,9 @@
         <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon-32.png' | asset_url }}">
         <link rel="icon" type="image/png" sizes="16x16" href="{{ 'favicon-16.png' | asset_url }}">
         <link rel="manifest" href="{{ 'site.webmanifest' | asset_url }}">
-        <link rel="mask-icon" href="{{ 'favicon.svg' | asset_url }}" color="#0284C7">
-        <meta name="msapplication-TileColor" content="#0C4A6E">
-        <meta name="theme-color" content="#0C4A6E">
+        <link rel="mask-icon" href="{{ 'favicon.svg' | asset_url }}" color="#2B5F88">
+        <meta name="msapplication-TileColor" content="#204462">
+        <meta name="theme-color" content="#204462">
 
         {%- comment -%} Localized fonts & Choices assets {%- endcomment -%}
         <link href="{{ 'fonts.css' | asset_url }}" rel="stylesheet">
@@ -158,21 +158,48 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 10-6 6-6-6"/>
                                 </svg>
                             </a>
-                            <ul id="breeds-menu" class="pru-nav__dropdown pru-nav__dropdown--breeds">
-                                <li>
-                                    <a href="/collections/all?sort_by=created-descending" class="pru-nav__sublink pru-nav__sublink--all">All Available Puppies</a>
-                                </li>
-                                {%- for collection in collections -%}
-                                    {%- assign active_count = collection.products | where: 'available', true | size -%}
-                                    {%- if active_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
-                                        <li>
-                                            <a href="{{ collection.url }}" class="pru-nav__sublink">
-                                                {{ collection.title }}
-                                            </a>
-                                        </li>
-                                    {%- endif -%}
-                                {%- endfor -%}
-                            </ul>
+                            <div id="breeds-menu" class="pru-nav__dropdown pru-nav__dropdown--breeds">
+                                {%- comment -%} Breeds menu: All Available Puppies, then Popular Breeds (Top 8) + More Breeds A-Z {%- endcomment -%}
+                                {%- assign pru_popular_handles = 'beagle,dachshund,german-shepherd,golden-retriever,goldendoodle,labrador-retriever,poodle,rottweiler' | split: ',' -%}
+                                {%- assign pru_breed_collections = collections | sort: 'title' -%}
+                                <a href="/collections/all" class="pru-breeds-menu__all">
+                                    <span>All Available Puppies</span>
+                                    <span class="pru-breeds-menu__arrow" aria-hidden="true">&rarr;</span>
+                                </a>
+                                <div class="pru-breeds-menu__body">
+                                    <div class="pru-breeds-menu__col pru-breeds-menu__col--popular">
+                                        <p class="pru-breeds-menu__heading" id="breeds-menu-popular">Popular Breeds</p>
+                                        <ul class="pru-breeds-menu__list" role="list" aria-labelledby="breeds-menu-popular">
+                                            {%- for pru_handle in pru_popular_handles -%}
+                                                {%- assign pru_pop = collections[pru_handle] -%}
+                                                {%- if pru_pop.handle != blank -%}
+                                                    {%- assign active_count = pru_pop.products | where: 'available', true | size -%}
+                                                    {%- if active_count >= 1 -%}
+                                                        <li>
+                                                            <a href="{{ pru_pop.url }}" class="pru-nav__sublink">{{ pru_pop.title }}</a>
+                                                        </li>
+                                                    {%- endif -%}
+                                                {%- endif -%}
+                                            {%- endfor -%}
+                                        </ul>
+                                    </div>
+                                    <div class="pru-breeds-menu__col pru-breeds-menu__col--more">
+                                        <p class="pru-breeds-menu__heading" id="breeds-menu-more">More Breeds A&ndash;Z</p>
+                                        <ul class="pru-breeds-menu__list pru-breeds-menu__list--cols" role="list" aria-labelledby="breeds-menu-more">
+                                            {%- for collection in pru_breed_collections -%}
+                                                {%- assign active_count = collection.products | where: 'available', true | size -%}
+                                                {%- if active_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
+                                                    {%- unless pru_popular_handles contains collection.handle -%}
+                                                        <li>
+                                                            <a href="{{ collection.url }}" class="pru-nav__sublink">{{ collection.title }}</a>
+                                                        </li>
+                                                    {%- endunless -%}
+                                                {%- endif -%}
+                                            {%- endfor -%}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
                         </li>
 
                         <li class="pru-nav__item">
@@ -265,15 +292,36 @@
                                 </svg>
                             </button>
                             <div class="mobile-accordion-content hidden" style="padding-bottom:0.75rem;padding-left:0.75rem;">
-                                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.2rem;">
-                                    <li><a href="/collections/all?sort_by=created-descending" class="pru-nav__sublink pru-nav__sublink--all">All Puppies</a></li>
-                                    {%- for collection in collections -%}
-                                        {%- assign active_count = collection.products | where: 'available', true | size -%}
-                                        {%- if active_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
-                                            <li><a href="{{ collection.url }}" class="pru-nav__sublink">{{ collection.title }}</a></li>
-                                        {%- endif -%}
-                                    {%- endfor -%}
-                                </ul>
+                                <div class="pru-mobile-breeds">
+                                    {%- assign pru_popular_handles = 'beagle,dachshund,german-shepherd,golden-retriever,goldendoodle,labrador-retriever,poodle,rottweiler' | split: ',' -%}
+                                    {%- assign pru_breed_collections = collections | sort: 'title' -%}
+                                    <ul class="pru-mobile-breeds__list" role="list">
+                                        <li><a href="/collections/all" class="pru-nav__sublink pru-nav__sublink--all">All Available Puppies <span aria-hidden="true">&rarr;</span></a></li>
+                                    </ul>
+                                    <p class="pru-mobile-breeds__heading">Popular Breeds</p>
+                                    <ul class="pru-mobile-breeds__list pru-mobile-breeds__list--popular" role="list">
+                                        {%- for pru_handle in pru_popular_handles -%}
+                                            {%- assign pru_pop = collections[pru_handle] -%}
+                                            {%- if pru_pop.handle != blank -%}
+                                                {%- assign active_count = pru_pop.products | where: 'available', true | size -%}
+                                                {%- if active_count >= 1 -%}
+                                                    <li><a href="{{ pru_pop.url }}" class="pru-nav__sublink">{{ pru_pop.title }}</a></li>
+                                                {%- endif -%}
+                                            {%- endif -%}
+                                        {%- endfor -%}
+                                    </ul>
+                                    <p class="pru-mobile-breeds__heading">More Breeds A&ndash;Z</p>
+                                    <ul class="pru-mobile-breeds__list" role="list">
+                                        {%- for collection in pru_breed_collections -%}
+                                            {%- assign active_count = collection.products | where: 'available', true | size -%}
+                                            {%- if active_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
+                                                {%- unless pru_popular_handles contains collection.handle -%}
+                                                    <li><a href="{{ collection.url }}" class="pru-nav__sublink">{{ collection.title }}</a></li>
+                                                {%- endunless -%}
+                                            {%- endif -%}
+                                        {%- endfor -%}
+                                    </ul>
+                                </div>
                             </div>
                         </li>
 

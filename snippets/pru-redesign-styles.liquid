@@ -14,33 +14,41 @@
 
 :root {
   /* Classic Warm Trust — Brand Palette */
-  --color-navy: #0F172A;
-  --color-trust-blue: #0284C7;
-  --color-trust-blue-hover: #0369A1;
-  --color-sky-soft: #F0F9FF;
-  --color-sky-tint: #E0F2FE;
-  --color-cream: #FFFFFF;
+  --color-navy: #1F2937;
+  --color-trust-blue: #2B5F88;
+  --color-trust-blue-hover: #1F4A6D;
+  --color-sky-soft: #F3EFE4;
+  --color-sky-tint: #E6F0F7;
+  --color-cream: #EAE3D2;
   --color-white: #FFFFFF;
-  --color-border: #E2E8F0;
+  --color-border: #DDD4C1;
   --color-amber: #D97706;
-  --color-text-heading: #0F172A;
-  --color-text-body: #334155;
-  --color-text-muted: #64748B;
+  --color-text-heading: #1F2937;
+  --color-text-body: #4B5563;
+  --color-text-muted: #6B7280;
 
   /* Mapped legacy theme tokens so inner pages inherit the Classic Warm Trust palette */
-  --color-primary: #0284C7;
-  --card-primary: #0F172A;
-  --color-primary-hover: #0369A1;
-  --color-secondary: #0F172A;
-  --color-body-copy: #334155;
-  --color-bg-light: #F0F9FF;
-  --color-bg-extralight: #FFFFFF;
+  --color-primary: #2B5F88;
+  --card-primary: #1F2937;
+  --color-primary-hover: #1F4A6D;
+  --color-secondary: #204462;
+  --color-body-copy: #4B5563;
+  --color-bg-light: #F3EFE4;
+  --color-bg-extralight: #EAE3D2;
   --color-bg-card: #FFFFFF;
-  --color-black: #0F172A;
+  --color-black: #1F2937;
   --font-titles: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body-copy: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: var(--font-body-copy);
   --width-container-content: 1240px;
+
+  /* Approved Slate Blue + Coral CTAs on Medium Cream (60-30-10) */
+  --color-bg-main: #EAE3D2;
+  --color-soft-cream: #F3EFE4;
+  --color-deep-slate: #204462;
+  --color-blue-tint: #E6F0F7;
+  --color-coral: #EE6A5C;
+  --color-coral-hover: #D8574A;
 }
 
 html {
@@ -219,7 +227,7 @@ p:empty {
    TOP TRUST BAR & HEADER
    ========================================================================== */
 .pru-topbar {
-  background-color: #0284C7;
+  background-color: #204462;
   color: rgba(255, 255, 255, 0.92);
   font-size: 0.8125rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -239,7 +247,7 @@ p:empty {
   align-items: center;
   gap: 0.5rem;
   font-weight: 500;
-  color: #E0F2FE;
+  color: #E6F0F7;
   letter-spacing: 0.01em;
 }
 
@@ -264,7 +272,7 @@ p:empty {
 }
 
 .pru-topbar__link:hover {
-  color: #E0F2FE;
+  color: #E6F0F7;
 }
 
 .pru-topbar__social {
@@ -568,10 +576,10 @@ p:empty {
    ========================================================================== */
 .pru-hero {
   position: relative;
-  background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+  background: linear-gradient(135deg, #EAE3D2 0%, #F3EFE4 100%);
   padding-top: 2.75rem;
   padding-bottom: 3rem;
-  color: #0F172A;
+  color: #1F2937;
   overflow: visible;
 }
 
@@ -613,9 +621,9 @@ p:empty {
   gap: 0.5rem;
   padding: 0.42rem 0.95rem;
   border-radius: 9999px;
-  background-color: #E0F2FE;
-  border: 1px solid #BAE6FD;
-  color: #0284C7;
+  background-color: #E6F0F7;
+  border: 1px solid #C9DCEA;
+  color: #2B5F88;
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -628,7 +636,7 @@ p:empty {
 
 .pru-hero__title {
   font-family: var(--font-titles);
-  color: #0F172A;
+  color: #1F2937;
   font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.5rem);
   font-weight: 600;
   line-height: 1.08;
@@ -636,7 +644,7 @@ p:empty {
 }
 
 .pru-hero__subtitle {
-  color: #334155;
+  color: #4B5563;
   font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.18rem);
   line-height: 1.6;
   max-width: 560px;
@@ -652,15 +660,15 @@ p:empty {
 
 .pru-btn-outline-blue {
   background-color: #FFFFFF;
-  color: #0284C7;
-  border-color: #0284C7;
+  color: #2B5F88;
+  border-color: #2B5F88;
 }
 
 .pru-btn-outline-blue:hover,
 .pru-btn-outline-blue:focus-visible {
-  background-color: #E0F2FE;
-  color: #0284C7;
-  border-color: #0284C7;
+  background-color: #E6F0F7;
+  color: #2B5F88;
+  border-color: #2B5F88;
   transform: translateY(-1px);
 }
 
@@ -697,7 +705,7 @@ p:empty {
   border-radius: 1rem;
   padding: 0.85rem;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
-  border: 1px solid #E2E8F0;
+  border: 1px solid #DDD4C1;
   max-width: 640px;
 }
 
@@ -928,7 +936,7 @@ p:empty {
 .pru-puppy-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
-  border-color: #BCCCDC;
+  border-color: #CFC4AD;
 }
 
 .pru-puppy-card__media {
@@ -1121,7 +1129,7 @@ p:empty {
   align-items: center;
   justify-content: center;
   color: var(--color-trust-blue);
-  background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+  background: linear-gradient(135deg, #F3EFE4 0%, #E6F0F7 100%);
 }
 
 .pru-breed-card__body {
@@ -1544,8 +1552,8 @@ p:empty {
    FINAL DEEP-NAVY CONVERSION BANNER
    ========================================================================== */
 .pru-final-cta {
-  background: radial-gradient(circle at 82% 20%, rgba(2, 132, 199, 0.55) 0%, rgba(12, 74, 110, 1) 62%);
-  background-color: #0C4A6E;
+  background: radial-gradient(circle at 82% 20%, rgba(43, 95, 136, 0.6) 0%, rgba(32, 68, 98, 1) 62%);
+  background-color: #204462;
   color: #FFFFFF;
   padding-block: 4.75rem;
   text-align: center;
@@ -1561,7 +1569,7 @@ p:empty {
 }
 
 .pru-final-cta__sub {
-  color: #E0F2FE;
+  color: #E6F0F7;
   font-size: 1.08rem;
   max-width: 620px;
   margin-inline: auto;
@@ -1593,8 +1601,8 @@ p:empty {
    DEEP-NAVY FOOTER
    ========================================================================== */
 .pru-footer {
-  background-color: #0C4A6E;
-  color: #E0F2FE;
+  background-color: #204462;
+  color: #E6F0F7;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 3.75rem;
   padding-bottom: 2rem;
@@ -1648,7 +1656,7 @@ p:empty {
 }
 
 .pru-footer__link {
-  color: #E0F2FE;
+  color: #E6F0F7;
   text-decoration: none;
   font-size: 0.9375rem;
   transition: color 0.15s ease;
@@ -1722,5 +1730,204 @@ p:empty {
 
 .pru-footer-icon path {
   fill: #FFFFFF !important;
+}
+
+/* ===== Breeds mega-dropdown (desktop) + mobile breeds groups ===== */
+.pru-nav__dropdown--breeds {
+  width: min(620px, calc(100vw - 2rem));
+  min-width: 0;
+  padding: 0;
+  display: none;
+  max-height: min(72vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+}
+
+.pru-nav__item:hover > .pru-nav__dropdown--breeds,
+.pru-nav__item:focus-within > .pru-nav__dropdown--breeds,
+.pru-nav__item.is-open > .pru-nav__dropdown--breeds {
+  display: block;
+}
+
+.pru-breeds-menu__all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-trust-blue);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pru-breeds-menu__all:hover,
+.pru-breeds-menu__all:focus-visible {
+  background-color: #F3EFE4;
+  color: var(--color-navy);
+}
+
+.pru-breeds-menu__arrow {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.pru-breeds-menu__body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  align-items: stretch;
+}
+
+.pru-breeds-menu__col {
+  padding: 0.85rem 0.65rem 1rem;
+  min-width: 0;
+}
+
+.pru-breeds-menu__col--popular {
+  background-color: #F3EFE4;
+  border-right: 1px solid var(--color-border);
+  border-bottom-left-radius: 0.8rem;
+}
+
+.pru-breeds-menu__heading,
+.pru-mobile-breeds__heading {
+  margin: 0 0 0.35rem;
+  padding: 0 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.pru-breeds-menu__list,
+.pru-mobile-breeds__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pru-breeds-menu__list--cols {
+  columns: 2;
+  column-gap: 16px;
+}
+
+.pru-breeds-menu__list--cols > li {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 4px;
+}
+
+.pru-breeds-menu__list > li,
+.pru-mobile-breeds__list > li {
+  min-width: 0;
+}
+
+.pru-nav__dropdown--breeds .pru-nav__sublink {
+  padding: 0.42rem 0.75rem;
+  line-height: 1.3;
+}
+
+.pru-nav__dropdown--breeds .pru-nav__sublink:hover,
+.pru-nav__dropdown--breeds .pru-nav__sublink:focus-visible,
+.pru-mobile-breeds .pru-nav__sublink:hover,
+.pru-mobile-breeds .pru-nav__sublink:focus-visible {
+  background-color: #F3EFE4;
+  color: var(--color-navy);
+}
+
+.pru-mobile-breeds__heading {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.pru-mobile-breeds__list--popular {
+  padding: 0.25rem;
+  background-color: #F3EFE4;
+  border-radius: 0.625rem;
+}
+
+.pru-mobile-breeds .pru-nav__sublink--all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* ===== Approved palette: Slate Blue + Coral CTAs on Medium Cream ===== */
+.pru-finder__field {
+  background-color: #FFFFFF;
+}
+.pru-trust-icon,
+.pru-eyebrow,
+.pru-puppy-card__pill,
+.pru-breed-card__count {
+  background-color: var(--color-blue-tint, #E6F0F7);
+}
+.pricing-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border, #DDD4C1);
+}
+#ask-modal > div {
+  background-color: #FFFFFF !important;
+}
+#checkoutBtn:not(:disabled) {
+  background-color: #EE6A5C !important;
+  border-color: #EE6A5C !important;
+  color: #FFFFFF !important;
+}
+#checkoutBtn:not(:disabled):hover {
+  background-color: #D8574A !important;
+  border-color: #D8574A !important;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #D8574A;
+  border-color: #D8574A;
+  color: #FFFFFF;
+}
+/* Primary CTA buttons: logo coral */
+.btn-primary,
+.pru-btn-primary {
+  background-color: #EE6A5C;
+  border-color: #EE6A5C;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(238, 106, 92, 0.28);
+}
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-primary:focus,
+.pru-btn-primary:hover,
+.pru-btn-primary:focus-visible {
+  background-color: #D8574A;
+  border-color: #D8574A;
+  color: #FFFFFF;
+}
+/* Secondary outlined buttons: slate blue */
+.btn-secondary,
+.pru-btn-secondary {
+  color: #2B5F88;
+  border-color: #2B5F88;
+}
+.btn-secondary:hover,
+.btn-secondary:focus-visible,
+.pru-btn-secondary:hover,
+.pru-btn-secondary:focus-visible {
+  background-color: #2B5F88;
+  border-color: #2B5F88;
+  color: #FFFFFF;
+}
+.pru-puppy-card__cta {
+  background-color: #EE6A5C;
+  color: #FFFFFF;
+}
+.pru-puppy-card-link:hover .pru-puppy-card__cta,
+.pru-puppy-card:hover .pru-puppy-card__cta {
+  background-color: #D8574A;
 }
 </style>
