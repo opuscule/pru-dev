@@ -2068,3 +2068,121 @@ h1, h2, h3, h4, h5, h6,
 .pru-about-grid .pru-eyebrow::after {
   content: none;
 }
+
+/* ==========================================================================
+   "READY TO GO HOME" FILTER (puppies 8+ weeks old)
+   ========================================================================== */
+.pru-ready-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 9999px;
+  border: 1.5px solid #DDD4C1;
+  background-color: #FFFFFF;
+  color: #1F2937;
+  font-family: var(--font-body-copy);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.pru-ready-toggle:hover {
+  border-color: #2B5F88;
+  color: #204462;
+}
+
+.pru-ready-toggle:focus-visible {
+  outline: 2px solid #2B5F88;
+  outline-offset: 2px;
+}
+
+.pru-ready-toggle__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 9999px;
+  border: 1.5px solid #DDD4C1;
+  color: transparent;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.pru-ready-toggle__check svg {
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.pru-ready-toggle[aria-pressed="true"] {
+  background-color: #E6F0F7;
+  border-color: #2B5F88;
+  color: #204462;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(32, 68, 98, 0.12);
+}
+
+.pru-ready-toggle[aria-pressed="true"] .pru-ready-toggle__check {
+  background-color: #2B5F88;
+  border-color: #2B5F88;
+  color: #FFFFFF;
+}
+
+/* Homepage Quick Puppy Finder: compact pill row under Breed / Gender / Find */
+.pru-finder__options {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.45rem 0.35rem 0.15rem;
+}
+
+.pru-finder__ready {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.pru-finder__hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #6B7280);
+}
+
+/* Collection filter results */
+.pru-filter-count {
+  text-align: center;
+  margin: -1.5rem auto 1.5rem;
+  font-size: 0.9rem;
+  color: #4B5563;
+}
+
+.pru-filter-count[hidden],
+.pru-filter-empty[hidden] {
+  display: none !important;
+}
+
+.pru-filter-empty {
+  max-width: 36rem;
+  margin: 0 auto 4rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: #FFFFFF;
+  border: 1px solid #DDD4C1;
+  border-radius: 1rem;
+}
+
+.pru-filter-empty__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 0.35rem;
+}
+
+.pru-filter-empty__text {
+  color: #4B5563;
+  margin-bottom: 1.25rem;
+}

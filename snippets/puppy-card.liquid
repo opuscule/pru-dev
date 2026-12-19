@@ -27,11 +27,18 @@
   {%- assign availability_val = p.metafields.custom.availability.value | default: p.metafields.custom.availability -%}
   {%- assign dob_val = p.metafields.custom.dob.value | default: p.metafields.custom.dob -%}
   {%- assign weeks = blank -%}
+  {%- assign ready_to_go_home = false -%}
+  {%- assign age_days = blank -%}
   {%- if dob_val != blank -%}
     {%- assign dob_ts = dob_val | date: '%s' | plus: 0 -%}
     {%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
     {%- assign diff = now_ts | minus: dob_ts -%}
     {%- assign weeks = diff | divided_by: 604800 | round: 0 -%}
+    {%- comment -%} Ready to go home = 8 weeks (56 days) old or older. Missing/invalid birthdate = not ready. {%- endcomment -%}
+    {%- assign age_days = diff | divided_by: 86400 -%}
+    {%- if age_days >= 56 -%}
+      {%- assign ready_to_go_home = true -%}
+    {%- endif -%}
   {%- endif -%}
 
   {%- assign wrap_link = link_entire_card | default: true -%}
@@ -42,6 +49,8 @@
       class="pru-puppy-card puppy-card"
       data-sex="{{ sex | escape }}"
       data-travel="{% if weeks != blank and weeks < 8 %}false{% else %}true{% endif %}"
+      data-ready-to-go-home="{% if ready_to_go_home %}true{% else %}false{% endif %}"
+      data-age-days="{{ age_days }}"
     >
       <div class="pru-puppy-card__media">
         {%- if hero -%}
@@ -108,6 +117,8 @@
       class="pru-puppy-card-link puppy-card"
       data-sex="{{ sex | escape }}"
       data-travel="{% if weeks != blank and weeks < 8 %}false{% else %}true{% endif %}"
+      data-ready-to-go-home="{% if ready_to_go_home %}true{% else %}false{% endif %}"
+      data-age-days="{{ age_days }}"
     >
       {{ card_inner }}
     </a>

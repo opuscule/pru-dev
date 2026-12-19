@@ -64,6 +64,21 @@
             Find Puppies
           </button>
         </div>
+        <div class="pru-finder__options">
+          <button
+            type="button"
+            id="pru-finder-ready"
+            class="pru-ready-toggle pru-finder__ready"
+            aria-pressed="false"
+            title="Only show puppies that are 8 weeks old or older"
+          >
+            <span class="pru-ready-toggle__check" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </span>
+            Ready to go home
+          </button>
+          <span class="pru-finder__hint">8+ weeks old</span>
+        </div>
       </form>
     </div>
 
@@ -396,6 +411,14 @@
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     var finderForm = document.getElementById('pru-quick-finder');
+    var finderReady = document.getElementById('pru-finder-ready');
+    if (finderReady) {
+      finderReady.addEventListener('click', function () {
+        var on = finderReady.getAttribute('aria-pressed') === 'true';
+        finderReady.setAttribute('aria-pressed', on ? 'false' : 'true');
+        finderReady.classList.toggle('is-active', !on);
+      });
+    }
     if (finderForm) {
       finderForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -405,6 +428,11 @@
         if (sexSelect && sexSelect.value) {
           var sep = targetUrl.indexOf('?') === -1 ? '?' : '&';
           targetUrl += sep + 'sex=' + encodeURIComponent(sexSelect.value);
+        }
+        var readyToggle = document.getElementById('pru-finder-ready');
+        if (readyToggle && readyToggle.getAttribute('aria-pressed') === 'true') {
+          var readySep = targetUrl.indexOf('?') === -1 ? '?' : '&';
+          targetUrl += readySep + 'ready=1';
         }
         window.location.href = targetUrl;
       });

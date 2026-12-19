@@ -93,16 +93,19 @@
                                         </label>
                                     </div>
 
-                                    <div class="filter-group mr-0 sm:mr-12 mb-4 sm:mb-0 text-center sm:text-left" data-filter-group="ready">
-                                        <p class="font-bold mb-1">Is Ready to Travel:</p>
-                                        <label class="mr-3">
-                                            <input type="radio" name="readyToTravel" class="mr-2" value="true" data-filter="ready">
-                                            Yes
-                                        </label>
-                                        <label class="mr-0 sm:mr-3">
-                                            <input type="radio" name="readyToTravel" class="mr-2" value="false" data-filter="ready">
-                                            No
-                                        </label>
+                                    <div class="filter-group pru-ready-filter mr-0 sm:mr-8 mb-4 sm:mb-0 text-center sm:text-left" data-filter-group="ready-to-go-home">
+                                        <button
+                                            type="button"
+                                            id="pru-ready-toggle"
+                                            class="pru-ready-toggle"
+                                            aria-pressed="false"
+                                            title="Show only puppies that are 8 weeks old or older"
+                                        >
+                                            <span class="pru-ready-toggle__check" aria-hidden="true">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                                            </span>
+                                            Ready to go home
+                                        </button>
                                     </div>
 
                                     <button type="button" class="btn btn-primary text-sm" id="filter-reset">Reset</button>
@@ -131,6 +134,14 @@
                             {% for product in sorted_products %}
                                 {% render 'puppy-card', product: product %}
                             {% endfor %}
+                        </div>
+
+                        <p class="pru-filter-count" id="pru-filter-count" aria-live="polite" hidden></p>
+
+                        <div class="pru-filter-empty" id="filter-no-results" hidden>
+                            <p class="pru-filter-empty__title">No puppies match these filters right now.</p>
+                            <p class="pru-filter-empty__text">Try clearing your filters to see every available puppy.</p>
+                            <button type="button" class="btn btn-primary text-sm" id="filter-reset-inline">Clear filters</button>
                         </div>
                     {% endif %}
 
@@ -198,35 +209,65 @@
 
 {% javascript %}
     (function () {
-        function applyFilters() {
-            const gender = document.querySelector('input[name="gender"]:checked')?.value || '';
-            const ready = document.querySelector('input[name="readyToTravel"]:checked')?.value || '';
-            const cards = document.querySelectorAll('.collection-products .puppy-card');
-            let visibleCount = 0;
-            cards.forEach((card) => {
-                const sex = (card.getAttribute('data-sex') || '').toLowerCase();
-                const travel = (card.getAttribute('data-travel') || '').toLowerCase();
-                let show = true;
+        var readyToggle = document.getElementById('pru-ready-toggle');
+
+        function isReadyOn() {
+            return !!readyToggle && readyToggle.getAttribute('aria-pressed') === 'true';
+        }
+
+        function setReady(on) {
+            if (!readyToggle) return;
+            readyToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+            readyToggle.classList.toggle('is-active', !!on);
+        }
+
+        // Keep ?ready=1 (and ?sex=) in the address bar so filtered views can be shared
+        function syncUrl() {
+            try {
+                var url = new URL(window.location.href);
+                if (isReadyOn()) {
+                    url.searchParams.set('ready', '1');
+                } else {
+                    url.searchParams.delete('ready');
+                }
+                var gender = document.querySelector('input[name="gender"]:checked');
+                if (gender) {
+                    url.searchParams.set('sex', gender.value);
+                } else if (url.searchParams.has('sex')) {
+                    url.searchParams.delete('sex');
+                }
+                window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+            } catch (e) {}
+        }
+
+        function applyFilters(updateUrl) {
+            var genderEl = document.querySelector('input[name="gender"]:checked');
+            var gender = genderEl ? genderEl.value : '';
+            var readyOnly = isReadyOn();
+            var cards = document.querySelectorAll('.collection-products .puppy-card');
+            var outerCards = document.querySelectorAll('.collection-products > .puppy-card');
+            var visibleCount = 0;
+
+            cards.forEach(function (card) {
+                var sex = (card.getAttribute('data-sex') || '').toLowerCase();
+                var readyHome = (card.getAttribute('data-ready-to-go-home') || '').toLowerCase();
+                var show = true;
                 if (gender) {
                     show = show && sex === gender.toLowerCase();
                 }
-                if (ready) {
-                    show = show && travel === ready.toLowerCase();
-                }
-                if (show) {
-                    visibleCount++;
+                if (readyOnly) {
+                    show = show && readyHome === 'true';
                 }
                 // animation: toggle via data-hidden attribute; delay display removal for smooth fade
-                const alreadyHidden = card.getAttribute('data-hidden') === 'true';
+                var alreadyHidden = card.getAttribute('data-hidden') === 'true';
                 if (show && alreadyHidden) {
                     card.style.display = '';
-                    requestAnimationFrame(() => {
+                    requestAnimationFrame(function () {
                         card.setAttribute('data-hidden', 'false');
                     });
                 } else if (!show && !alreadyHidden) {
                     card.setAttribute('data-hidden', 'true');
-                    // after transition, hide from layout for a11y (optional could leave height collapse immediate)
-                    setTimeout(() => {
+                    setTimeout(function () {
                         if (card.getAttribute('data-hidden') === 'true') {
                             card.style.display = 'none';
                         }
@@ -237,39 +278,77 @@
                 }
             });
 
-            const noResultsEl = document.getElementById('filter-no-results');
-            if (noResultsEl) {
-                if (visibleCount === 0) {
-                    noResultsEl.classList.remove('hidden');
+            outerCards.forEach(function (card) {
+                var sex = (card.getAttribute('data-sex') || '').toLowerCase();
+                var readyHome = (card.getAttribute('data-ready-to-go-home') || '').toLowerCase();
+                if (gender && sex !== gender.toLowerCase()) return;
+                if (readyOnly && readyHome !== 'true') return;
+                visibleCount++;
+            });
+
+            var filtersActive = !!gender || readyOnly;
+            var countEl = document.getElementById('pru-filter-count');
+            if (countEl) {
+                if (filtersActive && outerCards.length > 0) {
+                    var label = visibleCount === 1 ? ' puppy' : ' puppies';
+                    countEl.textContent = 'Showing ' + visibleCount + label + (readyOnly ? ' ready to go home (8+ weeks old)' : '');
+                    countEl.hidden = false;
                 } else {
-                    noResultsEl.classList.add('hidden');
+                    countEl.hidden = true;
                 }
             }
+
+            var noResultsEl = document.getElementById('filter-no-results');
+            if (noResultsEl) {
+                noResultsEl.hidden = !(filtersActive && outerCards.length > 0 && visibleCount === 0);
+            }
+
+            if (updateUrl !== false) syncUrl();
         }
 
-        // Apply ?sex=Male|Female from the homepage Quick Puppy Finder
+        function resetFilters() {
+            var genderChecked = document.querySelector('input[name="gender"]:checked');
+            if (genderChecked) genderChecked.checked = false;
+            setReady(false);
+            applyFilters();
+        }
+
+        // Apply ?sex=Male|Female and ?ready=1 (from the homepage Quick Puppy Finder or a shared link)
         (function () {
             try {
                 var params = new URLSearchParams(window.location.search);
                 var sexParam = (params.get('sex') || '').toLowerCase();
                 if (sexParam === 'male' || sexParam === 'female') {
                     var radio = document.querySelector('input[name="gender"][value="' + (sexParam === 'male' ? 'Male' : 'Female') + '"]');
-                    if (radio) {
-                        radio.checked = true;
-                        applyFilters();
-                    }
+                    if (radio) radio.checked = true;
+                }
+                var readyParam = (params.get('ready') || '').toLowerCase();
+                if (readyParam === '1' || readyParam === 'true' || readyParam === 'yes') {
+                    setReady(true);
                 }
             } catch (e) {}
         })();
 
-        // Breed Selector Redirect
-        document.getElementById('breed-select')?.addEventListener('change', function () {
-            if (this.value) {
-                window.location.href = this.value;
-            } else {
-                window.location.href = '/collections/all'; // fallback for "All Breeds"
-            }
-        });
+        if (readyToggle) {
+            readyToggle.addEventListener('click', function () {
+                setReady(!isReadyOn());
+                applyFilters();
+            });
+        }
+
+        // Breed Selector Redirect (keeps the active Gender / Ready to go home filters)
+        var breedSelect = document.getElementById('breed-select');
+        if (breedSelect) {
+            breedSelect.addEventListener('change', function () {
+                var dest = this.value || '/collections/all';
+                var keep = new URLSearchParams();
+                var genderChecked = document.querySelector('input[name="gender"]:checked');
+                if (genderChecked) keep.set('sex', genderChecked.value);
+                if (isReadyOn()) keep.set('ready', '1');
+                var qs = keep.toString();
+                window.location.href = dest + (qs ? (dest.indexOf('?') === -1 ? '?' : '&') + qs : '');
+            });
+        }
 
         // LOAD MORE AJAX PAGINATION
         document.addEventListener('click', async function (e) {
@@ -296,6 +375,9 @@
                 // Append new product cards
                 newCards.forEach((card) => container.appendChild(card));
 
+                // Re-apply active filters to the newly loaded puppies
+                applyFilters(false);
+
                 // Update next button
                 const freshBtn = htmlDoc.querySelector('.load-more-btn');
 
@@ -312,36 +394,29 @@
         });
 
         document.addEventListener('change', function (e) {
-            if (e.target.matches('input[data-filter="gender"], input[data-filter="ready"]')) {
+            if (e.target.matches('input[data-filter="gender"]')) {
                 applyFilters();
             }
         });
 
-        document.getElementById('filter-reset')?.addEventListener('click', function () {
-            const genderChecked = document.querySelector('input[name="gender"]:checked');
-            const readyChecked = document.querySelector('input[name="readyToTravel"]:checked');
-            if (genderChecked) genderChecked.checked = false;
-            if (readyChecked) readyChecked.checked = false;
-            applyFilters();
-        });
+        var resetBtn = document.getElementById('filter-reset');
+        if (resetBtn) resetBtn.addEventListener('click', resetFilters);
 
-        document.getElementById('filter-reset-inline')?.addEventListener('click', function () {
-            const genderChecked = document.querySelector('input[name="gender"]:checked');
-            const readyChecked = document.querySelector('input[name="readyToTravel"]:checked');
-            if (genderChecked) genderChecked.checked = false;
-            if (readyChecked) readyChecked.checked = false;
-            applyFilters();
+        document.addEventListener('click', function (e) {
+            if (e.target.closest && e.target.closest('#filter-reset-inline')) resetFilters();
         });
 
         // Initialize states
-        requestAnimationFrame(() => {
-            const cards = document.querySelectorAll('.collection-products .puppy-card');
-            cards.forEach((c) => {
+        requestAnimationFrame(function () {
+            var cards = document.querySelectorAll('.collection-products .puppy-card');
+            cards.forEach(function (c) {
                 c.setAttribute('data-hidden', 'false');
             });
+            applyFilters(false);
         });
     })();
 {% endjavascript %}
+
 
 {% schema %}
 {
