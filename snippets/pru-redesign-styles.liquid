@@ -2906,4 +2906,63 @@ h1.pru-all-puppies-title {
   background: #EE6A5C;
   margin: 10px auto 14px;
 }
+
+/* ==========================================================================
+   SB-28: Homepage "Browse by Lifestyle" cards - icon, title, description,
+   examples and link centered, with a calm Slate Blue pop.
+   ========================================================================== */
+.pru-lifestyle-card {
+  align-items: center;
+  text-align: center;
+}
+
+.pru-lifestyle-card__icon {
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+  background-color: #E6F0F7;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pru-lifestyle-card__title,
+.pru-lifestyle-card h3.pru-lifestyle-card__title {
+  width: 100%;
+  text-align: center;
+  color: #204462;
+  text-wrap: balance;
+}
+
+.pru-lifestyle-card__desc,
+.pru-lifestyle-card__examples {
+  width: 100%;
+  text-align: center;
+}
+
+.pru-lifestyle-card__examples {
+  color: #2B5F88;
+}
+
+.pru-lifestyle-card__link {
+  justify-content: center;
+  text-align: center;
+  color: #2B5F88;
+}
+
+.pru-lifestyle-card:hover,
+.pru-lifestyle-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #2B5F88;
+  box-shadow: 0 14px 30px rgba(32, 68, 98, 0.14);
+}
+
+.pru-lifestyle-card:hover .pru-lifestyle-card__icon,
+.pru-lifestyle-card:focus-visible .pru-lifestyle-card__icon {
+  background-color: #D6E6F2;
+}
+
+.pru-lifestyle-card:hover .pru-lifestyle-card__link,
+.pru-lifestyle-card:focus-visible .pru-lifestyle-card__link {
+  color: #EE6A5C;
+}
+
 </style>
