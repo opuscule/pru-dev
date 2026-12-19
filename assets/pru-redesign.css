@@ -37,7 +37,7 @@
   background-color: var(--color-trust-blue);
   color: #FFFFFF;
   border-color: var(--color-trust-blue);
-  box-shadow: 0 4px 12px rgba(29, 78, 137, 0.22);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
 }
 
 .btn-primary:hover,
@@ -48,7 +48,7 @@
   border-color: var(--color-trust-blue-hover);
   color: #FFFFFF;
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(16, 42, 67, 0.28);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28);
 }
 
 .btn-secondary,
@@ -71,7 +71,7 @@
   background-color: #FFFFFF;
   color: var(--color-navy);
   border-color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(16, 42, 67, 0.22);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
 }
 
 .pru-btn-white:hover,
@@ -105,7 +105,7 @@
    TOP TRUST BAR & HEADER
    ========================================================================== */
 .pru-topbar {
-  background-color: #1D4E89;
+  background-color: #0284C7;
   color: rgba(255, 255, 255, 0.92);
   font-size: 0.8125rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -125,7 +125,7 @@
   align-items: center;
   gap: 0.5rem;
   font-weight: 500;
-  color: #D6E8F7;
+  color: #E0F2FE;
   letter-spacing: 0.01em;
 }
 
@@ -150,7 +150,7 @@
 }
 
 .pru-topbar__link:hover {
-  color: #D6E8F7;
+  color: #E0F2FE;
 }
 
 .pru-topbar__social {
@@ -193,7 +193,7 @@
   background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 2px 12px rgba(16, 42, 67, 0.05);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
 }
 
 .pru-header__inner {
@@ -290,7 +290,7 @@
   background-color: #FFFFFF;
   border: 1px solid var(--color-border);
   border-radius: 0.875rem;
-  box-shadow: 0 14px 36px rgba(16, 42, 67, 0.14);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
 }
 
 .pru-nav__dropdown--breeds {
@@ -436,7 +436,7 @@
 .pru-mobile-menu {
   background-color: #FFFFFF;
   border-top: 1px solid var(--color-border);
-  box-shadow: 0 14px 28px rgba(16, 42, 67, 0.12);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
 }
 
 .pru-mobile-menu.hidden {
@@ -454,10 +454,10 @@
    ========================================================================== */
 .pru-hero {
   position: relative;
-  background: linear-gradient(135deg, #FAF7F2 0%, #EAF3FA 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
   padding-top: 2.75rem;
   padding-bottom: 3rem;
-  color: #102A43;
+  color: #0F172A;
   overflow: visible;
 }
 
@@ -499,9 +499,9 @@
   gap: 0.5rem;
   padding: 0.42rem 0.95rem;
   border-radius: 9999px;
-  background-color: #D6E8F7;
-  border: 1px solid #C3DCF1;
-  color: #1D4E89;
+  background-color: #E0F2FE;
+  border: 1px solid #BAE6FD;
+  color: #0284C7;
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -514,7 +514,7 @@
 
 .pru-hero__title {
   font-family: var(--font-titles);
-  color: #102A43;
+  color: #0F172A;
   font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.5rem);
   font-weight: 600;
   line-height: 1.08;
@@ -522,7 +522,7 @@
 }
 
 .pru-hero__subtitle {
-  color: #334E68;
+  color: #334155;
   font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.18rem);
   line-height: 1.6;
   max-width: 560px;
@@ -538,15 +538,15 @@
 
 .pru-btn-outline-blue {
   background-color: #FFFFFF;
-  color: #1D4E89;
-  border-color: #1D4E89;
+  color: #0284C7;
+  border-color: #0284C7;
 }
 
 .pru-btn-outline-blue:hover,
 .pru-btn-outline-blue:focus-visible {
-  background-color: #D6E8F7;
-  color: #1D4E89;
-  border-color: #1D4E89;
+  background-color: #E0F2FE;
+  color: #0284C7;
+  border-color: #0284C7;
   transform: translateY(-1px);
 }
 
@@ -556,7 +556,7 @@
   aspect-ratio: 4 / 3;
   border-radius: 1.5rem;
   overflow: hidden;
-  box-shadow: 0 20px 45px rgba(16, 42, 67, 0.14);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
   background-color: #FFFFFF;
 }
 
@@ -582,8 +582,8 @@
   background-color: #FFFFFF;
   border-radius: 1rem;
   padding: 0.85rem;
-  box-shadow: 0 12px 30px rgba(16, 42, 67, 0.10);
-  border: 1px solid #D9E2EC;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
+  border: 1px solid #E2E8F0;
   max-width: 640px;
 }
 
@@ -655,7 +655,7 @@
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
   padding: 1.25rem;
-  box-shadow: 0 12px 32px rgba(16, 42, 67, 0.08);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 
 @media (min-width: 640px) {
@@ -806,14 +806,14 @@
   border: 1px solid var(--color-border);
   border-radius: 1.125rem;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(16, 42, 67, 0.05);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .pru-puppy-card-link:hover .pru-puppy-card,
 .pru-puppy-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 32px rgba(16, 42, 67, 0.12);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
   border-color: #BCCCDC;
 }
 
@@ -846,7 +846,7 @@
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(16, 42, 67, 0.16);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
 }
 
 .pru-puppy-card__badge--available {
@@ -929,7 +929,7 @@
   width: 100%;
   padding: 0.7rem 1rem;
   border-radius: 0.65rem;
-  background-color: var(--color-navy);
+  background-color: var(--color-trust-blue);
   color: #FFFFFF;
   font-size: 0.875rem;
   font-weight: 600;
@@ -972,13 +972,13 @@
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 4px 14px rgba(16, 42, 67, 0.05);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .pru-breed-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(16, 42, 67, 0.11);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11);
   border-color: var(--color-trust-blue);
 }
 
@@ -1007,7 +1007,7 @@
   align-items: center;
   justify-content: center;
   color: var(--color-trust-blue);
-  background: linear-gradient(135deg, #EAF3FA 0%, #D6E8F7 100%);
+  background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
 }
 
 .pru-breed-card__body {
@@ -1056,7 +1056,7 @@
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
   padding: 2rem 1.75rem;
-  box-shadow: 0 6px 20px rgba(16, 42, 67, 0.05);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
   display: flex;
   flex-direction: column;
 }
@@ -1137,13 +1137,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 6px 20px rgba(16, 42, 67, 0.05);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pru-diff-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(16, 42, 67, 0.1);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
 }
 
 .pru-diff-icon-wrap {
@@ -1214,14 +1214,14 @@
   padding: 1.75rem 1.5rem 1.6rem;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 6px 20px rgba(16, 42, 67, 0.05);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .pru-lifestyle-card:hover,
 .pru-lifestyle-card:focus-visible {
   transform: translateY(-4px);
-  box-shadow: 0 14px 32px rgba(16, 42, 67, 0.12);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
   border-color: var(--color-trust-blue);
 }
 
@@ -1313,7 +1313,7 @@
   width: 100%;
   border-radius: 1.5rem;
   border: 6px solid #FFFFFF;
-  box-shadow: 0 18px 42px rgba(16, 42, 67, 0.14);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
   object-fit: cover;
 }
 
@@ -1330,7 +1330,7 @@
   border: 1px solid var(--color-border);
   border-radius: 1.5rem;
   padding: 2rem;
-  box-shadow: 0 12px 32px rgba(16, 42, 67, 0.07);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
@@ -1370,7 +1370,7 @@
   border-radius: 1.25rem;
   object-fit: cover;
   border: 3px solid #FFFFFF;
-  box-shadow: 0 8px 20px rgba(16, 42, 67, 0.12);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
 }
 
 .pru-stars {
@@ -1430,8 +1430,8 @@
    FINAL DEEP-NAVY CONVERSION BANNER
    ========================================================================== */
 .pru-final-cta {
-  background: radial-gradient(circle at 82% 20%, rgba(29, 78, 137, 0.55) 0%, rgba(16, 42, 67, 1) 62%);
-  background-color: var(--color-navy);
+  background: radial-gradient(circle at 82% 20%, rgba(2, 132, 199, 0.55) 0%, rgba(12, 74, 110, 1) 62%);
+  background-color: #0C4A6E;
   color: #FFFFFF;
   padding-block: 4.75rem;
   text-align: center;
@@ -1447,7 +1447,7 @@
 }
 
 .pru-final-cta__sub {
-  color: #D6E8F7;
+  color: #E0F2FE;
   font-size: 1.08rem;
   max-width: 620px;
   margin-inline: auto;
@@ -1465,7 +1465,7 @@
 
 .pru-final-cta__phone {
   font-size: 0.92rem;
-  color: rgba(214, 232, 247, 0.9);
+  color: rgba(224, 242, 254, 0.9);
 }
 
 .pru-final-cta__phone a {
@@ -1479,8 +1479,8 @@
    DEEP-NAVY FOOTER
    ========================================================================== */
 .pru-footer {
-  background-color: var(--color-navy);
-  color: #D6E8F7;
+  background-color: #0C4A6E;
+  color: #E0F2FE;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 3.75rem;
   padding-bottom: 2rem;
@@ -1510,7 +1510,7 @@
   margin-top: 1rem;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: rgba(214, 232, 247, 0.86);
+  color: rgba(224, 242, 254, 0.86);
   max-width: 280px;
 }
 
@@ -1534,7 +1534,7 @@
 }
 
 .pru-footer__link {
-  color: #D6E8F7;
+  color: #E0F2FE;
   text-decoration: none;
   font-size: 0.9375rem;
   transition: color 0.15s ease;
@@ -1580,7 +1580,7 @@
   align-items: center;
   justify-content: space-between;
   font-size: 0.85rem;
-  color: rgba(214, 232, 247, 0.8);
+  color: rgba(224, 242, 254, 0.8);
 }
 
 @media (min-width: 768px) {
@@ -1597,7 +1597,7 @@
 }
 
 .pru-footer__legal a {
-  color: rgba(214, 232, 247, 0.85);
+  color: rgba(224, 242, 254, 0.85);
   text-decoration: none;
 }
 
