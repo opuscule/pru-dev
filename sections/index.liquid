@@ -45,7 +45,7 @@
               {%- for collection in collections -%}
                 {%- assign active_breed_count = collection.products | where: 'available', true | size -%}
                 {%- if active_breed_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
-                  <option value="{{ collection.url }}">{{ collection.title | escape }} ({{ active_breed_count }})</option>
+                  <option value="{{ collection.url }}">{{ collection.title | escape }}</option>
                 {%- endif -%}
               {%- endfor -%}
             </select>
@@ -248,7 +248,6 @@
       {%- for pru_top8_handle in pru_top8_handles -%}
         {%- assign collection = collections[pru_top8_handle] -%}
         {%- if collection.handle != blank -%}
-          {%- assign avail_in_breed = collection.products | where: 'available', true | size -%}
           {%- assign breed_img = collection.image -%}
           {%- if breed_img == blank -%}
             {%- for bp in collection.products limit: 10 -%}
@@ -282,11 +281,7 @@
             </div>
             <div class="pru-breed-card__body">
               <h3 class="pru-breed-card__title">{{ collection.title | escape }}</h3>
-              {%- if avail_in_breed > 0 -%}
-                <span class="pru-breed-card__count">{{ avail_in_breed }} {% if avail_in_breed == 1 %}pup{% else %}pups{% endif %}</span>
-              {%- else -%}
-                <span class="pru-breed-card__explore">Explore <span aria-hidden="true">&rarr;</span></span>
-              {%- endif -%}
+              <span class="pru-breed-card__explore">Explore <span aria-hidden="true">&rarr;</span></span>
             </div>
           </a>
         {%- endif -%}
