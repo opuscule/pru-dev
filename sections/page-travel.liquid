@@ -5,393 +5,567 @@ Puppy Travel & Delivery Options | Nationwide Shipping | Puppys R Us
 From local pickup to nationwide home delivery, discover how your puppy travels safely with climate-controlled transport, experienced handlers, and real-time updates.
 {%- endcapture -%}
 
-<section class="w-full bg-bg-extralight pt-8">
-    <div class="rounded-top-left bg-bg-light rounded-none rounded-tl-[12.5vw] py-16 ms-[4vw] pl-6">
-        <div class="max-w-[var(--width-container-content)] mx-auto">
-            <div style="width:92%;">
-                <h1 class="text-center font-bold mb-8 text-4xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl">Travel &amp; Delivery Options</h1>
-                <p class="text-center text-balance">We offer several safe, convenient ways to welcome your new puppy home. Each option is thoughtfully coordinated to provide a smooth, well-prepared transition for both you and your puppy.</p>
+{%- liquid
+  assign badge_home = '$599'
+  if section.settings.badge_home_delivery != nil
+    assign badge_home = section.settings.badge_home_delivery
+  endif
+  assign badge_meetup = '$499 · Wed–Sat'
+  if section.settings.badge_public_meetup != nil
+    assign badge_meetup = section.settings.badge_public_meetup
+  endif
+  assign badge_local = 'Free'
+  if section.settings.badge_local_pickup != nil
+    assign badge_local = section.settings.badge_local_pickup
+  endif
+  assign badge_air = 'Limited Availability'
+  if section.settings.badge_air_travel != nil
+    assign badge_air = section.settings.badge_air_travel
+  endif
+  assign show_badges = true
+  if section.settings.show_badges == false
+    assign show_badges = false
+  endif
+-%}
 
+{%- capture pru_check -%}<svg class="pru-travel-check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10" fill="#E0F2FE"/><path d="M5.8 10.4l2.7 2.7 5.7-6" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture pru_chevron -%}<svg class="pru-travel-chevron" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
 
+<div class="pru-travel">
 
-                <!-- TRUST / SAFETY BAR (Horizontal Icon Strip) -->
-                <div class="mt-8 ml-6 md:ml-0 flex flex-wrap md:flex-nowrap justify-center space-x-0 md:space-x-8 space-y-6 md:space-y-0">
-                    <div class="flex items-center space-x-2 w-full sm:w-1/2 md:w-1/3 lg:w-fit">
-                        <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="#ef6859" viewBox="0 -960 960 960"><path d="M264-227q19-18 43.5-44.5T355-328t38-61.5 15-60.5q0-65-40.5-107.5T264-600t-103.5 42.5T120-450q0 29 15 60.5t38 61.5 47.5 56.5T264-227M80-80v-80h138q-28-26-59-59t-57-71-44-78-18-82q0-98 64-164t160-66 160 66 64 164q0 42-18 82t-44 78-57 71-59 59h570v80zm520-160-75-121 45-79 30 49 30-49h170v-360H400v40h-80v-40q0-33 23.5-56.5T400-880h400q33 0 56.5 23.5T880-800v360q0 33-23.5 56.5T800-360H675zm-77-280 81-49 81 49-21-92 72-63-95-8-37-87-37 87-95 8 72 63zM264-400q25 0 42.5-17.5T324-460t-17.5-42.5T264-520t-42.5 17.5T204-460t17.5 42.5T264-400m0-60"/></svg>
-                        <span class="leading-tight text-balance">Nationwide U.S. Coverage</span>
-                    </div>
-                    <div class="flex items-center space-x-2 w-full sm:w-1/2 md:w-1/3 lg:w-fit">
-                        <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="#ef6859" viewBox="0 -960 960 960"><path d="M338.5-138.5Q280-197 280-280q0-48 21-89.5t59-70.5v-320q0-50 35-85t85-35 85 35 35 85v320q38 29 59 70.5t21 89.5q0 83-58.5 141.5T480-80t-141.5-58.5M440-520h80v-40h-40v-40h40v-80h-40v-40h40v-40q0-17-11.5-28.5T480-800t-28.5 11.5T440-760z"/></svg>
-                        <span class="leading-tight text-balance">Climate-Controlled Vehicles</span>
-                    </div>
-                    <div class="flex items-center space-x-2 w-full sm:w-1/2 md:w-1/3 lg:w-fit">
-                        <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="#ef6859" viewBox="0 -960 960 960"><path d="M560-440h200v-80H560zm0-120h200v-80H560zM200-320h320v-22q0-45-44-71.5T360-440t-116 26.5-44 71.5zm216.5-183.5Q440-527 440-560t-23.5-56.5T360-640t-56.5 23.5T280-560t23.5 56.5T360-480t56.5-23.5M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160zm0-80h640v-480H160zm0 0v-480z"/></svg>
-                        <span class="leading-tight text-balance">Professional Animal Handlers</span>
-                    </div>
-                    <div class="flex items-center space-x-2 w-full sm:w-1/2 md:w-1/3 lg:w-fit">
-                        <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="#ef6859" viewBox="0 -960 960 960"><path d="M320-200h320v-80H320zm0-120h320v-80H320zm160-148q66-60 113-106.5t47-97.5q0-36-26-62t-62-26q-21 0-40.5 8.5T480-728q-12-15-31.5-23.5T408-760q-36 0-62 26t-26 62q0 51 45.5 96T480-468M720-80H240q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h480q33 0 56.5 23.5T800-800v640q0 33-23.5 56.5T720-80m-480-80h480v-640H240zm0 0v-640z"/></svg>
-                        <span class="leading-tight text-balance">Health Certificate Included</span>
-                    </div>
-                    <div class="flex items-center space-x-2 w-full sm:w-1/2 md:w-1/3 lg:w-fit">
-                        <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="#ef6859" viewBox="0 -960 960 960"><path d="M80-560q0-100 44.5-183.5T244-882l47 64q-60 44-95.5 111T160-560zm720 0q0-80-35.5-147T669-818l47-64q75 55 119.5 138.5T880-560zM160-200v-80h80v-280q0-83 50-147.5T420-792v-28q0-25 17.5-42.5T480-880t42.5 17.5T540-820v28q80 20 130 84.5T720-560v280h80v80zM480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80M320-280h320v-280q0-66-47-113t-113-47-113 47-47 113z"/></svg>
-                        <span class="leading-tight text-balance">Real-Time Communication Updates</span>
-                    </div>
-                </div>
+  {%- comment -%} 1. Clean intro band {%- endcomment -%}
+  <section class="pru-travel-intro">
+    <div class="pru-travel-wrap">
+      <h1 class="pru-travel-h1">Travel &amp; Delivery Options</h1>
+      <p class="pru-travel-lead">We offer several safe, convenient ways to welcome your new puppy home. Each option is thoughtfully coordinated to provide a smooth, well-prepared transition for both you and your puppy.</p>
 
+      <ul class="pru-travel-pills" role="list">
+        <li class="pru-travel-pill">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Nationwide U.S. Coverage</span>
+        </li>
+        <li class="pru-travel-pill">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Climate-Controlled Vehicles</span>
+        </li>
+        <li class="pru-travel-pill">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 14.6c2.4.1 4 1.7 4.5 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Professional Animal Handlers</span>
+        </li>
+        <li class="pru-travel-pill">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.3-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Health Certificate Included</span>
+        </li>
+        <li class="pru-travel-pill">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 5.5h16v11H9.5L5.5 19.5v-3H4v-11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10.9h8M8 13.4h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Real-Time Communication Updates</span>
+        </li>
+      </ul>
+    </div>
+  </section>
 
+  {%- comment -%} 2. Four at-a-glance option cards {%- endcomment -%}
+  <section class="pru-travel-options" aria-label="Delivery options at a glance">
+    <div class="pru-travel-wrap">
+      <div class="pru-travel-cards">
 
-
-
-                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-                        <img src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/pru-travel-doorstep.webp?v=1771612270" alt="Home Delivery" class="w-full h-auto" loading="lazy" width="640" height="426" />
-                        <div class="p-6 flex flex-col h-full">
-                            <h3 class="font-titles font-bold text-4xl mb-2">Home Delivery</h3>
-                            <p class="text-base text-[var(--color-body-copy)] mb-4">Welcome your puppy home with our professionally coordinated door-to-door delivery service, designed for a safe and comfortable journey from start to finish.</p>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-4">
-                                <ul class="list-none">
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&bull;</span> Delivered directly to your home</li>
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&bull;</span> Two professional drivers on every route</li>
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&bull;</span> Nationwide availability</li>
-                                </ul>
-                                <ul class="list-none">
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&bull;</span> Climate-controlled Sprinter vans</li>
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&bull;</span> Regular hydration and comfort breaks along the way</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-                        <img src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/pru-travel-public-meetup.webp?v=1771612269" alt="Public Meet-Up" class="w-full h-auto" loading="lazy" width="640" height="426" />
-                        <div class="p-6 flex flex-col h-full">
-                            <h3 class="font-titles font-bold text-4xl mb-2">Public Meet-Up</h3>
-                            <p class="text-base text-[var(--color-body-copy)] mb-4">Meet your new puppy at a <strong>pre-arranged public meeting location</strong> coordinated for a smooth and safe handoff.</p>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-4">
-                                <ul class="list-none">
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&bull;</span> <span>Meeting point typically within <strong>about 1 hour</strong>, and up to <strong>2 hours</strong> from your home</span></li>
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&bull;</span> Coordinated by experienced transport specialists</li>
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&bull;</span> Safe, secure public locations</li>
-                                </ul>
-                                <ul class="list-none">
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&bull;</span> Meet-up locations are carefully selected and determined by our professional transport team based on route planning and safety</li>
-                                    
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&bull;</span> Scheduled Wednesday-Saturday</li>
-                                    
-                                    
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-                        <img src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/pru-travel-local.webp?v=1771612269" alt="Local Pick-up" class="w-full h-auto" loading="lazy" width="640" height="426" />
-                        <div class="p-6 flex flex-col h-full">
-                            <h3 class="font-titles font-bold text-4xl mb-2">Local Pick-up</h3>
-                            <p class="text-base text-[var(--color-body-copy)] mb-4">Perfect for families within driving distance of the breeder. Meet your new puppy in person and bring them home the very same day.</p>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-4">
-                                <ul class="list-none">
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&#8226;</span> No additional cost</li>
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&#8226;</span> Personalized introduction to your puppy</li>
-                                </ul>
-                                <ul class="list-none">
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&#8226;</span> Meet the breeder in person</li>
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&#8226;</span> Coordinated safe public meeting location</li>
-                                </ul>
-                            </div>
-                            <div class="bg-gray-100 p-4 mt-4 rounded-r text-sm border-l-4 border-primary text-gray-700">
-                                <strong>Reminder:</strong> Please bring a crate, leash, towels, and water for a comfortable ride home.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-                        <img src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/pru-travel-flight.webp?v=1771612269" alt="Air Travel" class="w-full h-auto" loading="lazy" width="640" height="426" />
-                        <div class="p-6 flex flex-col h-full">
-                            <h3 class="flex flex-wrap gap-x-3 items-end font-titles font-bold text-4xl mb-2">Air Travel <span class="text-sm text-[var(--color-body-copy)] font-body-copy font-normal block mb-0.5">(Limited Availability)</span></h3>
-                            <p class="text-base text-[var(--color-body-copy)] mb-4">When ground transportation or meet-up options are not available, air travel may be arranged to help your puppy reach you safely. Our team carefully evaluates each situation to determine the best travel option for your puppy's comfort and well-being.</p>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-4">
-                                <ul class="list-none">
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&#8226;</span> Travel arranged through trusted airline partners using professional airline-approved procedures</li>
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&#8226;</span> Health certificate required prior to travel</li>
-                                </ul>
-                                <ul class="list-none">
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&#8226;</span> Airport pickup arranged in advance</li>
-                                    <li class="flex items-start leading-snug w-full mb-3"><span class="mr-2 text-primary">&#8226;</span> Must meet federal airline age and weight guidelines</li>
-                                </ul>
-                                <p class="col-span-full text-sm text-gray-600 italic">Air travel availability is determined on a case-by-case basis.</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                </div>
-
-                <p class="mt-8">To be eligible for travel, puppies must be at least 8 weeks old and weigh a minimum of 2.5 pounds. If under that weight, they'll be able to travel at 12 weeks per federal regulations.</p>
+        <article class="pru-travel-card">
+          <div class="pru-travel-card__media">
+            <img src="{{ 'pru-travel-home-delivery.jpg' | asset_url }}" alt="Delivery driver handing a Goldendoodle puppy to a mom and her daughter on their front porch steps, with a white van in the driveway" width="1152" height="864" loading="eager" decoding="async">
+          </div>
+          <div class="pru-travel-card__body">
+            <div class="pru-travel-card__head">
+              <h2 class="pru-travel-card__title">Home Delivery</h2>
+              {%- if show_badges and badge_home != blank -%}<span class="pru-travel-badge">{{ badge_home | escape }}</span>{%- endif -%}
             </div>
-        </div>
-    </div>
+            <p class="pru-travel-card__text">Welcome your puppy home with our professionally coordinated door-to-door delivery service, designed for a safe and comfortable journey from start to finish.</p>
+            <ul class="pru-travel-highlights" role="list">
+              <li>{{ pru_check }}<span>Delivered directly to your home</span></li>
+              <li>{{ pru_check }}<span>Two professional drivers on every route</span></li>
+              <li>{{ pru_check }}<span>Climate-controlled Sprinter vans</span></li>
+            </ul>
+            <a class="pru-travel-more" href="#travel-detail-home-delivery" data-pru-travel-target="travel-detail-home-delivery">See full details <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </article>
 
-    <!-- waves separator component -->
-    <div class="ms-[4vw]">
-        {% render 'wave-separator' %}
-    </div>
-    <div class="pb-[200px] mb-[-200px]">
-        <div class="max-w-[var(--width-container-content)] mx-auto">
-            <div class="bg-bg-extralight pt-12 ">
-
-                <!-- FAQs section -->
-                <div class="max-w-4xl mx-auto px-4">
-                    <h2 class="font-titles font-bold text-4xl md:text-5xl mb-10 text-center text-[var(--color-heading)]">Travel &amp; Delivery FAQ</h2>
-                    
-                    <div class="space-y-4">
-                        <!-- FAQ Item 1 -->
-                        <div class="faq-item bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
-                            <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left bg-white hover:bg-gray-50 transition-colors focus:outline-none group">
-                                <span class="font-titles font-bold text-2xl md:text-3xl text-[var(--color-heading)] pr-8">How do I schedule delivery or pickup?</span>
-                                <span class="faq-icon text-gray-400 group-hover:text-[var(--color-heading)] transform transition-transform duration-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </span>
-                            </button>
-                            <div class="faq-content hidden px-6 pb-6 pt-0 text-[var(--color-body-copy)]">
-                                <p>Once your puppy is ready to travel, a Puppys R Us team member will reach out to coordinate the option that works best for you — local pickup, delivery to your doorstep, or delivery near your home. You'll receive clear instructions, timing, and what to bring with you.</p>
-                            </div>
-                        </div>
-
-                        <!-- FAQ Item 2 -->
-                        <div class="faq-item bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
-                            <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left bg-white hover:bg-gray-50 transition-colors focus:outline-none group">
-                                <span class="font-titles font-bold text-2xl md:text-3xl  text-[var(--color-heading)] pr-8">What should I bring for local pickup?</span>
-                                <span class="faq-icon text-gray-400 group-hover:text-[var(--color-heading)] transform transition-transform duration-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </span>
-                            </button>
-                            <div class="faq-content hidden px-6 pb-6 pt-0 text-[var(--color-body-copy)]">
-                                <p class="mb-2">We recommend bringing:</p>
-                                <ul class="list-disc pl-5 space-y-1 mb-2">
-                                    <li>A clean, safe crate or carrier for travel home</li>
-                                    <li>A leash and collar</li>
-                                    <li>A few towels or blankets</li>
-                                    <li>Fresh water for your puppy</li>
-                                </ul>
-                                <p>The breeder will provide you with any starter items included (such as vaccination records or small food samples).</p>
-                            </div>
-                        </div>
-
-                        <!-- FAQ Item 3 -->
-                        <div class="faq-item bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
-                            <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left bg-white hover:bg-gray-50 transition-colors focus:outline-none group">
-                                <span class="font-titles font-bold text-2xl md:text-3xl  text-[var(--color-heading)] pr-8">What happens with home delivery?</span>
-                                <span class="faq-icon text-gray-400 group-hover:text-[var(--color-heading)] transform transition-transform duration-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </span>
-                            </button>
-                            <div class="faq-content hidden px-6 pb-6 pt-0 text-[var(--color-body-copy)]">
-                                <p>Your puppy will travel in a climate-controlled vehicle with professional handlers. When your puppy arrives, the driver will hand your puppy safely to you, along with any documentation provided by the breeder.</p>
-                            </div>
-                        </div>
-
-                        <!-- FAQ Item 4 -->
-                        <div class="faq-item bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
-                            <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left bg-white hover:bg-gray-50 transition-colors focus:outline-none group">
-                                <span class="font-titles font-bold text-2xl md:text-3xl text-[var(--color-heading)] pr-8">What about delivery near my home?</span>
-                                <span class="faq-icon text-gray-400 group-hover:text-[var(--color-heading)] transform transition-transform duration-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </span>
-                            </button>
-                            <div class="faq-content hidden px-6 pb-6 pt-0 text-[var(--color-body-copy)]">
-                                <p>If you choose delivery near your home, our transport partner will arrange a safe and convenient drop-off location close to you. You'll meet the driver at the scheduled time to receive your puppy.</p>
-                            </div>
-                        </div>
-
-                         <!-- FAQ Item 5 -->
-                        <div class="faq-item bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
-                            <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left bg-white hover:bg-gray-50 transition-colors focus:outline-none group">
-                                <span class="font-titles font-bold text-2xl md:text-3xl text-[var(--color-heading)] pr-8">How do you keep puppies safe during travel?</span>
-                                <span class="faq-icon text-gray-400 group-hover:text-[var(--color-heading)] transform transition-transform duration-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </span>
-                            </button>
-                            <div class="faq-content hidden px-6 pb-6 pt-0 text-[var(--color-body-copy)]">
-                                <ul class="list-disc pl-5 space-y-1">
-                                    <li>Puppies ride in climate-controlled vehicles designed for animal transport</li>
-                                    <li>They are given breaks as needed to reduce stress</li>
-                                    <li>Drivers are experienced and trained in animal handling</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- FAQ Item 6 -->
-                        <div class="faq-item bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
-                            <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left bg-white hover:bg-gray-50 transition-colors focus:outline-none group">
-                                <span class="font-titles font-bold text-2xl md:text-3xl text-[var(--color-heading)] pr-8">How long does delivery take?</span>
-                                <span class="faq-icon text-gray-400 group-hover:text-[var(--color-heading)] transform transition-transform duration-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </span>
-                            </button>
-                            <div class="faq-content hidden px-6 pb-6 pt-0 text-[var(--color-body-copy)]">
-                                <p>Delivery times vary depending on your location and the chosen method. Our team will give you an estimated timeframe during scheduling and keep you updated until your puppy is in your arms.</p>
-                            </div>
-                        </div>
-
-                        <!-- FAQ Item 7 -->
-                        <div class="faq-item bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
-                            <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left bg-white hover:bg-gray-50 transition-colors focus:outline-none group">
-                                <span class="font-titles font-bold text-2xl md:text-3xl text-[var(--color-heading)] pr-8">Will I get updates during travel?</span>
-                                <span class="faq-icon text-gray-400 group-hover:text-[var(--color-heading)] transform transition-transform duration-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </span>
-                            </button>
-                            <div class="faq-content hidden px-6 pb-6 pt-0 text-[var(--color-body-copy)]">
-                                <p>Yes! You'll receive updates throughout the journey so you know when to expect your new family member.</p>
-                            </div>
-                        </div>
-
-                        <!-- FAQ Item 8 -->
-                        <div class="faq-item bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
-                            <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left bg-white hover:bg-gray-50 transition-colors focus:outline-none group">
-                                <span class="font-titles font-bold text-2xl md:text-3xl text-[var(--color-heading)] pr-8">What documents will I receive with my puppy?</span>
-                                <span class="faq-icon text-gray-400 group-hover:text-[var(--color-heading)] transform transition-transform duration-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </span>
-                            </button>
-                            <div class="faq-content hidden px-6 pb-6 pt-0 text-[var(--color-body-copy)]">
-                                <p class="mb-2">At delivery or pickup, you'll receive:</p>
-                                <ul class="list-disc pl-5 space-y-1">
-                                    <li>Health records (including vaccinations and deworming history)</li>
-                                    <li>Your Puppys R Us Health Guarantee</li>
-                                    <li>Any breeder-provided starter items</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="max-w-4xl mx-auto px-4 mt-20">
-                    <h2 class="font-titles font-bold text-4xl md:text-5xl mb-6 text-[var(--color-heading)]">Disclaimer</h2>
-                    <p class="text-sm text-body-copy mb-4">Puppys R Us is a marketplace connecting customers with breeders. We facilitate travel arrangements but are not responsible for the actual transport or handling of puppies. All travel is conducted by third-party partners, and we recommend customers review our <a href="/pages/terms-of-service" class="text-primary underline">Terms of Service</a> for more information.</p>
-                    <p class="text-sm text-body-copy mb-4">Puppys R Us makes every effort to ensure the safe and timely delivery of your puppy. However, travel times are estimates and may be affected by weather, road conditions, or other circumstances beyond our control. Puppys R Us, its breeders, and its transport partners are not liable for delays outside of our reasonable control.</p>
-                    <p class="text-sm text-body-copy">All buyers are required to review and agree to our <a href="/pages/terms-of-service" class="text-primary underline">Terms &amp; Conditions</a>, <a href="/pages/health-guarantee" class="text-primary underline">Health Guarantee</a>, and <a href="/pages/travel" class="text-primary underline">Travel &amp; Delivery Policies</a> prior to purchase. By completing your order, you acknowledge and accept these terms.</p>
-                </div>
+        <article class="pru-travel-card">
+          <div class="pru-travel-card__media">
+            <img src="{{ 'pru-travel-public-meetup.jpg' | asset_url }}" alt="Handler handing a freshly groomed Goldendoodle puppy to a couple beside a white van with its doors closed in a park parking lot" width="1152" height="864" loading="eager" decoding="async">
+          </div>
+          <div class="pru-travel-card__body">
+            <div class="pru-travel-card__head">
+              <h2 class="pru-travel-card__title">Public Meet-Up</h2>
+              {%- if show_badges and badge_meetup != blank -%}<span class="pru-travel-badge">{{ badge_meetup | escape }}</span>{%- endif -%}
             </div>
+            <p class="pru-travel-card__text">Meet your new puppy at a <strong>pre-arranged public meeting location</strong> coordinated for a smooth and safe handoff.</p>
+            <ul class="pru-travel-highlights" role="list">
+              <li>{{ pru_check }}<span>Meeting point typically within <strong>about 1 hour</strong>, and up to <strong>2 hours</strong> from your home</span></li>
+              <li>{{ pru_check }}<span>Safe, secure public locations</span></li>
+              <li>{{ pru_check }}<span>Scheduled Wednesday-Saturday</span></li>
+            </ul>
+            <a class="pru-travel-more" href="#travel-detail-public-meetup" data-pru-travel-target="travel-detail-public-meetup">See full details <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </article>
 
-          
-        </div>
+        <article class="pru-travel-card">
+          <div class="pru-travel-card__media">
+            <img src="{{ 'pru-travel-local-pickup.jpg' | asset_url }}" alt="Breeder introducing a Goldendoodle puppy on a leash to a family and their young son on a farm gravel drive" width="1152" height="864" loading="lazy" decoding="async">
+          </div>
+          <div class="pru-travel-card__body">
+            <div class="pru-travel-card__head">
+              <h2 class="pru-travel-card__title">Local Pick-up</h2>
+              {%- if show_badges and badge_local != blank -%}<span class="pru-travel-badge">{{ badge_local | escape }}</span>{%- endif -%}
+            </div>
+            <p class="pru-travel-card__text">Perfect for families within driving distance of the breeder. Meet your new puppy in person and bring them home the very same day.</p>
+            <ul class="pru-travel-highlights" role="list">
+              <li>{{ pru_check }}<span>No additional cost</span></li>
+              <li>{{ pru_check }}<span>Meet the breeder in person</span></li>
+              <li>{{ pru_check }}<span>Coordinated safe public meeting location</span></li>
+            </ul>
+            <a class="pru-travel-more" href="#travel-detail-local-pickup" data-pru-travel-target="travel-detail-local-pickup">See full details <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </article>
+
+        <article class="pru-travel-card">
+          <div class="pru-travel-card__media">
+            <img src="{{ 'pru-travel-air-travel.jpg' | asset_url }}" alt="Couple outside an airport terminal holding their Goldendoodle puppy, a manila paperwork envelope and a bag of puppy food, beside a sturdy airline-approved pet kennel" width="1152" height="864" loading="lazy" decoding="async">
+          </div>
+          <div class="pru-travel-card__body">
+            <div class="pru-travel-card__head">
+              <h2 class="pru-travel-card__title">Air Travel</h2>
+              {%- if show_badges and badge_air != blank -%}<span class="pru-travel-badge">{{ badge_air | escape }}</span>{%- endif -%}
+            </div>
+            <p class="pru-travel-card__text">When ground transportation or meet-up options are not available, air travel may be arranged to help your puppy reach you safely.</p>
+            <ul class="pru-travel-highlights" role="list">
+              <li>{{ pru_check }}<span>Trusted airline partners using airline-approved procedures</span></li>
+              <li>{{ pru_check }}<span>Health certificate required prior to travel</span></li>
+              <li>{{ pru_check }}<span>Airport pickup arranged in advance</span></li>
+            </ul>
+            <a class="pru-travel-more" href="#travel-detail-air-travel" data-pru-travel-target="travel-detail-air-travel">See full details <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </article>
+
+      </div>
     </div>
-</section>
+  </section>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
+  {%- comment -%} 3. Full details accordions {%- endcomment -%}
+  <section class="pru-travel-details" aria-labelledby="pru-travel-details-heading">
+    <div class="pru-travel-wrap pru-travel-wrap--narrow">
+      <h2 class="pru-travel-h2" id="pru-travel-details-heading">Full Delivery Details &amp; What&rsquo;s Included</h2>
+
+      <div class="pru-travel-accordions">
+
+        <details class="pru-travel-acc" id="travel-detail-home-delivery">
+          <summary class="pru-travel-acc__summary">
+            <span class="pru-travel-acc__title">Home Delivery</span>
+            {%- if show_badges and badge_home != blank -%}<span class="pru-travel-badge">{{ badge_home | escape }}</span>{%- endif -%}
+            {{ pru_chevron }}
+          </summary>
+          <div class="pru-travel-acc__body">
+            <p>Welcome your puppy home with our professionally coordinated door-to-door delivery service, designed for a safe and comfortable journey from start to finish.</p>
+            <ul class="pru-travel-list" role="list">
+              <li>{{ pru_check }}<span>Delivered directly to your home</span></li>
+              <li>{{ pru_check }}<span>Two professional drivers on every route</span></li>
+              <li>{{ pru_check }}<span>Nationwide availability</span></li>
+              <li>{{ pru_check }}<span>Climate-controlled Sprinter vans</span></li>
+              <li>{{ pru_check }}<span>Regular hydration and comfort breaks along the way</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pru-travel-acc" id="travel-detail-public-meetup">
+          <summary class="pru-travel-acc__summary">
+            <span class="pru-travel-acc__title">Public Meet-Up</span>
+            {%- if show_badges and badge_meetup != blank -%}<span class="pru-travel-badge">{{ badge_meetup | escape }}</span>{%- endif -%}
+            {{ pru_chevron }}
+          </summary>
+          <div class="pru-travel-acc__body">
+            <p>Meet your new puppy at a <strong>pre-arranged public meeting location</strong> coordinated for a smooth and safe handoff.</p>
+            <ul class="pru-travel-list" role="list">
+              <li>{{ pru_check }}<span>Meeting point typically within <strong>about 1 hour</strong>, and up to <strong>2 hours</strong> from your home</span></li>
+              <li>{{ pru_check }}<span>Coordinated by experienced transport specialists</span></li>
+              <li>{{ pru_check }}<span>Safe, secure public locations</span></li>
+              <li>{{ pru_check }}<span>Meet-up locations are carefully selected and determined by our professional transport team based on route planning and safety</span></li>
+              <li>{{ pru_check }}<span>Scheduled Wednesday-Saturday</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pru-travel-acc" id="travel-detail-local-pickup">
+          <summary class="pru-travel-acc__summary">
+            <span class="pru-travel-acc__title">Local Pick-up</span>
+            {%- if show_badges and badge_local != blank -%}<span class="pru-travel-badge">{{ badge_local | escape }}</span>{%- endif -%}
+            {{ pru_chevron }}
+          </summary>
+          <div class="pru-travel-acc__body">
+            <p>Perfect for families within driving distance of the breeder. Meet your new puppy in person and bring them home the very same day.</p>
+            <ul class="pru-travel-list" role="list">
+              <li>{{ pru_check }}<span>No additional cost</span></li>
+              <li>{{ pru_check }}<span>Personalized introduction to your puppy</span></li>
+              <li>{{ pru_check }}<span>Meet the breeder in person</span></li>
+              <li>{{ pru_check }}<span>Coordinated safe public meeting location</span></li>
+            </ul>
+            <div class="pru-travel-reminder">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5h6a1 1 0 0 1 1 1v1H8V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="6" width="14" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12h7M8.5 15.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <p><strong>Reminder:</strong> Please bring a crate, leash, towels, and water for a comfortable ride home.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="pru-travel-acc" id="travel-detail-air-travel">
+          <summary class="pru-travel-acc__summary">
+            <span class="pru-travel-acc__title">Air Travel <span class="pru-travel-acc__sub">(Limited Availability)</span></span>
+            {%- if show_badges and badge_air != blank -%}<span class="pru-travel-badge">{{ badge_air | escape }}</span>{%- endif -%}
+            {{ pru_chevron }}
+          </summary>
+          <div class="pru-travel-acc__body">
+            <p>When ground transportation or meet-up options are not available, air travel may be arranged to help your puppy reach you safely. Our team carefully evaluates each situation to determine the best travel option for your puppy's comfort and well-being.</p>
+            <ul class="pru-travel-list" role="list">
+              <li>{{ pru_check }}<span>Travel arranged through trusted airline partners using professional airline-approved procedures</span></li>
+              <li>{{ pru_check }}<span>Health certificate required prior to travel</span></li>
+              <li>{{ pru_check }}<span>Airport pickup arranged in advance</span></li>
+              <li>{{ pru_check }}<span>Must meet federal airline age and weight guidelines</span></li>
+            </ul>
+            <p class="pru-travel-note">Air travel availability is determined on a case-by-case basis.</p>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="pru-travel-eligibility">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg>
+        <p>To be eligible for travel, puppies must be at least 8 weeks old and weigh a minimum of 2.5 pounds. If under that weight, they'll be able to travel at 12 weeks per federal regulations.</p>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 4. How booking delivery works {%- endcomment -%}
+  <section class="pru-travel-steps" aria-labelledby="pru-travel-steps-heading">
+    <div class="pru-travel-wrap">
+      <h2 class="pru-travel-h2" id="pru-travel-steps-heading">How Booking Delivery Works</h2>
+      <ol class="pru-travel-steps__list" role="list">
+        <li class="pru-travel-step">
+          <span class="pru-travel-step__num" aria-hidden="true">1</span>
+          <p>Choose your puppy &amp; delivery option at checkout — or decide later.</p>
+        </li>
+        <li class="pru-travel-step">
+          <span class="pru-travel-step__num" aria-hidden="true">2</span>
+          <p>Our team reaches out to coordinate dates once your puppy is ready to travel.</p>
+        </li>
+        <li class="pru-travel-step">
+          <span class="pru-travel-step__num" aria-hidden="true">3</span>
+          <p>Receive real-time updates along the way and welcome your puppy home.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  {%- comment -%} 5. Compact FAQ {%- endcomment -%}
+  <section class="pru-travel-faq" aria-labelledby="pru-travel-faq-heading">
+    <div class="pru-travel-wrap pru-travel-wrap--narrow">
+      <h2 class="pru-travel-h2" id="pru-travel-faq-heading">Travel &amp; Delivery FAQ</h2>
+      <div class="pru-travel-accordions pru-travel-accordions--faq">
+
+        <details class="pru-travel-acc pru-travel-acc--faq">
+          <summary class="pru-travel-acc__summary"><span class="pru-travel-acc__title">How do I schedule delivery or pickup?</span>{{ pru_chevron }}</summary>
+          <div class="pru-travel-acc__body">
+            <p>Once your puppy is ready to travel, a Puppys R Us team member will reach out to coordinate the option that works best for you — local pickup, delivery to your doorstep, or delivery near your home. You'll receive clear instructions, timing, and what to bring with you.</p>
+          </div>
+        </details>
+
+        <details class="pru-travel-acc pru-travel-acc--faq">
+          <summary class="pru-travel-acc__summary"><span class="pru-travel-acc__title">What should I bring for local pickup?</span>{{ pru_chevron }}</summary>
+          <div class="pru-travel-acc__body">
+            <p>We recommend bringing:</p>
+            <ul class="pru-travel-list" role="list">
+              <li>{{ pru_check }}<span>A clean, safe crate or carrier for travel home</span></li>
+              <li>{{ pru_check }}<span>A leash and collar</span></li>
+              <li>{{ pru_check }}<span>A few towels or blankets</span></li>
+              <li>{{ pru_check }}<span>Fresh water for your puppy</span></li>
+            </ul>
+            <p>The breeder will provide you with any starter items included (such as vaccination records or small food samples).</p>
+          </div>
+        </details>
+
+        <details class="pru-travel-acc pru-travel-acc--faq">
+          <summary class="pru-travel-acc__summary"><span class="pru-travel-acc__title">What happens with home delivery?</span>{{ pru_chevron }}</summary>
+          <div class="pru-travel-acc__body">
+            <p>Your puppy will travel in a climate-controlled vehicle with professional handlers. When your puppy arrives, the driver will hand your puppy safely to you, along with any documentation provided by the breeder.</p>
+          </div>
+        </details>
+
+        <details class="pru-travel-acc pru-travel-acc--faq">
+          <summary class="pru-travel-acc__summary"><span class="pru-travel-acc__title">What about delivery near my home?</span>{{ pru_chevron }}</summary>
+          <div class="pru-travel-acc__body">
+            <p>If you choose delivery near your home, our transport partner will arrange a safe and convenient drop-off location close to you. You'll meet the driver at the scheduled time to receive your puppy.</p>
+          </div>
+        </details>
+
+        <details class="pru-travel-acc pru-travel-acc--faq">
+          <summary class="pru-travel-acc__summary"><span class="pru-travel-acc__title">How do you keep puppies safe during travel?</span>{{ pru_chevron }}</summary>
+          <div class="pru-travel-acc__body">
+            <ul class="pru-travel-list" role="list">
+              <li>{{ pru_check }}<span>Puppies ride in climate-controlled vehicles designed for animal transport</span></li>
+              <li>{{ pru_check }}<span>They are given breaks as needed to reduce stress</span></li>
+              <li>{{ pru_check }}<span>Drivers are experienced and trained in animal handling</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pru-travel-acc pru-travel-acc--faq">
+          <summary class="pru-travel-acc__summary"><span class="pru-travel-acc__title">How long does delivery take?</span>{{ pru_chevron }}</summary>
+          <div class="pru-travel-acc__body">
+            <p>Delivery times vary depending on your location and the chosen method. Our team will give you an estimated timeframe during scheduling and keep you updated until your puppy is in your arms.</p>
+          </div>
+        </details>
+
+        <details class="pru-travel-acc pru-travel-acc--faq">
+          <summary class="pru-travel-acc__summary"><span class="pru-travel-acc__title">Will I get updates during travel?</span>{{ pru_chevron }}</summary>
+          <div class="pru-travel-acc__body">
+            <p>Yes! You'll receive updates throughout the journey so you know when to expect your new family member.</p>
+          </div>
+        </details>
+
+        <details class="pru-travel-acc pru-travel-acc--faq">
+          <summary class="pru-travel-acc__summary"><span class="pru-travel-acc__title">What documents will I receive with my puppy?</span>{{ pru_chevron }}</summary>
+          <div class="pru-travel-acc__body">
+            <p>At delivery or pickup, you'll receive:</p>
+            <ul class="pru-travel-list" role="list">
+              <li>{{ pru_check }}<span>Health records (including vaccinations and deworming history)</span></li>
+              <li>{{ pru_check }}<span>Your Puppys R Us Health Guarantee</span></li>
+              <li>{{ pru_check }}<span>Any breeder-provided starter items</span></li>
+            </ul>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 6. Closing CTA banner {%- endcomment -%}
+  <section class="pru-travel-cta" aria-labelledby="pru-travel-cta-heading">
+    <div class="pru-travel-wrap">
+      <div class="pru-travel-cta__box">
+        <h2 class="pru-travel-cta__title" id="pru-travel-cta-heading">Ready to Meet Your New Best Friend?</h2>
+        <div class="pru-travel-cta__actions">
+          <a class="pru-travel-btn pru-travel-btn--primary" href="/collections/all">Browse Available Puppies</a>
+          <a class="pru-travel-btn pru-travel-btn--outline" href="/pages/contact">Questions? Talk to Our Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 7. Collapsible legal disclaimer (word-for-word original) {%- endcomment -%}
+  <section class="pru-travel-legal">
+    <div class="pru-travel-wrap pru-travel-wrap--narrow">
+      <details class="pru-travel-disclaimer">
+        <summary class="pru-travel-disclaimer__summary"><span>Travel disclaimer &amp; policies</span>{{ pru_chevron }}</summary>
+        <div class="pru-travel-disclaimer__body">
+          <p>Puppys R Us is a marketplace connecting customers with breeders. We facilitate travel arrangements but are not responsible for the actual transport or handling of puppies. All travel is conducted by third-party partners, and we recommend customers review our <a href="/pages/terms-of-service">Terms of Service</a> for more information.</p>
+          <p>Puppys R Us makes every effort to ensure the safe and timely delivery of your puppy. However, travel times are estimates and may be affected by weather, road conditions, or other circumstances beyond our control. Puppys R Us, its breeders, and its transport partners are not liable for delays outside of our reasonable control.</p>
+          <p>All buyers are required to review and agree to our <a href="/pages/terms-of-service">Terms &amp; Conditions</a>, <a href="/pages/health-guarantee">Health Guarantee</a>, and <a href="/pages/travel">Travel &amp; Delivery Policies</a> prior to purchase. By completing your order, you acknowledge and accept these terms.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<style>
+  .pru-travel { background: #FFFFFF; color: #334155; font-size: 16px; line-height: 1.6; }
+  .pru-travel *, .pru-travel *::before, .pru-travel *::after { box-sizing: border-box; }
+  .pru-travel-wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .pru-travel-wrap--narrow { max-width: 880px; }
+  .pru-travel h1, .pru-travel h2 { color: #0F172A; margin: 0; letter-spacing: -0.01em; }
+  .pru-travel p { margin: 0; }
+  .pru-travel a:focus-visible, .pru-travel summary:focus-visible { outline: 3px solid #7DD3FC; outline-offset: 3px; border-radius: 6px; }
+
+  /* 1. Intro */
+  .pru-travel-intro { background: #F0F9FF; padding: 64px 0 56px; text-align: center; }
+  .pru-travel-h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 700; line-height: 1.15; }
+  .pru-travel-lead { max-width: 720px; margin: 18px auto 0 !important; font-size: clamp(1rem, 1.4vw, 1.15rem); color: #334155; text-wrap: balance; }
+  .pru-travel-pills { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .pru-travel-pill { display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E0F2FE; border-radius: 999px; padding: 8px 16px 8px 12px; font-size: 0.92rem; font-weight: 600; color: #0F172A; box-shadow: 0 1px 2px rgba(12, 74, 110, 0.05); }
+  .pru-travel-pill svg { color: #0284C7; flex: 0 0 auto; }
+
+  /* 2. Cards */
+  .pru-travel-options { padding: 56px 0 24px; background: #FFFFFF; }
+  .pru-travel-cards { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .pru-travel-card { display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(12, 74, 110, 0.12); transition: box-shadow .2s ease, transform .2s ease; }
+  .pru-travel-card:hover { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), 0 16px 32px -14px rgba(12, 74, 110, 0.22); transform: translateY(-2px); }
+  .pru-travel-card__media { aspect-ratio: 4 / 3; overflow: hidden; background: #F0F9FF; }
+  .pru-travel-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+  .pru-travel-card__body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 22px 22px 20px; }
+  .pru-travel-card__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pru-travel-card__title { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+  .pru-travel-badge { display: inline-block; background: #E0F2FE; color: #0369A1; border-radius: 999px; padding: 3px 11px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; line-height: 1.5; }
+  .pru-travel-card__text { color: #334155; font-size: 0.96rem; margin-bottom: 16px !important; }
+  .pru-travel-highlights, .pru-travel-list { list-style: none; margin: 0; padding: 0; }
+  .pru-travel-highlights li, .pru-travel-list li { display: flex; align-items: flex-start; gap: 10px; color: #334155; line-height: 1.5; }
+  .pru-travel-highlights li { font-size: 0.94rem; margin-bottom: 9px; }
+  .pru-travel-list li { margin-bottom: 10px; }
+  .pru-travel-check { flex: 0 0 auto; margin-top: 3px; }
+  .pru-travel-more { margin-top: auto; padding-top: 14px; align-self: flex-start; color: #0284C7; font-weight: 700; font-size: 0.95rem; text-decoration: none; }
+  .pru-travel-more:hover { color: #0369A1; text-decoration: underline; }
+
+  /* 3. Details + 5. FAQ accordions */
+  .pru-travel-details { padding: 64px 0 56px; background: #FFFFFF; }
+  .pru-travel-h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; text-align: center; margin-bottom: 28px !important; line-height: 1.25; }
+  .pru-travel-accordions { display: flex; flex-direction: column; gap: 12px; }
+  .pru-travel-acc { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; scroll-margin-top: 110px; transition: border-color .2s ease; }
+  .pru-travel-acc[open] { border-color: #BAE6FD; }
+  .pru-travel-acc__summary { display: flex; align-items: center; gap: 12px; padding: 18px 22px; cursor: pointer; list-style: none; }
+  .pru-travel-acc__summary::-webkit-details-marker { display: none; }
+  .pru-travel-acc__summary::marker { content: ""; }
+  .pru-travel-acc__title { flex: 1 1 auto; font-size: 1.15rem; font-weight: 700; color: #0F172A; }
+  .pru-travel-acc__sub { font-weight: 500; color: #64748B; font-size: 0.95rem; }
+  .pru-travel-chevron { flex: 0 0 auto; color: #0284C7; transition: transform .25s ease; }
+  details[open] > summary .pru-travel-chevron { transform: rotate(180deg); }
+  .pru-travel-acc__body { padding: 0 22px 22px; color: #334155; }
+  .pru-travel-acc__body p + p, .pru-travel-acc__body ul + p, .pru-travel-acc__body p + ul { margin-top: 12px !important; }
+  .pru-travel-acc__body .pru-travel-list { margin-top: 14px; }
+  .pru-travel-note { color: #64748B; font-style: italic; }
+  .pru-travel-reminder { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 14px 16px; background: #F0F9FF; border: 1px solid #E0F2FE; border-radius: 10px; }
+  .pru-travel-reminder svg { color: #0284C7; flex: 0 0 auto; margin-top: 2px; }
+  .pru-travel-eligibility { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; font-size: 0.94rem; color: #475569; }
+  .pru-travel-eligibility svg { color: #0284C7; flex: 0 0 auto; margin-top: 2px; }
+  .pru-travel-acc.is-target { border-color: #0284C7; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
+
+  /* 4. Steps */
+  .pru-travel-steps { background: #F0F9FF; padding: 56px 0; }
+  .pru-travel-steps__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 20px; counter-reset: pru-step; }
+  .pru-travel-step { display: flex; gap: 16px; align-items: flex-start; background: #FFFFFF; border: 1px solid #E0F2FE; border-radius: 14px; padding: 22px; }
+  .pru-travel-step__num { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; background: #0284C7; color: #FFFFFF; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+  .pru-travel-step p { color: #334155; padding-top: 6px; }
+
+  /* 5. FAQ */
+  .pru-travel-faq { padding: 64px 0 48px; background: #FFFFFF; }
+  .pru-travel-acc--faq .pru-travel-acc__summary { padding: 15px 20px; }
+  .pru-travel-acc--faq .pru-travel-acc__title { font-size: 1.02rem; font-weight: 600; }
+  .pru-travel-acc--faq .pru-travel-acc__body { padding: 0 20px 18px; font-size: 0.96rem; }
+
+  /* 6. CTA */
+  .pru-travel-cta { padding: 16px 0 48px; background: #FFFFFF; }
+  .pru-travel-cta__box { background: #0C4A6E; border-radius: 18px; padding: 48px 24px; text-align: center; }
+  .pru-travel-cta__title { color: #FFFFFF !important; font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 700; margin-bottom: 26px !important; }
+  .pru-travel-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .pru-travel-btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 26px; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid transparent; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .pru-travel-btn--primary { background: #FFFFFF; color: #0C4A6E; }
+  .pru-travel-btn--primary:hover { background: #E0F2FE; color: #0C4A6E; }
+  .pru-travel-btn--outline { background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.7); }
+  .pru-travel-btn--outline:hover { background: rgba(255, 255, 255, 0.12); border-color: #FFFFFF; color: #FFFFFF; }
+
+  /* 7. Disclaimer */
+  .pru-travel-legal { padding: 0 0 56px; background: #FFFFFF; }
+  .pru-travel-disclaimer { border-top: 1px solid #E2E8F0; }
+  .pru-travel-disclaimer__summary { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 18px 0 6px; cursor: pointer; list-style: none; color: #64748B; font-size: 0.85rem; font-weight: 600; }
+  .pru-travel-disclaimer__summary::-webkit-details-marker { display: none; }
+  .pru-travel-disclaimer__summary::marker { content: ""; }
+  .pru-travel-disclaimer__summary .pru-travel-chevron { width: 16px; height: 16px; color: #64748B; }
+  .pru-travel-disclaimer__body { padding: 10px 0 0; color: #64748B; font-size: 0.82rem; line-height: 1.6; }
+  .pru-travel-disclaimer__body p + p { margin-top: 10px !important; }
+  .pru-travel-disclaimer__body a { color: #0369A1; text-decoration: underline; }
+
+  @media (min-width: 640px) {
+    .pru-travel-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 768px) {
+    .pru-travel-steps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) {
+    .pru-travel-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .pru-travel-card__body { padding: 20px 18px 18px; }
+  }
+  @media (max-width: 639px) {
+    .pru-travel-intro { padding: 44px 0 40px; }
+    .pru-travel-pill { font-size: 0.86rem; }
+    .pru-travel-btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pru-travel-card, .pru-travel-chevron { transition: none; }
+  }
+</style>
+
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // FAQ Accordion
-    if ($ && $.fn && $.fn.on) {
-        $('.faq-toggle').on('click', function() {
-            // Optional: Close others
-            // const $thisItem = $(this).closest('.faq-item');
-            // $('.faq-item').not($thisItem).find('.faq-content').slideUp(300);
-            // $('.faq-item').not($thisItem).find('.faq-icon').removeClass('rotate-180 text-[var(--color-heading)]').addClass('text-gray-400');
-            
-            const $content = $(this).next('.faq-content');
-            const $icon = $(this).find('.faq-icon');
-            
-            $content.slideToggle(300);
-            $icon.toggleClass('rotate-180');
-            // Toggle highlight color
-            if ($icon.hasClass('rotate-180')) {
-                 $icon.addClass('text-[var(--color-heading)]').removeClass('text-gray-400');
-            } else {
-                 $icon.addClass('text-gray-400').removeClass('text-[var(--color-heading)]');
-            }
-        });
+  (function () {
+    function openDetail(id, updateHash) {
+      var target = document.getElementById(id);
+      if (!target || target.tagName.toLowerCase() !== 'details') return false;
+      target.open = true;
+      if (updateHash && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '#' + id);
+      }
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.setTimeout(function () {
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        var summary = target.querySelector('summary');
+        if (summary) { try { summary.focus({ preventScroll: true }); } catch (e) { summary.focus(); } }
+      }, 30);
+      target.classList.add('is-target');
+      window.setTimeout(function () { target.classList.remove('is-target'); }, 1800);
+      return true;
     }
 
-    const $sliderWrap = $('.slider-wrap');
-    if (!$sliderWrap.length) return;
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest ? event.target.closest('[data-pru-travel-target]') : null;
+      if (!link) return;
+      var id = link.getAttribute('data-pru-travel-target');
+      if (openDetail(id, true)) event.preventDefault();
+    });
 
-    const $sliders = $sliderWrap.find('.slider');
-    const sliderCount = $sliders.length;
-    const indexWidth = 50;
-    const duration = 400;
-    let sliderWrapWidth = $sliderWrap.width();
-
-    function setSliderPositions(animate = false) {
-        sliderWrapWidth = $sliderWrap.width();
-        let currentIdx = $sliders.filter('.current').index();
-        if (currentIdx === -1) {
-            currentIdx = 0;
-            $sliders.eq(0).addClass('current');
-        }
-
-        // Adjust container height to match current slide's content
-        const $currentContent = $sliders.eq(currentIdx).find('.img');
-        if ($currentContent.length) {
-            const contentHeight = $currentContent[0].scrollHeight;
-            $sliderWrap.css('height', contentHeight + 'px');
-        }
-
-        $sliders.each(function(i) {
-            const $slider = $(this);
-            let targetLeft, targetWidth;
-
-            if (i < currentIdx) {
-                targetLeft = i * indexWidth;
-                targetWidth = indexWidth;
-            } else if (i === currentIdx) {
-                targetLeft = i * indexWidth;
-                targetWidth = sliderWrapWidth - (i * indexWidth) - ((sliderCount - 1 - i) * indexWidth);
-            } else { // i > currentIdx
-                targetLeft = sliderWrapWidth - ((sliderCount - i) * indexWidth);
-                targetWidth = indexWidth;
-            }
-            
-            if (animate) {
-                $slider.stop().animate({ left: targetLeft, width: targetWidth }, duration, 'swing');
-            } else {
-                $slider.css({ left: targetLeft, width: targetWidth });
-            }
-        });
+    function openFromHash() {
+      var id = (window.location.hash || '').replace('#', '');
+      if (id.indexOf('travel-detail-') === 0) openDetail(id, false);
     }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', openFromHash);
+    } else {
+      openFromHash();
+    }
+    window.addEventListener('hashchange', openFromHash);
 
-    $sliderWrap.on('click', '.index', function() {
-        const $clickedSlider = $(this).closest('.slider');
-        if ($clickedSlider.hasClass('current')) {
-            return;
-        }
-        $sliders.removeClass('current');
-        $clickedSlider.addClass('current');
-        setSliderPositions(true);
-    });
-
-    $(window).on('resize', function() {
-        setSliderPositions(false);
-    });
-
-    // A short delay to help ensure images are loaded before calculating height
-    setTimeout(function() {
-        setSliderPositions(false);
-    }, 100);
-});
+  })();
 </script>
 
 {% schema %}
 {
   "name": "Travel Page",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show price / availability badges",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_home_delivery",
+      "label": "Home Delivery badge",
+      "default": "$599",
+      "info": "Leave blank to hide this badge."
+    },
+    {
+      "type": "text",
+      "id": "badge_public_meetup",
+      "label": "Public Meet-Up badge",
+      "default": "$499 · Wed–Sat",
+      "info": "Leave blank to hide this badge."
+    },
+    {
+      "type": "text",
+      "id": "badge_local_pickup",
+      "label": "Local Pick-up badge",
+      "default": "Free",
+      "info": "Leave blank to hide this badge."
+    },
+    {
+      "type": "text",
+      "id": "badge_air_travel",
+      "label": "Air Travel badge",
+      "default": "Limited Availability",
+      "info": "Leave blank to hide this badge."
+    }
+  ]
 }
 {% endschema %}
