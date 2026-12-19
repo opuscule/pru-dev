@@ -1611,8 +1611,12 @@
   text-decoration: underline;
 }
 
-.pru-footer-icon path {
-  fill: #FFFFFF !important;
+/* Footer logo: full-colour dark-background logo (.pru-footer-logo) keeps its own SVG fills. The old rule that forced .pru-footer-icon paths to white was removed. */
+.pru-footer-logo {
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* ===== Breeds mega-dropdown (desktop) + mobile breeds groups ===== */
