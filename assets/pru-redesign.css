@@ -2387,3 +2387,246 @@ h1, h2, h3, h4, h5, h6,
     transition: none;
   }
 }
+
+/* ==========================================================================
+   SB-19: PuppySpot-style collection filter & sort row
+   (Breed ▾ · Sort ▾ · Female · Male · Ready to go home · Clear filters)
+   ========================================================================== */
+.pru-fbar-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem auto 2.5rem;
+  padding: 0 1rem;
+}
+
+.pru-fbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 100%;
+}
+
+.pru-fbar__dd {
+  position: relative;
+  display: inline-flex;
+}
+
+.pru-fbar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid #DDD4C1;
+  border-radius: 10px;
+  background: #FFFFFF;
+  background-color: #FFFFFF;
+  color: #1F2937;
+  font-family: var(--font-body-copy);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(32, 68, 98, 0.04);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.pru-fbar__btn:hover {
+  border-color: #2B5F88;
+  color: #204462;
+}
+
+.pru-fbar__btn:focus-visible,
+.pru-fbar__clear:focus-visible,
+.pru-fbar__item:focus-visible {
+  outline: 2px solid #2B5F88;
+  outline-offset: 2px;
+}
+
+.pru-fbar__btn.is-active,
+.pru-fbar__btn[aria-pressed="true"],
+.pru-fbar__btn[aria-expanded="true"],
+.pru-fbar .pru-ready-toggle[aria-pressed="true"] {
+  background: #E6F0F7;
+  background-color: #E6F0F7;
+  border-color: #2B5F88;
+  color: #204462;
+  box-shadow: 0 1px 2px rgba(32, 68, 98, 0.12);
+}
+
+/* Ready to go home inside the row: same rounded-rectangle shape as the other buttons */
+.pru-fbar .pru-ready-toggle {
+  border-radius: 10px;
+  border-width: 1px;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.92rem;
+}
+
+.pru-fbar__icon {
+  flex-shrink: 0;
+  color: #4B5563;
+}
+
+.pru-fbar__chev {
+  flex-shrink: 0;
+  color: #4B5563;
+  transition: transform 180ms ease;
+}
+
+.pru-fbar__dd.is-open .pru-fbar__chev {
+  transform: rotate(180deg);
+}
+
+.pru-fbar__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  min-width: 220px;
+  max-width: min(320px, calc(100vw - 2rem));
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0.4rem;
+  background: #FFFFFF;
+  border: 1px solid #DDD4C1;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(32, 68, 98, 0.16), 0 2px 6px rgba(32, 68, 98, 0.08);
+  text-align: left;
+}
+
+.pru-fbar__menu[hidden] {
+  display: none !important;
+}
+
+.pru-fbar__menu--sort {
+  min-width: 230px;
+}
+
+.pru-fbar__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #1F2937;
+  font-family: var(--font-body-copy);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pru-fbar__item:hover {
+  background: #F3EFE4;
+  color: #204462;
+}
+
+.pru-fbar__item.is-current {
+  font-weight: 700;
+  color: #204462;
+}
+
+.pru-fbar__tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  flex-shrink: 0;
+  color: #2B5F88;
+}
+
+.pru-fbar__tick svg {
+  display: block;
+}
+
+/* Sort menu: checkmark only beside the active option */
+.pru-fbar__menu--sort .pru-fbar__item:not(.is-current) .pru-fbar__tick {
+  visibility: hidden;
+}
+
+.pru-fbar__clear {
+  padding: 0.35rem 0.4rem;
+  border: 0;
+  background: transparent;
+  color: #2B5F88;
+  font-family: var(--font-body-copy);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pru-fbar__clear:hover {
+  color: #204462;
+  text-decoration: none;
+}
+
+.pru-fbar__clear[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 480px) {
+  .pru-fbar {
+    gap: 0.45rem;
+  }
+  .pru-fbar__btn,
+  .pru-fbar .pru-ready-toggle {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.86rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pru-fbar__chev,
+  .pru-fbar__btn {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Puppy Card Option 1: clean white rounded card backing (no button)
+   ========================================================================== */
+.pru-puppy-card {
+  background: #FFFFFF;
+  background-color: #FFFFFF;
+  border: 1px solid #E2DAC8;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(32, 68, 98, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pru-puppy-card-link:hover .pru-puppy-card:not(.pru-puppy-card--sold):not(.pru-puppy-card--reserved),
+.pru-puppy-card:not(.pru-puppy-card--sold):not(.pru-puppy-card--reserved):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(32, 68, 98, 0.11);
+  border-color: #E2DAC8;
+}
+
+.pru-puppy-card .pru-puppy-card__media,
+.pru-puppy-card-link:hover .pru-puppy-card .pru-puppy-card__media,
+.pru-puppy-card:hover .pru-puppy-card__media {
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.pru-puppy-card .pru-puppy-card__body {
+  padding: 0.85rem 0.95rem 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pru-puppy-card {
+    transition: none;
+  }
+}

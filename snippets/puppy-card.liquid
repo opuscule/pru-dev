@@ -27,6 +27,8 @@
   {%- assign sex = p.metafields.custom.sex.value | default: p.metafields.custom.sex -%}
   {%- assign availability_val = p.metafields.custom.availability.value | default: p.metafields.custom.availability -%}
   {%- assign dob_val = p.metafields.custom.dob.value | default: p.metafields.custom.dob -%}
+  {%- comment -%} Color (custom.color metafield) for client-side Color sorting on collection pages. {%- endcomment -%}
+  {%- assign pru_color = p.metafields.custom.color.value | default: p.metafields.custom.color -%}
   {%- assign weeks = blank -%}
   {%- assign ready_to_go_home = false -%}
   {%- assign age_days = blank -%}
@@ -67,6 +69,9 @@
       data-ready-to-go-home="{% if ready_to_go_home %}true{% else %}false{% endif %}"
       data-age-days="{{ age_days }}"
       data-status="{{ card_status }}"
+      data-name="{{ p.title | strip | downcase | escape }}"
+      data-price="{{ p.price }}"
+      data-color="{{ pru_color | strip | downcase | escape }}"
     >
       <div class="pru-puppy-card__media">
         {%- if card_status == 'reserved' -%}
@@ -134,6 +139,9 @@
       data-travel="{% if weeks != blank and weeks < 8 %}false{% else %}true{% endif %}"
       data-ready-to-go-home="{% if ready_to_go_home %}true{% else %}false{% endif %}"
       data-age-days="{{ age_days }}"
+      data-name="{{ p.title | strip | downcase | escape }}"
+      data-price="{{ p.price }}"
+      data-color="{{ pru_color | strip | downcase | escape }}"
     >
       {{ card_inner }}
     </a>

@@ -55,61 +55,96 @@
                         </div>
                     {% endif %}
 
-                    <!-- Filters -->
-                    <div class="flex flex-col mb-12">
+                    <!-- PuppySpot-style filter & sort row: Breed, Sort, Female, Male, Ready to go home -->
+                    <div class="pru-fbar-wrap">
                         {% if collection.products_count > 0 %}
-                            <div class="breed-filter-container inline-flex items-center justify-center mx-auto mt-2 mb-4 px-12 py-6 bg-[hsla(0,0%,100%,0.7)] rounded">
-                                <form class="filter-tool flex flex-col sm:flex-row items-center justify-center">
-                                    <!-- Breeds Filter -->
-                                    {% if collection.title == 'all' or collection.title == 'Products' %}
-                                        <div class="filter-group mr-0 sm:mr-4 mb-4 sm:mb-0 text-center sm:text-left" data-filter-group="breeds">
-                                            <p class="font-bold mb-1">Breeds:</p>
-                                            <select id="breed-select" class="border border-gray-300 px-3 py-1 rounded">
-                                                <option value="">All Breeds</option>
-                                                {% for c in collections %}
-                                                    {% if c.products_count > 0 and c.handle != 'orderly-emails-recommended-products' and c.handle != 'all' and c.handle != 'frontpage' %}
-                                                        <option
-                                                            value="{{ c.url }}"
-                                                            {% if collection.handle == c.handle %}
-                                                                selected
-                                                            {% endif %}
-                                                        >
-                                                            {{ c.title }}
-                                                        </option>
-                                                    {% endif %}
-                                                {% endfor %}
-                                            </select>
-                                        </div>
-                                    {% endif %}
-                                    <div class="filter-group mr-0 sm:mr-4 mb-4 sm:mb-0 text-center sm:text-left" data-filter-group="gender">
-                                        <p class="font-bold mb-1">Gender:</p>
-                                        <label class="mr-3">
-                                            <input type="radio" name="gender" class="mr-2" value="Male" data-filter="gender">
-                                            Male
-                                        </label>
-                                        <label class="mr-0 sm:mr-3">
-                                            <input type="radio" name="gender" class="mr-2" value="Female" data-filter="gender">
-                                            Female
-                                        </label>
-                                    </div>
-
-                                    <div class="filter-group pru-ready-filter mr-0 sm:mr-8 mb-4 sm:mb-0 text-center sm:text-left" data-filter-group="ready-to-go-home">
-                                        <button
-                                            type="button"
-                                            id="pru-ready-toggle"
-                                            class="pru-ready-toggle"
-                                            aria-pressed="false"
-                                            title="Show only puppies that are 8 weeks old or older"
+                            {%- assign pru_is_all = false -%}
+                            {%- if collection.handle == 'all' or collection.title == 'Products' -%}
+                                {%- assign pru_is_all = true -%}
+                            {%- endif -%}
+                            <div class="pru-fbar" id="pru-fbar" role="group" aria-label="Filter and sort puppies">
+                                <!-- Breed -->
+                                <div class="pru-fbar__dd" data-dd="breed">
+                                    <button
+                                        type="button"
+                                        class="pru-fbar__btn pru-fbar__btn--dd"
+                                        id="pru-breed-btn"
+                                        aria-haspopup="true"
+                                        aria-expanded="false"
+                                        aria-controls="pru-breed-menu"
+                                    >
+                                        <svg class="pru-fbar__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#FFFFFF"/><circle cx="15" cy="12" r="2" fill="#FFFFFF"/><circle cx="8" cy="18" r="2" fill="#FFFFFF"/></svg>
+                                        <span>Breed</span>
+                                        <svg class="pru-fbar__chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                    </button>
+                                    <div class="pru-fbar__menu pru-fbar__menu--breed" id="pru-breed-menu" hidden>
+                                        <a
+                                            href="{{ routes.all_products_collection_url }}"
+                                            class="pru-fbar__item{% if pru_is_all %} is-current{% endif %}"
+                                            data-breed-link
+                                            {% if pru_is_all %}aria-current="page"{% endif %}
                                         >
-                                            <span class="pru-ready-toggle__check" aria-hidden="true">
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-                                            </span>
-                                            Ready to go home
-                                        </button>
+                                            <span class="pru-fbar__tick" aria-hidden="true">{% if pru_is_all %}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>{% endif %}</span>
+                                            <span>All Puppies</span>
+                                        </a>
+                                        {% for c in collections %}
+                                            {% if c.products_count > 0 and c.handle != 'orderly-emails-recommended-products' and c.handle != 'all' and c.handle != 'frontpage' %}
+                                                {%- assign pru_cur = false -%}
+                                                {%- if collection.handle == c.handle -%}{%- assign pru_cur = true -%}{%- endif -%}
+                                                <a
+                                                    href="{{ c.url }}"
+                                                    class="pru-fbar__item{% if pru_cur %} is-current{% endif %}"
+                                                    data-breed-link
+                                                    {% if pru_cur %}aria-current="page"{% endif %}
+                                                >
+                                                    <span class="pru-fbar__tick" aria-hidden="true">{% if pru_cur %}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>{% endif %}</span>
+                                                    <span>{{ c.title | escape }}</span>
+                                                </a>
+                                            {% endif %}
+                                        {% endfor %}
                                     </div>
+                                </div>
 
-                                    <button type="button" class="btn btn-primary text-sm" id="filter-reset">Reset</button>
-                                </form>
+                                <!-- Sort -->
+                                <div class="pru-fbar__dd" data-dd="sort">
+                                    <button
+                                        type="button"
+                                        class="pru-fbar__btn pru-fbar__btn--dd"
+                                        id="pru-sort-btn"
+                                        aria-haspopup="true"
+                                        aria-expanded="false"
+                                        aria-controls="pru-sort-menu"
+                                    >
+                                        <span id="pru-sort-label">Sort</span>
+                                        <svg class="pru-fbar__chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                    </button>
+                                    <div class="pru-fbar__menu pru-fbar__menu--sort" id="pru-sort-menu" role="menu" aria-labelledby="pru-sort-btn" hidden>
+                                        <button type="button" class="pru-fbar__item is-current" role="menuitemradio" aria-checked="true" data-sort="featured"><span class="pru-fbar__tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Featured</span></button>
+                                        <button type="button" class="pru-fbar__item" role="menuitemradio" aria-checked="false" data-sort="color"><span class="pru-fbar__tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Color</span></button>
+                                        <button type="button" class="pru-fbar__item" role="menuitemradio" aria-checked="false" data-sort="name"><span class="pru-fbar__tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Name</span></button>
+                                        <button type="button" class="pru-fbar__item" role="menuitemradio" aria-checked="false" data-sort="age-asc"><span class="pru-fbar__tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Age: Young To Old</span></button>
+                                        <button type="button" class="pru-fbar__item" role="menuitemradio" aria-checked="false" data-sort="age-desc"><span class="pru-fbar__tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Age: Old To Young</span></button>
+                                        <button type="button" class="pru-fbar__item" role="menuitemradio" aria-checked="false" data-sort="price-asc"><span class="pru-fbar__tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Price: Low To High</span></button>
+                                        <button type="button" class="pru-fbar__item" role="menuitemradio" aria-checked="false" data-sort="price-desc"><span class="pru-fbar__tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Price: High To Low</span></button>
+                                    </div>
+                                </div>
+
+                                <!-- Gender: plain text pills -->
+                                <button type="button" class="pru-fbar__btn pru-fbar__btn--toggle" data-sex-toggle="female" aria-pressed="false">Female</button>
+                                <button type="button" class="pru-fbar__btn pru-fbar__btn--toggle" data-sex-toggle="male" aria-pressed="false">Male</button>
+
+                                <!-- Ready to go home (8+ weeks old) -->
+                                <button
+                                    type="button"
+                                    id="pru-ready-toggle"
+                                    class="pru-fbar__btn pru-fbar__btn--toggle pru-ready-toggle"
+                                    aria-pressed="false"
+                                    title="Show only puppies that are 8 weeks old or older"
+                                >
+                                    Ready to go home
+                                </button>
+
+                                <button type="button" class="pru-fbar__clear" id="filter-reset" hidden>Clear filters</button>
                             </div>
                         {% endif %}
                     </div>
@@ -209,56 +244,158 @@
 
 {% javascript %}
     (function () {
+        var bar = document.getElementById('pru-fbar');
         var readyToggle = document.getElementById('pru-ready-toggle');
+        var clearBtn = document.getElementById('filter-reset');
+        var sortBtn = document.getElementById('pru-sort-btn');
+        var SORTS = ['featured', 'color', 'name', 'age-asc', 'age-desc', 'price-asc', 'price-desc'];
+        var state = { sex: '', ready: false, sort: 'featured' };
+        var featuredCounter = 0;
 
-        function isReadyOn() {
-            return !!readyToggle && readyToggle.getAttribute('aria-pressed') === 'true';
+        function outerCards() {
+            return Array.prototype.slice.call(document.querySelectorAll('.collection-products > .puppy-card'));
         }
 
+        // Remember the original (Featured) order so "Featured" can restore it exactly
+        function indexCards() {
+            outerCards().forEach(function (card) {
+                if (!card.hasAttribute('data-featured-index')) {
+                    card.setAttribute('data-featured-index', String(featuredCounter++));
+                }
+            });
+        }
+
+        function isReadyOn() { return !!state.ready; }
+
         function setReady(on) {
+            state.ready = !!on;
             if (!readyToggle) return;
             readyToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
             readyToggle.classList.toggle('is-active', !!on);
         }
 
-        // Keep ?ready=1 (and ?sex=) in the address bar so filtered views can be shared
+        function setSex(sex) {
+            state.sex = sex || '';
+            document.querySelectorAll('[data-sex-toggle]').forEach(function (btn) {
+                var on = btn.getAttribute('data-sex-toggle') === state.sex;
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                btn.classList.toggle('is-active', on);
+            });
+        }
+
+        function sortLabel(key) {
+            var item = document.querySelector('#pru-sort-menu [data-sort="' + key + '"] span:last-child');
+            return item ? item.textContent.trim() : 'Sort';
+        }
+
+        function setSort(key) {
+            state.sort = SORTS.indexOf(key) === -1 ? 'featured' : key;
+            document.querySelectorAll('#pru-sort-menu [data-sort]').forEach(function (item) {
+                var on = item.getAttribute('data-sort') === state.sort;
+                item.classList.toggle('is-current', on);
+                item.setAttribute('aria-checked', on ? 'true' : 'false');
+            });
+            if (sortBtn) {
+                sortBtn.classList.toggle('is-active', state.sort !== 'featured');
+                var label = document.getElementById('pru-sort-label');
+                if (label) label.textContent = state.sort === 'featured' ? 'Sort' : 'Sort: ' + sortLabel(state.sort);
+            }
+        }
+
+        function currentParams() {
+            var p = new URLSearchParams();
+            if (state.sex) p.set('sex', state.sex);
+            if (state.ready) p.set('ready', '1');
+            if (state.sort !== 'featured') p.set('sort', state.sort);
+            return p;
+        }
+
+        // Keep ?sex= / ?ready=1 / ?sort= in the address bar so filtered views can be shared
         function syncUrl() {
             try {
                 var url = new URL(window.location.href);
-                if (isReadyOn()) {
-                    url.searchParams.set('ready', '1');
-                } else {
-                    url.searchParams.delete('ready');
-                }
-                var gender = document.querySelector('input[name="gender"]:checked');
-                if (gender) {
-                    url.searchParams.set('sex', gender.value);
-                } else if (url.searchParams.has('sex')) {
-                    url.searchParams.delete('sex');
-                }
+                ['sex', 'ready', 'sort'].forEach(function (k) { url.searchParams.delete(k); });
+                currentParams().forEach(function (v, k) { url.searchParams.set(k, v); });
                 window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
             } catch (e) {}
+            updateBreedLinks();
+        }
+
+        // Breed links carry the active gender / ready / sort choices to the next collection
+        function updateBreedLinks() {
+            var qs = currentParams().toString();
+            document.querySelectorAll('[data-breed-link]').forEach(function (a) {
+                var base = a.getAttribute('data-base-href') || a.getAttribute('href').split('?')[0];
+                a.setAttribute('data-base-href', base);
+                a.setAttribute('href', base + (qs ? '?' + qs : ''));
+            });
+        }
+
+        function attr(card, name) {
+            var v = card.getAttribute(name);
+            if (v === null || v === '') {
+                var inner = card.querySelector('.puppy-card[' + name + ']');
+                if (inner) v = inner.getAttribute(name);
+            }
+            return (v || '').trim();
+        }
+
+        function textCmp(a, b) {
+            if (!a && !b) return 0;
+            if (!a) return 1; // blanks last
+            if (!b) return -1;
+            return a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true });
+        }
+
+        function numCmp(a, b, dir) {
+            var na = a === '' ? NaN : parseFloat(a);
+            var nb = b === '' ? NaN : parseFloat(b);
+            var aBad = isNaN(na), bBad = isNaN(nb);
+            if (aBad && bBad) return 0;
+            if (aBad) return 1;
+            if (bBad) return -1;
+            return dir * (na - nb);
+        }
+
+        function applySort() {
+            var container = document.querySelector('.collection-products');
+            if (!container) return;
+            indexCards();
+            var cards = outerCards();
+            var key = state.sort;
+            cards.sort(function (a, b) {
+                var r = 0;
+                if (key === 'name') r = textCmp(attr(a, 'data-name'), attr(b, 'data-name'));
+                else if (key === 'color') r = textCmp(attr(a, 'data-color'), attr(b, 'data-color')) || textCmp(attr(a, 'data-name'), attr(b, 'data-name'));
+                else if (key === 'age-asc') r = numCmp(attr(a, 'data-age-days'), attr(b, 'data-age-days'), 1);
+                else if (key === 'age-desc') r = numCmp(attr(a, 'data-age-days'), attr(b, 'data-age-days'), -1);
+                else if (key === 'price-asc') r = numCmp(attr(a, 'data-price'), attr(b, 'data-price'), 1);
+                else if (key === 'price-desc') r = numCmp(attr(a, 'data-price'), attr(b, 'data-price'), -1);
+                if (r !== 0) return r;
+                return parseInt(attr(a, 'data-featured-index'), 10) - parseInt(attr(b, 'data-featured-index'), 10);
+            });
+            cards.forEach(function (c) { container.appendChild(c); });
         }
 
         function applyFilters(updateUrl) {
-            var genderEl = document.querySelector('input[name="gender"]:checked');
-            var gender = genderEl ? genderEl.value : '';
+            var gender = state.sex;
             var readyOnly = isReadyOn();
             var cards = document.querySelectorAll('.collection-products .puppy-card');
-            var outerCards = document.querySelectorAll('.collection-products > .puppy-card');
+            var outers = outerCards();
             var visibleCount = 0;
+
+            applySort();
 
             cards.forEach(function (card) {
                 var sex = (card.getAttribute('data-sex') || '').toLowerCase();
                 var readyHome = (card.getAttribute('data-ready-to-go-home') || '').toLowerCase();
                 var show = true;
                 if (gender) {
-                    show = show && sex === gender.toLowerCase();
+                    show = show && sex === gender;
                 }
                 if (readyOnly) {
                     show = show && readyHome === 'true';
                 }
-                // animation: toggle via data-hidden attribute; delay display removal for smooth fade
                 var alreadyHidden = card.getAttribute('data-hidden') === 'true';
                 if (show && alreadyHidden) {
                     card.style.display = '';
@@ -278,18 +415,21 @@
                 }
             });
 
-            outerCards.forEach(function (card) {
-                var sex = (card.getAttribute('data-sex') || '').toLowerCase();
-                var readyHome = (card.getAttribute('data-ready-to-go-home') || '').toLowerCase();
-                if (gender && sex !== gender.toLowerCase()) return;
+            outers.forEach(function (card) {
+                var sex = attr(card, 'data-sex').toLowerCase();
+                var readyHome = attr(card, 'data-ready-to-go-home').toLowerCase();
+                if (gender && sex !== gender) return;
                 if (readyOnly && readyHome !== 'true') return;
                 visibleCount++;
             });
 
             var filtersActive = !!gender || readyOnly;
+            var anyActive = filtersActive || state.sort !== 'featured';
+            if (clearBtn) clearBtn.hidden = !anyActive;
+
             var countEl = document.getElementById('pru-filter-count');
             if (countEl) {
-                if (filtersActive && outerCards.length > 0) {
+                if (filtersActive && outers.length > 0) {
                     var label = visibleCount === 1 ? ' puppy' : ' puppies';
                     countEl.textContent = 'Showing ' + visibleCount + label + (readyOnly ? ' ready to go home (8+ weeks old)' : '');
                     countEl.hidden = false;
@@ -300,34 +440,89 @@
 
             var noResultsEl = document.getElementById('filter-no-results');
             if (noResultsEl) {
-                noResultsEl.hidden = !(filtersActive && outerCards.length > 0 && visibleCount === 0);
+                noResultsEl.hidden = !(filtersActive && outers.length > 0 && visibleCount === 0);
             }
 
             if (updateUrl !== false) syncUrl();
+            else updateBreedLinks();
         }
 
         function resetFilters() {
-            var genderChecked = document.querySelector('input[name="gender"]:checked');
-            if (genderChecked) genderChecked.checked = false;
+            setSex('');
             setReady(false);
+            setSort('featured');
             applyFilters();
         }
 
-        // Apply ?sex=Male|Female and ?ready=1 (from the homepage Quick Puppy Finder or a shared link)
-        (function () {
-            try {
-                var params = new URLSearchParams(window.location.search);
-                var sexParam = (params.get('sex') || '').toLowerCase();
-                if (sexParam === 'male' || sexParam === 'female') {
-                    var radio = document.querySelector('input[name="gender"][value="' + (sexParam === 'male' ? 'Male' : 'Female') + '"]');
-                    if (radio) radio.checked = true;
-                }
-                var readyParam = (params.get('ready') || '').toLowerCase();
-                if (readyParam === '1' || readyParam === 'true' || readyParam === 'yes') {
-                    setReady(true);
-                }
-            } catch (e) {}
-        })();
+        // Dropdowns (Breed / Sort)
+        function ddList() {
+            return Array.prototype.slice.call(document.querySelectorAll('.pru-fbar__dd'));
+        }
+        function closeDD(dd, refocus) {
+            var btn = dd.querySelector('.pru-fbar__btn--dd');
+            var menu = dd.querySelector('.pru-fbar__menu');
+            if (!btn || !menu) return;
+            btn.setAttribute('aria-expanded', 'false');
+            dd.classList.remove('is-open');
+            menu.hidden = true;
+            if (refocus) btn.focus();
+        }
+        function closeAll(except) {
+            ddList().forEach(function (dd) { if (dd !== except) closeDD(dd, false); });
+        }
+        function openDD(dd) {
+            var btn = dd.querySelector('.pru-fbar__btn--dd');
+            var menu = dd.querySelector('.pru-fbar__menu');
+            closeAll(dd);
+            btn.setAttribute('aria-expanded', 'true');
+            dd.classList.add('is-open');
+            menu.hidden = false;
+            menu.style.left = '';
+            menu.style.right = '';
+            var rect = menu.getBoundingClientRect();
+            if (rect.right > window.innerWidth - 8) {
+                menu.style.left = 'auto';
+                menu.style.right = '0';
+            }
+        }
+        ddList().forEach(function (dd) {
+            var btn = dd.querySelector('.pru-fbar__btn--dd');
+            if (!btn) return;
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (dd.classList.contains('is-open')) closeDD(dd, false);
+                else openDD(dd);
+            });
+        });
+        document.addEventListener('click', function (e) {
+            if (!(e.target.closest && e.target.closest('.pru-fbar__dd'))) closeAll(null);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' || e.key === 'Esc') {
+                ddList().forEach(function (dd) {
+                    if (dd.classList.contains('is-open')) closeDD(dd, true);
+                });
+            }
+        });
+
+        // Sort menu
+        document.querySelectorAll('#pru-sort-menu [data-sort]').forEach(function (item) {
+            item.addEventListener('click', function () {
+                setSort(item.getAttribute('data-sort'));
+                var dd = item.closest('.pru-fbar__dd');
+                if (dd) closeDD(dd, true);
+                applyFilters();
+            });
+        });
+
+        // Female / Male plain-text toggle pills
+        document.querySelectorAll('[data-sex-toggle]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var want = btn.getAttribute('data-sex-toggle');
+                setSex(state.sex === want ? '' : want);
+                applyFilters();
+            });
+        });
 
         if (readyToggle) {
             readyToggle.addEventListener('click', function () {
@@ -336,19 +531,27 @@
             });
         }
 
-        // Breed Selector Redirect (keeps the active Gender / Ready to go home filters)
-        var breedSelect = document.getElementById('breed-select');
-        if (breedSelect) {
-            breedSelect.addEventListener('change', function () {
-                var dest = this.value || '/collections/all';
-                var keep = new URLSearchParams();
-                var genderChecked = document.querySelector('input[name="gender"]:checked');
-                if (genderChecked) keep.set('sex', genderChecked.value);
-                if (isReadyOn()) keep.set('ready', '1');
-                var qs = keep.toString();
-                window.location.href = dest + (qs ? (dest.indexOf('?') === -1 ? '?' : '&') + qs : '');
-            });
-        }
+        if (clearBtn) clearBtn.addEventListener('click', resetFilters);
+        document.addEventListener('click', function (e) {
+            if (e.target.closest && e.target.closest('#filter-reset-inline')) resetFilters();
+        });
+
+        // Apply ?sex=female|male (or Male|Female from the homepage finder), ?ready=1, ?sort=...
+        (function () {
+            var sex = '', ready = false, sort = 'featured';
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var sexParam = (params.get('sex') || '').toLowerCase();
+                if (sexParam === 'male' || sexParam === 'female') sex = sexParam;
+                var readyParam = (params.get('ready') || '').toLowerCase();
+                if (readyParam === '1' || readyParam === 'true' || readyParam === 'yes') ready = true;
+                var sortParam = (params.get('sort') || '').toLowerCase();
+                if (SORTS.indexOf(sortParam) !== -1) sort = sortParam;
+            } catch (e) {}
+            setSex(sex);
+            setReady(ready);
+            setSort(sort);
+        })();
 
         // LOAD MORE AJAX PAGINATION
         document.addEventListener('click', async function (e) {
@@ -375,7 +578,7 @@
                 // Append new product cards
                 newCards.forEach((card) => container.appendChild(card));
 
-                // Re-apply active filters to the newly loaded puppies
+                // Re-apply active filters + sort to the newly loaded puppies
                 applyFilters(false);
 
                 // Update next button
@@ -393,26 +596,15 @@
             }
         });
 
-        document.addEventListener('change', function (e) {
-            if (e.target.matches('input[data-filter="gender"]')) {
-                applyFilters();
-            }
-        });
-
-        var resetBtn = document.getElementById('filter-reset');
-        if (resetBtn) resetBtn.addEventListener('click', resetFilters);
-
-        document.addEventListener('click', function (e) {
-            if (e.target.closest && e.target.closest('#filter-reset-inline')) resetFilters();
-        });
-
         // Initialize states
         requestAnimationFrame(function () {
+            indexCards();
             var cards = document.querySelectorAll('.collection-products .puppy-card');
             cards.forEach(function (c) {
                 c.setAttribute('data-hidden', 'false');
             });
             applyFilters(false);
+            syncUrl();
         });
     })();
 {% endjavascript %}
