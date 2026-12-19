@@ -1,66 +1,365 @@
-<section class="how-to-purchase-page w-full bg-bg-light py-12">
-    <div class="w-full px-4 mx-auto">
-    <div class="max-w-[var(--width-container-content)] mx-auto py-12">
-        <h1 class="text-6xl md:text-8xl font-titles font-semibold text-center mb-4">How to Purchase</h1>
-        <p class="text-center text-xl">You found the perfect addition to your family&hellip;</p>
-        
+{%- comment -%}
+  How to Purchase page — Option B: Editorial Overview + Clean Card Grid.
+  All styles are scoped to .pru-htp-* inside this section.
+{%- endcomment -%}
 
-        <div class="max-w-[1000px] mx-auto mt-12">
-            <div class="flex flex-wrap">
-                <div class="w-full md:w-1/2 min-w-0">
-                    <h3 class="font-semibold text-4xl text-center mb-4">What's the Next Step?</h3>
-                    <img
-                        src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/dog-on-chair-1.webp?v=1763729959"
-                        alt="Puppy on Chair"
-                        width="700"
-                        height="700"
-                        class="mx-auto mb-6 rounded-full w-full max-w-96 h-auto block "
-                    >
-                </div>
-                <div class="w-full md:w-1/2 min-w-0">
-                    <p class="mb-6">Our process is simple, and starts with you completing a “Reserve Me” form. If you are seeking additional information about a puppy, but not yet ready to purchase, please fill out the "Ask About Puppy" form, or on <a href="/pages/contact" class="text-primary">our contact us page</a> prior to placing a reserve on the puppy.</p>
-                    <p class="mb-6">If you wish to purchase a puppy please read the <a href="/pages/health-guarantee" class="text-primary">Health Guarantee</a> prior to completing a reserve form. Once this form has been submitted, we will place a reserve hold on the puppy after we have been in contact with you by email or phone. If you decide to move forward, we will send you an invoice for the deposit amount (50% down which can be paid via credit/debit card).</p>
-                    <p>Puppys R Us reserves the right to cancel reservations at any time up until deposit has been made.</p>
-                </div>
-            </div>
+{%- capture htp_check -%}<span class="pru-htp-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2B5F88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>{%- endcapture -%}
+
+<div class="pru-htp">
+
+  {%- comment -%} 1. Warm cream header {%- endcomment -%}
+  <section class="pru-htp-hero">
+    <div class="pru-htp-wrap">
+      <span class="pru-htp-eyebrow">How It Works</span>
+      <h1 class="pru-htp-h1">How to Purchase</h1>
+      <p class="pru-htp-lead">You found the perfect addition to your family. Our process is simple, and starts with you completing a &ldquo;Reserve Me&rdquo; form.</p>
+    </div>
+  </section>
+
+  {%- comment -%} 2. Five step cards (no number boxes) {%- endcomment -%}
+  <section class="pru-htp-steps" aria-label="Steps to bring your puppy home">
+    <div class="pru-htp-wrap">
+      <ol class="pru-htp-grid" role="list">
+        <li class="pru-htp-card">
+          <span class="pru-htp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2B5F88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          <h2 class="pru-htp-card__title">Find Your Puppy</h2>
+          <p class="pru-htp-card__text">Browse our available puppies. Not ready yet? Use the &ldquo;Ask About Puppy&rdquo; form or <a href="/pages/contact">contact us</a> before placing a reserve.</p>
+          <a href="/collections/all" class="pru-htp-card__link">Browse available puppies &rarr;</a>
+        </li>
+        <li class="pru-htp-card">
+          <span class="pru-htp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2B5F88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+          <h2 class="pru-htp-card__title">Reserve Online</h2>
+          <p class="pru-htp-card__text">Complete the &ldquo;Reserve Me&rdquo; form. We place a reserve hold on your puppy after we have been in contact with you by email or phone.</p>
+          <a href="/pages/health-guarantee" class="pru-htp-card__link">Read the Health Guarantee &rarr;</a>
+        </li>
+        <li class="pru-htp-card">
+          <span class="pru-htp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2B5F88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg></span>
+          <h2 class="pru-htp-card__title">Secure With a Deposit</h2>
+          <p class="pru-htp-card__text">If you decide to move forward, we send you an invoice for the 50% deposit, payable by credit or debit card &mdash; or pay in full or apply for financing.</p>
+        </li>
+        <li class="pru-htp-card">
+          <span class="pru-htp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2B5F88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2"/></svg></span>
+          <h2 class="pru-htp-card__title">Vet Check &amp; Prep</h2>
+          <p class="pru-htp-card__text">Before departure, your puppy completes a thorough nose-to-tail veterinary exam, receives age-appropriate vaccinations, and gets personalized travel coordination.</p>
+        </li>
+        <li class="pru-htp-card">
+          <span class="pru-htp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2B5F88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+          <h2 class="pru-htp-card__title">Safe Arrival Home</h2>
+          <p class="pru-htp-card__text">Choose local pick-up, a nearby public meet-up, home delivery, or air travel &mdash; with lifetime family support afterward.</p>
+          <a href="/pages/travel" class="pru-htp-card__link">Travel &amp; delivery options &rarr;</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  {%- comment -%} 3. Two-column payment + health breakdown {%- endcomment -%}
+  <section class="pru-htp-details">
+    <div class="pru-htp-wrap">
+      <div class="pru-htp-cols">
+
+        <div class="pru-htp-panel">
+          <span class="pru-htp-eyebrow pru-htp-eyebrow--left">Payment &amp; Reservation</span>
+          <h2 class="pru-htp-h2">Payment &amp; Reservation Options</h2>
+          <ul class="pru-htp-items" role="list">
+            <li>
+              {{ htp_check }}
+              <div>
+                <h3 class="pru-htp-item__title">Reserve hold after we contact you</h3>
+                <p>Once your &ldquo;Reserve Me&rdquo; form has been submitted, we will place a reserve hold on the puppy after we have been in contact with you by email or phone. Please read the <a href="/pages/health-guarantee">Health Guarantee</a> prior to completing a reserve form.</p>
+              </div>
+            </li>
+            <li>
+              {{ htp_check }}
+              <div>
+                <h3 class="pru-htp-item__title">50% deposit to secure your puppy</h3>
+                <p>If you decide to move forward, we will send you an invoice for the deposit amount (50% down, which can be paid via credit/debit card). All deposits are non-refundable.</p>
+              </div>
+            </li>
+            <li>
+              {{ htp_check }}
+              <div>
+                <h3 class="pru-htp-item__title">Pay in full or finance</h3>
+                <p>Prefer to pay upfront or over time? You can pay in full or apply for flexible financing through <a href="/pages/financing">Terrace Finance</a>.</p>
+              </div>
+            </li>
+            <li>
+              {{ htp_check }}
+              <div>
+                <h3 class="pru-htp-item__title">Final payment timing</h3>
+                <p>If a deposit has been made, the final payment will be due 3 days prior to shipping. Full payment must be made by the time the puppy is 10 weeks old.</p>
+              </div>
+            </li>
+            <li>
+              {{ htp_check }}
+              <div>
+                <h3 class="pru-htp-item__title">Good to know</h3>
+                <p>Puppys R Us reserves the right to cancel reservations at any time up until deposit has been made.</p>
+              </div>
+            </li>
+          </ul>
+          <a href="/pages/financing" class="pru-htp-panel__link">Learn about financing &rarr;</a>
         </div>
-    </div>
-    </div>
-</section>
 
-{% render 'wave-separator' %}
+        <div class="pru-htp-panel">
+          <span class="pru-htp-eyebrow pru-htp-eyebrow--left">Health &amp; Standards</span>
+          <h2 class="pru-htp-h2">Health &amp; Breeder Standards</h2>
+          <p class="pru-htp-panel__intro">Every puppy is covered by our <a href="/pages/health-guarantee">10 year health guarantee</a>, so you have peace of mind knowing our team is here for you.</p>
 
-<section class="bg-bg-extralight pb-[200px]" style="margin-bottom:-200px;">
-  <!-- two column section -->
-    <div class="how-to-purchase-page__content mx-auto py-12 px-4">
-        <div class="flex flex-wrap">
-            <div class="w-full md:w-1/2 mb-4">
-                <h3 class="text-6xl lh-1">What's Included?</h3>
-            </div><!-- end left column -->
+          <h3 class="pru-htp-subhead">What&rsquo;s Included?</h3>
+          <ul class="pru-htp-included" role="list">
+            <li>{{ htp_check }}<span>Registration</span></li>
+            <li>{{ htp_check }}<span><a href="https://www.homewardboundpet.com/" target="_blank" rel="noopener noreferrer">Microchip</a></span></li>
+            <li>{{ htp_check }}<span>Exam Prior to Departure</span></li>
+            <li>{{ htp_check }}<span>Health Certificate</span></li>
+            <li>{{ htp_check }}<span>Current Vaccine/Dewormings</span></li>
+            <li>{{ htp_check }}<span>Complete Vaccination Records</span></li>
+            <li>{{ htp_check }}<span><a href="/pages/health-guarantee">Puppy Health Guarantee</a></span></li>
+            <li>{{ htp_check }}<span>Pet carrier <span class="pru-htp-note">(flights only)</span></span></li>
+          </ul>
 
-            <div class="w-full md:w-1/2">
-                <ul role="list" class="list-disc space-y-2 pl-6">
-                    <li>Registration</li>
-                    <li><a href="https://www.homewardboundpet.com/" target="_blank" class="underline text-primary" rel="noopener noreferrer">Microchip</a></li>
-                    <li>Exam Prior to Departure</li>
-                    <li>Health Certificate</li>
-                    <li>Current Vaccine/Dewormings</li>
-                    <li>Complete Vaccination Records</li>
-                    <li><a href="/pages/health-guarantee" class="underline text-primary">Puppy Health Guarantee</a></li>
-                    <li>Pet carrier (flights only)</li>
-                </ul>
-                <a href="https://terracefinance.azurewebsites.net/onlineApplication/preApplication?source=1&identifier=2616" target="_blank" rel="noopener noreferrer" class="inline-block">
-                    <img src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/CF_web.png?v=1763730673" alt="Community Finance Logo" width="175" height="42" class="mt-4" loading="lazy" decoding="async" />
-                </a>
-            </div><!-- end right column -->
+          <div class="pru-htp-callout">
+            <p><strong>Within 72 hours of receipt:</strong> your puppy must be examined by a Board Certified Licensed Veterinarian, and we must be notified of the results by email within the same 72 hour period. <a href="/pages/health-guarantee">Read the full Health Guarantee &rarr;</a></p>
+          </div>
+
+          <p class="pru-htp-trust">Proudly family-owned since 2014, Puppys R Us is dedicated to connecting loving families with happy, healthy, well-socialized puppies. We work exclusively with carefully screened breeders who share our commitment to quality care and responsible breeding practices.</p>
         </div>
+
+      </div>
     </div>
-</section>
+  </section>
+
+  {%- comment -%} 4. Deep Slate Blue travel & next-steps banner {%- endcomment -%}
+  <section class="pru-htp-banner">
+    <div class="pru-htp-wrap">
+      <div class="pru-htp-banner__grid">
+        <div class="pru-htp-banner__copy">
+          <span class="pru-htp-eyebrow pru-htp-eyebrow--left pru-htp-eyebrow--light">Travel &amp; Next Steps</span>
+          <h2 class="pru-htp-h2 pru-htp-h2--light">Safe Arrival, Your Way</h2>
+          <p class="pru-htp-banner__text">Once your puppy is ready to travel, our team reaches out to coordinate the option that works best for you, with updates along the way. <a href="/pages/travel" class="pru-htp-banner__link">Explore travel &amp; delivery options &rarr;</a></p>
+          <div class="pru-htp-banner__actions">
+            <a href="/collections/all" class="pru-htp-btn pru-htp-btn--primary">Browse Available Puppies</a>
+            <a href="/pages/travel" class="pru-htp-btn pru-htp-btn--ghost">Travel &amp; Delivery</a>
+          </div>
+          <p class="pru-htp-banner__contact">Questions? Call <a href="tel:+18447337877">(844) 733-7877</a>, email <a href="mailto:sales@puppysrus.com">sales@puppysrus.com</a>, or visit our <a href="/pages/contact">contact page</a>.</p>
+        </div>
+        <ul class="pru-htp-travel" role="list">
+          <li><span class="pru-htp-travel__name">Local Pick-up</span><span class="pru-htp-travel__meta">Free</span></li>
+          <li><span class="pru-htp-travel__name">Public Meet-Up</span><span class="pru-htp-travel__meta">$499 &middot; Wed&ndash;Sat</span></li>
+          <li><span class="pru-htp-travel__name">Home Delivery</span><span class="pru-htp-travel__meta">$599</span></li>
+          <li><span class="pru-htp-travel__name">Air Travel</span><span class="pru-htp-travel__meta">Limited availability</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
 
 {% stylesheet %}
-  .how-to-purchase-page__content {
-    width: 100%;
-    max-width: 800px;
+  .pru-htp {
+    background: #EAE3D2;
+    color: #4B5563;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .pru-htp *, .pru-htp *::before, .pru-htp *::after { box-sizing: border-box; }
+  .pru-htp-wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .pru-htp p { margin: 0; }
+  .pru-htp a { color: #2B5F88; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .pru-htp a:hover { color: #1F4A6D; }
+  .pru-htp a:focus-visible { outline: 3px solid #2B5F88; outline-offset: 3px; border-radius: 6px; }
+
+  .pru-htp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2B5F88;
+  }
+  .pru-htp-eyebrow::before, .pru-htp-eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: #EE6A5C;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .pru-htp-eyebrow--left { justify-content: flex-start; }
+  .pru-htp-eyebrow--light { color: #FFFFFF; }
+
+  .pru-htp-h1, .pru-htp-h2, .pru-htp-card__title {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #204462;
+    margin: 0;
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+  }
+
+  /* 1. Header */
+  .pru-htp-hero { background: #EAE3D2; padding: 64px 0 40px; text-align: center; }
+  .pru-htp-h1 { font-size: clamp(3.2rem, 6vw, 4.75rem); margin-top: 14px; }
+  .pru-htp-lead { max-width: 660px; margin: 16px auto 0 !important; font-size: clamp(1rem, 1.4vw, 1.1rem); text-wrap: balance; }
+
+  /* 2. Steps */
+  .pru-htp-steps { background: #EAE3D2; padding: 8px 0 68px; }
+  .pru-htp-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .pru-htp-card {
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(32, 68, 98, 0.07);
+    padding: 28px 20px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .pru-htp-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #E6F0F7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pru-htp-card__title { font-size: 1.95rem; color: #2B5F88; margin-top: 16px; }
+  .pru-htp-card__text { font-size: 0.9rem; line-height: 1.6; margin-top: 10px !important; }
+  .pru-htp-card__link { margin-top: auto; padding-top: 12px; font-size: 0.86rem; }
+
+  /* 3. Details */
+  .pru-htp-details { background: #F3EFE4; padding: 68px 0; }
+  .pru-htp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+  .pru-htp-panel {
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(32, 68, 98, 0.07);
+    padding: 34px 36px;
+  }
+  .pru-htp-h2 { font-size: clamp(2.3rem, 3.4vw, 2.75rem); margin-top: 12px; }
+  .pru-htp-h2--light { color: #FFFFFF; }
+  .pru-htp-items { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .pru-htp-items li { display: flex; gap: 12px; align-items: flex-start; }
+  .pru-htp-items p { font-size: 0.93rem; line-height: 1.6; margin-top: 2px; }
+  .pru-htp-item__title { font-size: 0.98rem; font-weight: 700; color: #1F2937; margin: 0; line-height: 1.4; }
+  .pru-htp-check {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #E6F0F7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .pru-htp-panel__link { display: inline-block; margin-top: 22px; font-size: 0.93rem; }
+  .pru-htp-panel__intro { margin-top: 18px !important; font-size: 0.93rem; line-height: 1.65; }
+  .pru-htp-subhead {
+    margin: 22px 0 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2B5F88;
+  }
+  .pru-htp-included {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+  }
+  .pru-htp-included li { display: flex; align-items: center; gap: 12px; font-size: 0.96rem; color: #1F2937; }
+  .pru-htp-note { color: #6B7280; font-size: 0.86rem; }
+  .pru-htp-callout { margin-top: 24px; background: #F3EFE4; border-radius: 12px; padding: 14px 16px; font-size: 0.9rem; line-height: 1.6; }
+  .pru-htp-trust { margin-top: 22px !important; padding-top: 20px; border-top: 1px solid #E2DAC8; font-size: 0.92rem; line-height: 1.7; color: #4B5563; }
+
+  /* 4. Banner */
+  .pru-htp-banner { background: #204462; color: #FFFFFF; padding: 60px 0; }
+  .pru-htp-banner__grid { display: grid; grid-template-columns: 1.1fr 1.4fr; gap: 40px; align-items: center; }
+  .pru-htp-banner__text { margin: 14px 0 24px !important; font-size: 0.98rem; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
+  .pru-htp .pru-htp-banner__link { color: #FFFFFF; }
+  .pru-htp .pru-htp-banner__link:hover { color: #FFFFFF; }
+  .pru-htp-banner__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pru-htp .pru-htp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .pru-htp .pru-htp-btn--primary { background: #EE6A5C; color: #FFFFFF; }
+  .pru-htp .pru-htp-btn--primary:hover { background: #D8574A; color: #FFFFFF; }
+  .pru-htp .pru-htp-btn--ghost { background: transparent; color: #FFFFFF; border: 1.5px solid rgba(255, 255, 255, 0.7); }
+  .pru-htp .pru-htp-btn--ghost:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+  .pru-htp-banner a:focus-visible { outline-color: #FFFFFF; }
+  .pru-htp-banner__contact { margin-top: 20px !important; font-size: 0.92rem; color: rgba(255, 255, 255, 0.88); }
+  .pru-htp .pru-htp-banner__contact a { color: #FFFFFF; }
+  .pru-htp-travel { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pru-htp-travel li {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pru-htp-travel__name { font-weight: 700; font-size: 1rem; }
+  .pru-htp-travel__meta { font-size: 0.9rem; color: rgba(255, 255, 255, 0.82); }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .pru-htp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .pru-htp-cols, .pru-htp-banner__grid { grid-template-columns: 1fr; }
+    .pru-htp-banner__grid { gap: 28px; }
+  }
+  @media (max-width: 767px) {
+    .pru-htp-hero { padding: 44px 0 28px; }
+    .pru-htp-steps { padding: 4px 0 44px; }
+    .pru-htp-grid { grid-template-columns: 1fr; gap: 14px; }
+    .pru-htp-card {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      column-gap: 16px;
+      text-align: left;
+      align-items: start;
+      padding: 20px 18px;
+    }
+    .pru-htp-icon { width: 52px; height: 52px; grid-row: span 3; }
+    .pru-htp-card__title { margin-top: 0; font-size: 1.8rem; }
+    .pru-htp-card__link { margin-top: 0; }
+    .pru-htp-details { padding: 44px 0; }
+    .pru-htp-panel { padding: 26px 20px; }
+    .pru-htp-included { grid-template-columns: 1fr; gap: 12px; }
+    .pru-htp-banner { padding: 44px 0; }
+    .pru-htp-banner__actions { flex-direction: column; }
+    .pru-htp .pru-htp-btn { width: 100%; }
+  }
+  @media (max-width: 420px) {
+    .pru-htp-travel { grid-template-columns: 1fr; }
   }
 {% endstylesheet %}
 
