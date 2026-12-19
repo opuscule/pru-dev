@@ -2016,3 +2016,58 @@ h1, h2, h3, h4, h5, h6,
 .pru-header__cta {
   white-space: nowrap;
 }
+
+/* ==========================================================================
+   SB-14: Smaller Amatic SC hero headline (2 balanced lines) + slightly tighter
+   section headings; section eyebrow badges as clean editorial labels with
+   coral accent lines (Option 4, no pill box)
+   ========================================================================== */
+.pru-hero__title {
+  font-size: clamp(2.35rem, 1.1rem + 3vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+
+.pru-section-title {
+  font-size: clamp(2.4rem, 1.8rem + 1.9vw, 3.3rem);
+  line-height: 1.05;
+}
+
+.pru-final-cta__title {
+  font-size: clamp(2.45rem, 1.7rem + 2.45vw, 3.6rem);
+  line-height: 1.05;
+}
+
+.pru-eyebrow,
+.pru-section--sky .pru-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  font-family: var(--font-body-copy);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2B5F88;
+}
+
+.pru-eyebrow::before,
+.pru-eyebrow::after {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: #EE6A5C;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Left-aligned About eyebrow: leading coral line only */
+.pru-about-grid .pru-eyebrow::after {
+  content: none;
+}
