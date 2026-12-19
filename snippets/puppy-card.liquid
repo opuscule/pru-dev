@@ -61,12 +61,11 @@
           </div>
         {%- endif -%}
 
-        {%- if availability_val == 'Reserved' or availability_val == 'Deposit' -%}
+        {%- assign pru_tags = p.tags | join: "|" | downcase | prepend: "|" | append: "|" -%}
+        {%- if availability_val == 'Reserved' or availability_val == 'Deposit' or pru_tags contains "|reserved|" or pru_tags contains "|pending|" or pru_tags contains "|deposit|" -%}
           <span class="pru-puppy-card__badge pru-puppy-card__badge--reserved">Reserved</span>
-        {%- elsif availability_val == 'Sold' or availability_val == 'Sold, but Show' -%}
-          <span class="pru-puppy-card__badge pru-puppy-card__badge--sold">Found My Home</span>
-        {%- else -%}
-          <span class="pru-puppy-card__badge pru-puppy-card__badge--available">Available</span>
+        {%- elsif availability_val == 'Sold' or availability_val == 'Sold, but Show' or pru_tags contains "|sold|" or pru_tags contains "|adopted|" or p.available == false -%}
+          <span class="pru-puppy-card__badge pru-puppy-card__badge--sold">I Found My New Home!</span>
         {%- endif -%}
       </div>
 

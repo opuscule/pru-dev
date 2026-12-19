@@ -857,18 +857,14 @@
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
 }
 
-.pru-puppy-card__badge--available {
-  background-color: rgba(255, 255, 255, 0.94);
-  color: var(--color-trust-blue);
-}
 
 .pru-puppy-card__badge--reserved {
-  background-color: var(--color-amber);
+  background-color: var(--color-deep-slate, #204462);
   color: #FFFFFF;
 }
 
 .pru-puppy-card__badge--sold {
-  background-color: var(--color-navy);
+  background-color: var(--color-coral, #EE6A5C);
   color: #FFFFFF;
 }
 
