@@ -27,13 +27,6 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
           </svg>
         </a>
-
-        <a
-          href="{{ section.settings.hero_secondary_cta_url | default: '/pages/how-to-purchase' }}"
-          class="pru-btn pru-btn-outline-blue"
-        >
-          {{ section.settings.hero_secondary_cta_label | default: 'How It Works' | escape }}
-        </a>
       </div>
 
       <form id="pru-quick-finder" class="pru-finder" aria-label="Quick Puppy Finder">
@@ -580,17 +573,6 @@
       "type": "url",
       "id": "hero_primary_cta_url",
       "label": "Primary CTA link"
-    },
-    {
-      "type": "text",
-      "id": "hero_secondary_cta_label",
-      "label": "Secondary CTA label",
-      "default": "How It Works"
-    },
-    {
-      "type": "url",
-      "id": "hero_secondary_cta_url",
-      "label": "Secondary CTA link"
     },
     {
       "type": "header",
