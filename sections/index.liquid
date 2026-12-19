@@ -1,3 +1,7 @@
+{%- comment -%} Homepage only: Browse by Lifestyle sits between Popular Breeds (Soft Cream) and How It Works (Medium Cream), so it uses a White band to keep the alternating rhythm. {%- endcomment -%}
+<style>
+  #browse-by-lifestyle.pru-lifestyle { background-color: #FFFFFF; }
+</style>
 <section id="homepage-hero" class="pru-hero">
   <div class="pru-container">
     <div class="pru-hero__grid">
@@ -289,6 +293,8 @@
   </div>
 </section>
 
+{% render 'browse-by-lifestyle', heading: section.settings.lifestyle_heading, subheading: section.settings.lifestyle_subheading %}
+
 <section id="how-it-works" class="pru-section pru-section--cream">
   <div class="pru-container">
     <div class="pru-section-head">
@@ -336,8 +342,6 @@
 </section>
 
 {% render 'puppiesrus-difference' %}
-
-{% render 'browse-by-lifestyle', heading: section.settings.lifestyle_heading, subheading: section.settings.lifestyle_subheading %}
 
 {% render 'about-us' %}
 

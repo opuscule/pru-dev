@@ -1,3 +1,19 @@
+{%- comment -%} Uniform 1px #E2DAC8 border on all 4 cards + centered Logo Coral accent bar under each card title. {%- endcomment -%}
+<style>
+  #browse-by-lifestyle .pru-lifestyle-card,
+  #browse-by-lifestyle .pru-lifestyle-card--ready {
+    border: 1px solid #E2DAC8;
+  }
+  #browse-by-lifestyle .pru-lifestyle-card__title::after {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: #EE6A5C;
+    margin: 8px auto 2px;
+  }
+</style>
 {% doc %}
   Renders the "Browse by Lifestyle" section with four buyer-focused lifestyle cards.
   Shown on the homepage and breed landing pages.
