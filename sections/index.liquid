@@ -52,7 +52,7 @@
           </label>
 
           <label class="pru-finder__field" for="pru-finder-sex">
-            <span class="pru-finder__label">Gender (Optional)</span>
+            <span class="pru-finder__label">Gender</span>
             <select id="pru-finder-sex" class="pru-finder__select" name="sex">
               <option value="">Any Gender</option>
               <option value="Male">Male</option>
@@ -90,6 +90,65 @@
         >
       {%- endif -%}
     </div>
+    </div>
+  </div>
+</section>
+<section id="newest-additions" class="pru-section pru-section--cream">
+  <div class="pru-container">
+    <div class="pru-section-head">
+      <span class="pru-eyebrow">Ready for Loving Homes</span>
+      <h2 class="pru-section-title">
+        {{ section.settings.newest_heading | default: 'Our Newest Additions' | escape }}
+      </h2>
+      <p class="pru-section-sub">
+        {{ section.settings.newest_subheading | default: 'Meet our currently available puppies. Every pup is vet-examined, socialized around families, and backed by our health guarantee.' | escape }}
+      </p>
+    </div>
+
+    {%- assign newest_shown = 0 -%}
+    {%- assign newest_limit = 8 -%}
+    {%- capture newest_cards_markup -%}
+      {%- for product in collections.all.products limit: 50 -%}
+        {%- if newest_shown >= newest_limit -%}{%- break -%}{%- endif -%}
+        {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
+        {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
+        {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.featured_image != blank -%}
+          {%- render 'puppy-card', product: product -%}
+          {%- assign newest_shown = newest_shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if newest_shown < newest_limit -%}
+        {%- for product in collections.all.products limit: 50 -%}
+          {%- if newest_shown >= newest_limit -%}{%- break -%}{%- endif -%}
+          {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
+          {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
+          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.featured_image == blank -%}
+            {%- render 'puppy-card', product: product -%}
+            {%- assign newest_shown = newest_shown | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- if newest_shown > 0 -%}
+      <div class="pru-puppy-grid">
+        {{ newest_cards_markup }}
+      </div>
+    {%- else -%}
+      <div style="text-align:center;background:#FFFFFF;border:1px solid var(--color-border);border-radius:1rem;padding:2.5rem;">
+        <p style="font-size:1.05rem;margin-bottom:1.25rem;">New puppies arrive regularly! Browse all listings or reach out to our puppy specialists for upcoming litters.</p>
+        <a href="/pages/contact" class="pru-btn pru-btn-primary">Ask About Upcoming Litters</a>
+      </div>
+    {%- endif -%}
+
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="{{ routes.all_products_collection_url }}" class="pru-btn pru-btn-primary">
+        View All Available Puppies
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+        </svg>
+      </a>
     </div>
   </div>
 </section>
@@ -156,65 +215,6 @@
   </div>
 </div>
 
-<section id="newest-additions" class="pru-section pru-section--cream">
-  <div class="pru-container">
-    <div class="pru-section-head">
-      <span class="pru-eyebrow">Ready for Loving Homes</span>
-      <h2 class="pru-section-title">
-        {{ section.settings.newest_heading | default: 'Our Newest Additions' | escape }}
-      </h2>
-      <p class="pru-section-sub">
-        {{ section.settings.newest_subheading | default: 'Meet our currently available puppies. Every pup is vet-examined, socialized around families, and backed by our health guarantee.' | escape }}
-      </p>
-    </div>
-
-    {%- assign newest_shown = 0 -%}
-    {%- assign newest_limit = 8 -%}
-    {%- capture newest_cards_markup -%}
-      {%- for product in collections.all.products limit: 50 -%}
-        {%- if newest_shown >= newest_limit -%}{%- break -%}{%- endif -%}
-        {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
-        {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
-        {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.featured_image != blank -%}
-          {%- render 'puppy-card', product: product -%}
-          {%- assign newest_shown = newest_shown | plus: 1 -%}
-        {%- endif -%}
-      {%- endfor -%}
-
-      {%- if newest_shown < newest_limit -%}
-        {%- for product in collections.all.products limit: 50 -%}
-          {%- if newest_shown >= newest_limit -%}{%- break -%}{%- endif -%}
-          {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
-          {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
-          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.featured_image == blank -%}
-            {%- render 'puppy-card', product: product -%}
-            {%- assign newest_shown = newest_shown | plus: 1 -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endif -%}
-    {%- endcapture -%}
-
-    {%- if newest_shown > 0 -%}
-      <div class="pru-puppy-grid">
-        {{ newest_cards_markup }}
-      </div>
-    {%- else -%}
-      <div style="text-align:center;background:#FFFFFF;border:1px solid var(--color-border);border-radius:1rem;padding:2.5rem;">
-        <p style="font-size:1.05rem;margin-bottom:1.25rem;">New puppies arrive regularly! Browse all listings or reach out to our puppy specialists for upcoming litters.</p>
-        <a href="/pages/contact" class="pru-btn pru-btn-primary">Ask About Upcoming Litters</a>
-      </div>
-    {%- endif -%}
-
-    <div style="text-align:center;margin-top:2.5rem;">
-      <a href="{{ routes.all_products_collection_url }}" class="pru-btn pru-btn-primary">
-        View All Available Puppies
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
-        </svg>
-      </a>
-    </div>
-  </div>
-</section>
 
 <section id="homepage-breeds" class="pru-section pru-section--sky">
   <div class="pru-container">

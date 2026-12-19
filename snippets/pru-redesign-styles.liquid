@@ -621,8 +621,9 @@ p:empty {
   gap: 0.5rem;
   padding: 0.42rem 0.95rem;
   border-radius: 9999px;
-  background-color: #E6F0F7;
-  border: 1px solid #C9DCEA;
+  background-color: #FFFFFF;
+  border: 1px solid #DDD4C1;
+  box-shadow: 0 1px 3px rgba(31, 41, 55, 0.05);
   color: #2B5F88;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -631,7 +632,7 @@ p:empty {
 }
 
 .pru-hero__badge-star {
-  color: #D97706;
+  color: #EE6A5C;
 }
 
 .pru-hero__title {
@@ -703,7 +704,7 @@ p:empty {
 .pru-finder {
   background-color: #FFFFFF;
   border-radius: 1rem;
-  padding: 0.85rem;
+  padding: 0.4rem;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
   border: 1px solid #DDD4C1;
   max-width: 640px;
@@ -712,7 +713,7 @@ p:empty {
 .pru-finder__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.65rem;
+  gap: 0.5rem;
   align-items: stretch;
 }
 
@@ -725,15 +726,17 @@ p:empty {
 .pru-finder__field {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.1rem;
   background-color: var(--color-cream);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
-  padding: 0.45rem 0.85rem;
+  padding: 0.35rem 0.75rem;
 }
 
 .pru-finder__label {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
+  line-height: 1.2;
+  white-space: nowrap;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -747,7 +750,8 @@ p:empty {
   color: var(--color-navy);
   font-size: 0.95rem;
   font-weight: 600;
-  padding: 0.15rem 0;
+  padding: 0;
+  line-height: 1.3;
   outline: none;
   cursor: pointer;
 }
@@ -756,7 +760,9 @@ p:empty {
   border-radius: 0.75rem;
   padding-inline: 1.5rem;
   white-space: nowrap;
-  min-height: 52px;
+  min-height: 0;
+  padding: 0.45rem 1.25rem;
+  font-size: 0.9rem;
 }
 
 /* ==========================================================================
@@ -866,8 +872,10 @@ p:empty {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-trust-blue);
-  background-color: var(--color-sky-tint);
+  color: #2B5F88;
+  background-color: #FFFFFF;
+  border: 1px solid #DDD4C1;
+  box-shadow: 0 1px 3px rgba(31, 41, 55, 0.05);
   padding: 0.32rem 0.85rem;
   border-radius: 9999px;
   margin-bottom: 0.85rem;
@@ -1864,7 +1872,6 @@ p:empty {
   background-color: #FFFFFF;
 }
 .pru-trust-icon,
-.pru-eyebrow,
 .pru-puppy-card__pill,
 .pru-breed-card__count {
   background-color: var(--color-blue-tint, #E6F0F7);
