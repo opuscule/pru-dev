@@ -2886,4 +2886,24 @@ h1.pru-all-puppies-title {
 .pru-puppy-card .pru-puppy-card__ribbon {
   text-align: center;
 }
+
+/* ==========================================================================
+   SB-27: Homepage "Our Newest Additions" heading - Deep Slate Blue with a
+   thin centered Logo Coral accent bar between the heading and the subtitle.
+   Scoped to #newest-additions so all other section titles stay untouched.
+   ========================================================================== */
+#newest-additions h2.pru-newest-title {
+  color: #204462;
+  margin-bottom: 0;
+}
+
+#newest-additions h2.pru-newest-title::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 3px;
+  border-radius: 999px;
+  background: #EE6A5C;
+  margin: 10px auto 14px;
+}
 </style>
