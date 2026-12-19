@@ -414,51 +414,93 @@
 
 {% render 'browse-by-lifestyle', heading: section.settings.lifestyle_heading, subheading: section.settings.lifestyle_subheading %}
 
-<section id="how-it-works" class="pru-section pru-section--cream">
+{%- comment -%} Slim link banner to /pages/how-to-purchase, replacing the former 3-card How Bringing Your Puppy Home Works section. Sits on the Medium Cream band between White Browse by Lifestyle and Soft Cream The Puppys R Us Difference. {%- endcomment -%}
+<section id="how-it-works" class="pru-hiw-banner" aria-labelledby="pru-hiw-banner-title">
   <div class="pru-container">
-    <div class="pru-section-head">
-      <span class="pru-eyebrow">Simple &amp; Transparent</span>
-      <h2 class="pru-section-title">
-        {{ section.settings.steps_heading | default: 'How Bringing Your Puppy Home Works' | escape }}
-      </h2>
-      <p class="pru-section-sub">
-        {{ section.settings.steps_subheading | default: 'Three clear steps from finding your match to welcoming a healthy, happy puppy into your arms.' | escape }}
-      </p>
-    </div>
-
-    <div class="pru-steps-grid">
-      <div class="pru-step-card">
-        <h3 class="pru-step-title">Reserve Online</h3>
-        <p class="pru-step-desc">
-          Browse real-time puppy availability and reserve your puppy directly online by paying in full, placing a 50% deposit, or applying for flexible financing.
-        </p>
-        <a href="/pages/how-to-purchase" class="pru-step-link">
-          See how purchasing works &rarr;
-        </a>
+    <div class="pru-hiw-banner__bar">
+      <div class="pru-hiw-banner__copy">
+        <h2 id="pru-hiw-banner-title" class="pru-hiw-banner__title">Wondering how reserving a puppy works?</h2>
+        <p class="pru-hiw-banner__sub">Walk through our 5-step process, deposit options, health guarantee, and nationwide travel.</p>
       </div>
-
-      <div class="pru-step-card">
-        <h3 class="pru-step-title">Vet Check &amp; Travel Prep</h3>
-        <p class="pru-step-desc">
-          Before departure, your puppy completes a thorough nose-to-tail veterinary exam, receives age-appropriate vaccinations, and gets personalized travel coordination.
-        </p>
-        <a href="/pages/health-guarantee" class="pru-step-link">
-          Review our health guarantee &rarr;
-        </a>
-      </div>
-
-      <div class="pru-step-card">
-        <h3 class="pru-step-title">Safe Arrival Home</h3>
-        <p class="pru-step-desc">
-          Choose convenient local pickup, a nearby regional delivery hub, or trusted doorstep delivery anywhere nationwide — with lifetime family support afterward.
-        </p>
-        <a href="/pages/travel" class="pru-step-link">
-          Explore travel &amp; pickup options &rarr;
-        </a>
-      </div>
+      <a href="/pages/how-to-purchase" class="pru-btn pru-hiw-banner__btn">
+        See How Purchasing Works <span aria-hidden="true">&rarr;</span>
+      </a>
     </div>
   </div>
 </section>
+<style>
+  #how-it-works.pru-hiw-banner {
+    background-color: #EAE3D2;
+    padding: 28px 0;
+  }
+  #how-it-works .pru-hiw-banner__bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-left: 4px solid #EE6A5C;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(32, 68, 98, 0.05);
+  }
+  #how-it-works .pru-hiw-banner__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  #how-it-works .pru-hiw-banner__title {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #204462;
+  }
+  #how-it-works .pru-hiw-banner__sub {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #4B5563;
+  }
+  #how-it-works .pru-hiw-banner__btn {
+    width: 100%;
+    background-color: #2B5F88;
+    border-color: #2B5F88;
+    color: #FFFFFF;
+    box-shadow: none;
+    white-space: nowrap;
+  }
+  #how-it-works .pru-hiw-banner__btn:hover,
+  #how-it-works .pru-hiw-banner__btn:focus-visible {
+    background-color: #1F4A6D;
+    border-color: #1F4A6D;
+    color: #FFFFFF;
+  }
+  @media (min-width: 768px) {
+    #how-it-works.pru-hiw-banner {
+      padding: 36px 0;
+    }
+    #how-it-works .pru-hiw-banner__bar {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 24px 32px;
+      text-align: left;
+    }
+    #how-it-works .pru-hiw-banner__btn {
+      width: auto;
+      flex: 0 0 auto;
+      margin-left: auto;
+    }
+  }
+</style>
 
 {% render 'puppiesrus-difference' %}
 
