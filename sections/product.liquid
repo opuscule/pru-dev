@@ -161,6 +161,165 @@
         outline-offset: 2px;
         border-radius: 4px;
     }
+
+    /* ===== SB-21: Puppy Detail — Option B (Gallery Showcase + Horizontal Fact Bar) ===== */
+    .pru-pd { background: #EAE3D2; color: #4B5563; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 0 0 8px; }
+    .pru-pd *, .pru-pd *::before, .pru-pd *::after { box-sizing: border-box; }
+    .pru-pd__container { width: 100%; max-width: var(--width-container-content, 1240px); margin: 0 auto; padding: 0 20px; }
+    .pru-pd__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 22px 0 18px; font-size: 0.875rem; color: #4B5563; }
+    .pru-pd__crumbs a { color: #2B5F88; font-weight: 600; text-decoration: none; }
+    .pru-pd__crumbs a:hover { color: #1F4A6D; text-decoration: underline; }
+    .pru-pd__crumbs span[aria-current] { color: #4B5563; }
+    .pru-pd__sep { color: #B8AE99; }
+
+    .pru-pd-card { background: #FFFFFF; border: 1px solid #E2DAC8; border-radius: 16px; box-shadow: 0 6px 20px rgba(32, 68, 98, 0.07); }
+
+    /* Eyebrow (Option 4) */
+    .pru-pd-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #2B5F88; }
+    .pru-pd-eyebrow::before, .pru-pd-eyebrow::after { content: ""; display: inline-block; width: 22px; height: 2px; border-radius: 2px; background: #EE6A5C; }
+    .pru-pd-eyebrow--light { color: #FFFFFF; }
+    .pru-pd-eyebrow--plain::before, .pru-pd-eyebrow--plain::after { display: none; }
+
+    .pru-pd-h2 { font-family: "Amatic SC", "Bradley Hand", cursive; font-weight: 700; font-size: 2.9rem; line-height: 1; color: #1F2937; margin: 8px 0 16px; }
+
+    /* Top split */
+    .pru-pd__hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .pru-pd-gallery { padding: 14px; }
+    .pru-pd-gallery__ribbon { display: flex; margin: -14px -14px 14px; }
+    .pru-pd-gallery__ribbon span { display: inline-block; padding: 9px 22px; border-radius: 15px 0 10px 0; color: #FFFFFF; font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.03em; }
+    .pru-pd-gallery__ribbon--reserved span { background: #204462; }
+    .pru-pd-gallery__ribbon--placed span { background: #EE6A5C; }
+    .pru-pd-gallery__main { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #F3EFE4; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; cursor: zoom-in; }
+    .pru-pd-gallery__main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s ease, filter 0.2s ease; }
+    .pru-pd-gallery--unavailable .pru-pd-gallery__main img, .pru-pd-gallery--unavailable .pru-pd-thumb img { opacity: 0.55; filter: grayscale(30%); }
+    .pru-pd-gallery__zoom { position: absolute; right: 12px; bottom: 12px; background: rgba(255, 255, 255, 0.92); color: #204462; font-size: 0.75rem; font-weight: 600; padding: 6px 10px; border-radius: 999px; pointer-events: none; }
+    .pru-pd-gallery__thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 12px; }
+    .pru-pd-thumb { padding: 0; border: 2px solid transparent; background: #F3EFE4; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; cursor: pointer; opacity: 0.85; transition: opacity 0.2s ease, border-color 0.2s ease; }
+    .pru-pd-thumb:hover { opacity: 1; }
+    .pru-pd-thumb.is-active { border-color: #2B5F88; opacity: 1; }
+    .pru-pd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pru-pd .pg-thumb.is-active { outline: none; }
+
+    /* Intro & action card */
+    .pru-pd-intro { padding: 30px 30px 26px; position: sticky; top: 16px; }
+    .pru-pd-intro__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .pru-pd-intro__breed { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #2B5F88; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+    .pru-pd-intro__breed::before, .pru-pd-intro__breed::after { content: ""; display: inline-block; width: 22px; height: 2px; border-radius: 2px; background: #EE6A5C; }
+    a.pru-pd-intro__breed:hover { color: #1F4A6D; }
+    .pru-pd-intro__id { font-size: 0.8125rem; font-weight: 600; color: #4B5563; background: #F3EFE4; border: 1px solid #E2DAC8; border-radius: 999px; padding: 3px 10px; }
+    .pru-pd-intro__name { font-family: "Amatic SC", "Bradley Hand", cursive; font-weight: 700; font-size: 5.25rem; line-height: 0.95; color: #1F2937; margin: 12px 0 0; }
+    .pru-pd-intro__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 14px; }
+    .pru-pd-intro__price { font-size: 1.5rem; font-weight: 700; color: #204462; }
+    .pru-pd-badge { display: inline-flex; align-items: center; gap: 7px; background: #E6F0F7; color: #2B5F88; font-weight: 700; font-size: 0.875rem; padding: 6px 12px; border-radius: 999px; }
+    .pru-pd-badge::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: #2B5F88; }
+    .pru-pd-status { display: inline-block; color: #FFFFFF; font-weight: 700; font-size: 0.8125rem; padding: 6px 12px; border-radius: 999px; }
+    .pru-pd-status--reserved { background: #204462; }
+    .pru-pd-status--placed { background: #EE6A5C; }
+    .pru-pd-intro__blurb { font-size: 0.9375rem; line-height: 1.6; margin: 0 0 20px; }
+    .pru-pd-intro__blurb a { color: #2B5F88; font-weight: 600; }
+
+    .pru-pd .pricing-card { background: transparent; border: 0; border-radius: 0; padding: 0; max-width: none; margin-top: 0; box-shadow: none; }
+    .pru-pd .pricing-toggle { background: #F3EFE4; border: 1px solid #E2DAC8; margin-top: 0; }
+    .pru-pd .pricing-toggle__btn[aria-pressed="true"] { color: #2B5F88; }
+    .pru-pd .pricing-card__label { color: #4B5563; }
+    .pru-pd .pricing-card__price { color: #204462; }
+    .pru-pd .pricing-card__note { color: #4B5563; }
+    .pru-pd .pricing-card__cta { border-radius: 12px; font-size: 1.0625rem; padding-top: 14px; padding-bottom: 14px; }
+    .pru-pd .pricing-card__inquiry { margin-top: 12px; }
+    .pru-pd .pricing-card__inquiry-link { width: 100%; justify-content: center; padding: 12px 18px; border: 1.5px solid #2B5F88; border-radius: 12px; color: #2B5F88; background: #FFFFFF; font-size: 0.9375rem; transition: background 0.2s ease, color 0.2s ease; }
+    .pru-pd .pricing-card__inquiry-link:hover, .pru-pd .pricing-card__inquiry-link:focus { background: #2B5F88; color: #FFFFFF; }
+    .pru-pd-phone { text-align: center; font-size: 0.875rem; margin: 14px 0 0; color: #4B5563; }
+    .pru-pd-phone a { color: #2B5F88; font-weight: 700; text-decoration: none; }
+    .pru-pd-phone a:hover { text-decoration: underline; }
+
+    .pru-pd-unavail { border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+    .pru-pd-unavail--reserved { background: #E6F0F7; }
+    .pru-pd-unavail--placed { background: #FBEAE7; }
+    .pru-pd-unavail__title { font-weight: 700; font-size: 1rem; color: #204462; margin: 0 0 4px; }
+    .pru-pd-unavail--placed .pru-pd-unavail__title { color: #B8453A; }
+    .pru-pd-unavail__text { font-size: 0.9rem; line-height: 1.55; margin: 0; }
+    .pru-pd-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 18px; border-radius: 12px; font-weight: 700; font-size: 0.9375rem; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; }
+    .pru-pd-btn + .pru-pd-btn { margin-top: 10px; }
+    .pru-pd-btn--deep { background: #204462; color: #FFFFFF; }
+    .pru-pd-btn--deep:hover { background: #1F4A6D; color: #FFFFFF; }
+    .pru-pd-btn--outline { background: #FFFFFF; color: #2B5F88; border-color: #2B5F88; }
+    .pru-pd-btn--outline:hover { background: #2B5F88; color: #FFFFFF; }
+    .pru-pd-btn--coral { background: #EE6A5C; color: #FFFFFF; }
+    .pru-pd-btn--coral:hover { background: #D8574A; color: #FFFFFF; }
+
+    /* Fact bar */
+    .pru-pd__facts { margin-top: 28px; }
+    .pru-pd-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); padding: 6px 0; }
+    .pru-pd-facts__item { padding: 16px 12px; text-align: center; border-left: 1px solid #E2DAC8; }
+    .pru-pd-facts__item:first-child { border-left: 0; }
+    .pru-pd-facts__label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2B5F88; }
+    .pru-pd-facts__value { display: block; font-size: 0.975rem; font-weight: 700; color: #1F2937; margin-top: 4px; }
+    .pru-pd-facts__value--ready { color: #2B5F88; }
+
+    /* Details row */
+    .pru-pd__details { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; margin-top: 28px; }
+    .pru-pd-panel { padding: 28px 30px; }
+    .pru-pd-about { font-size: 0.975rem; line-height: 1.7; }
+    .pru-pd-about p { margin: 0 0 12px; }
+    .pru-pd-about a { color: #2B5F88; font-weight: 600; }
+    .pru-pd-subhead { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2B5F88; margin: 22px 0 10px; }
+    .pru-pd-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pru-pd-mini__item { background: #F3EFE4; border-radius: 12px; padding: 10px 14px; }
+    .pru-pd-mini__label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2B5F88; }
+    .pru-pd-mini__value { display: block; font-size: 0.9375rem; font-weight: 600; color: #1F2937; margin-top: 2px; }
+    .pru-pd-check { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+    .pru-pd-check li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.9375rem; line-height: 1.45; }
+    .pru-pd-check__icon { flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px; background: #E6F0F7; color: #2B5F88; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .pru-pd-check strong { display: block; color: #1F2937; font-weight: 700; }
+    .pru-pd-check small { display: block; color: #4B5563; font-size: 0.85rem; margin-top: 1px; }
+    .pru-pd-link { display: inline-block; margin-top: 16px; color: #2B5F88; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+    .pru-pd-link:hover { color: #1F4A6D; text-decoration: underline; }
+    .pru-pd-family { margin-top: 22px; background: #F3EFE4; border-left: 3px solid #EE6A5C; border-radius: 12px; padding: 16px 18px; font-size: 0.9rem; line-height: 1.65; color: #204462; }
+
+    /* Travel band */
+    .pru-pd__travel { margin-top: 36px; }
+    .pru-pd-travel { background: #204462; color: #FFFFFF; border-radius: 16px; padding: 40px 36px 38px; }
+    .pru-pd-travel__head { text-align: center; margin-bottom: 26px; }
+    .pru-pd-travel__title { font-family: "Amatic SC", "Bradley Hand", cursive; font-weight: 700; font-size: 3.2rem; line-height: 1; color: #FFFFFF; margin: 8px 0 10px; }
+    .pru-pd-travel__lead { max-width: 680px; margin: 0 auto; color: rgba(255, 255, 255, 0.85); font-size: 0.975rem; line-height: 1.6; }
+    .pru-pd-travel__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .pru-pd-travel__opt { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 14px; padding: 18px; }
+    .pru-pd-travel__opt::before { content: ""; display: block; width: 34px; height: 3px; border-radius: 3px; background: #EE6A5C; margin-bottom: 12px; }
+    .pru-pd-travel__name { font-weight: 700; font-size: 1rem; color: #FFFFFF; }
+    .pru-pd-travel__desc { font-size: 0.85rem; line-height: 1.5; color: rgba(255, 255, 255, 0.82); margin-top: 4px; }
+    .pru-pd-travel__cta { text-align: center; margin-top: 26px; }
+    .pru-pd-travel__cta .pru-pd-btn { display: inline-flex; width: auto; padding: 13px 26px; }
+
+    /* Similar puppies */
+    .pru-pd-similar { background: #F3EFE4; padding: 48px 0 200px; margin-bottom: -200px; margin-top: 44px; }
+    .pru-pd-similar__head { text-align: center; margin-bottom: 26px; }
+    .pru-pd-similar__title { font-family: "Amatic SC", "Bradley Hand", cursive; font-weight: 700; font-size: 3.2rem; line-height: 1; color: #1F2937; margin: 8px 0 0; }
+
+    @media (max-width: 1023px) {
+        .pru-pd__hero { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+        .pru-pd-intro { position: static; }
+        .pru-pd__details { grid-template-columns: minmax(0, 1fr); }
+        .pru-pd-travel__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+        .pru-pd__container { padding: 0 14px; }
+        .pru-pd-intro { padding: 24px 20px 22px; }
+        .pru-pd-intro__name { font-size: 4.25rem; }
+        .pru-pd-panel { padding: 22px 20px; }
+        .pru-pd-h2 { font-size: 2.5rem; }
+        .pru-pd-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pru-pd-facts__item { border-left: 0; border-top: 1px solid #EFE8D9; }
+        .pru-pd-facts__item:nth-child(-n+2) { border-top: 0; }
+        .pru-pd-facts__item:nth-child(even) { border-left: 1px solid #EFE8D9; }
+        .pru-pd-travel { padding: 32px 20px; }
+        .pru-pd-travel__title, .pru-pd-similar__title { font-size: 2.7rem; }
+        .pru-pd-gallery__thumbs { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+    }
+    @media (max-width: 420px) {
+        .pru-pd-mini { grid-template-columns: minmax(0, 1fr); }
+        .pru-pd-travel__grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
 </style>
 
 <script type="application/ld+json">
@@ -226,266 +385,287 @@
         ]
     }
 </script>
+{%- liquid
+  assign pru_breed = nil
+  for pru_c in product.collections
+    if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage'
+      assign pru_breed = pru_c
+      break
+    endif
+  endfor
 
-<div class="flex flex-row bg-bg-light pt-12 pb-16">
-    <div class="w-full px-4 mx-auto">
-        <div class="max-w-[var(--width-container-content)] mx-auto">
-            <div class="flex flex-wrap justify-between">
-                <div class="w-full md:w-[48%] min-w-0">
-                    <div class="flex-1" data-gallery>
-                        {%- assign imgs = product.images -%}
+  assign pd_avail = product.metafields.custom.availability.value | default: product.metafields.custom.availability
+  assign pd_state = 'available'
+  if pd_avail == 'Reserved' or pd_avail == 'Deposit'
+    assign pd_state = 'reserved'
+  elsif pd_avail == 'Sold' or pd_avail == 'Sold, but Show' or product.available == false
+    assign pd_state = 'placed'
+  endif
 
-                        <!-- Hero -->
-                        {%- if imgs.size > 0 -%}
-                            {%- assign hero = imgs.first -%}
-                            <button class="block w-full p-0 bg-transparent overflow-hidden border-[2rem] border-[#e0dbc9] rounded-[4rem] mb-6 [&>img]:w-full [&>img]:h-auto [&>img]:block" data-open-lightbox data-index="0" aria-label="Open image 1 of {{ imgs.size }}">
-                                <img
-                                    src="{{ hero | image_url: width: 1200 }}"
-                                    srcset="{{ hero | image_url: width: 600 }} 600w, {{ hero | image_url: width: 900 }} 900w, {{ hero | image_url: width: 1200 }} 1200w"
-                                    sizes="(min-width: 768px) 800px, 100vw"
-                                    alt="{{ hero.alt | escape }}"
-                                    loading="eager"
-                                    width="1200"
-                                    height="1200"
-                                >
-                            </button>
-                        {%- endif -%}
+  assign pd_id = product.selected_or_first_available_variant.sku | default: product.variants.first.sku
+  if pd_id == blank and product.metafields.custom.pruid.value != blank
+    assign pd_id = product.metafields.custom.pruid.value
+  endif
 
-                        <!-- Thumbs -->
-                        <div class="flex gap-4 mt-5 flex-wrap">
-                            {%- for image in imgs -%}
-                                <button
-                                    class="pg-thumb border-0 p-0 bg-transparent w-[120px] aspect-square rounded-2xl overflow-hidden opacity-90 hover:opacity-100"
-                                    data-open-lightbox
-                                    data-index="{{ forloop.index0 }}"
-                                    aria-label="Open image {{ forloop.index }} of {{ imgs.size }}"
-                                >
-                                    <img
-                                        src="{{ image | image_url: width: 220 }}"
-                                        alt="{{ image.alt | default: 'Thumbnail ' | append: forloop.index | escape }}"
-                                        loading="lazy"
-                                        width="220"
-                                        height="220"
-                                        class="w-full h-full object-cover block"
-                                    >
-                                </button>
-                            {%- endfor -%}
-                        </div>
+  assign pd_gender = product.metafields.custom.sex.value | strip
+  assign pd_color = product.metafields.custom.color.value | strip
+  assign pd_color_check = pd_color | downcase
+  if pd_color_check == 'color here'
+    assign pd_color = ''
+  endif
+  assign pd_registry = product.metafields.custom.registry.value | strip
+  assign pd_generation = product.metafields.custom.generation.value | strip
+  assign pd_size = product.metafields.custom.size.value | strip
+  assign pd_variety = product.metafields.custom.variety.value | strip
+  assign pd_variety_check = pd_variety | downcase
+  if pd_variety_check == 'none'
+    assign pd_variety = ''
+  endif
 
-                        <!-- Lightbox -->
-                        <div class="pg-lightbox fixed inset-0 bg-black/80 hidden items-center justify-center z-[9999]" data-lightbox aria-hidden="true">
-                            <button class="absolute top-4 right-5 text-4xl text-white bg-transparent border-0 cursor-pointer z-10" data-close aria-label="Close">&times;</button>
-                            <button class="absolute top-1/2 -translate-y-1/2 text-[42px] text-white bg-black/35 border-0 w-14 h-14 rounded-full cursor-pointer left-4 z-10" data-prev aria-label="Previous">&#10094;</button>
-                            <button class="absolute top-1/2 -translate-y-1/2 text-[42px] text-white bg-black/35 border-0 w-14 h-14 rounded-full cursor-pointer right-4 z-10" data-next aria-label="Next">&#10095;</button>
+  assign pd_food_brand = product.metafields.custom.food_brand.value | strip
+  assign pd_food_formula = product.metafields.custom.food_brand_formula.value | strip
+  assign pd_food_check = pd_food_brand | downcase
+  if pd_food_check == 'food brand here'
+    assign pd_food_brand = ''
+  endif
+  assign pd_formula_check = pd_food_formula | downcase
+  if pd_formula_check == 'food brand formula here'
+    assign pd_food_formula = ''
+  endif
+  assign pd_food = pd_food_brand
+  if pd_food_brand != blank and pd_food_formula != blank
+    assign pd_food = pd_food_brand | append: ' · ' | append: pd_food_formula
+  elsif pd_food_brand == blank
+    assign pd_food = pd_food_formula
+  endif
 
-                            <div class="relative w-[min(92vw,1200px)] h-[86vh] flex items-center justify-center">
-                                {%- for image in imgs -%}
-                                    <img
-                                        class="absolute inset-0 w-full h-full object-contain"
-                                        data-slide="{{ forloop.index0 }}"
-                                        src="{{ image | image_url: width: 1600 }}"
-                                        alt="{{ image.alt | escape }}"
-                                        loading="lazy"
-                                        {% unless forloop.first %}
-                                            hidden
-                                        {% endunless %}
-                                    >
-                                {%- endfor -%}
-                            </div>
-                        </div>
-                    </div>
+  assign pd_dam = product.metafields.custom.dam_weight.value
+  assign pd_sire = product.metafields.custom.sire_weight.value
+  assign pd_dewclaws = product.metafields.custom.dewclaws_removed.value | default: product.metafields.custom.dewclaws_removed
+
+  assign pd_dob = product.metafields.custom.dob.value
+  assign pd_weeks = blank
+  assign pd_ready = false
+  assign pd_ready_date = blank
+  assign pd_ready_full = blank
+  if pd_dob != blank
+    assign pd_dob_ts = pd_dob | date: '%s' | plus: 0
+    assign pd_now_ts = 'now' | date: '%s' | plus: 0
+    assign pd_days = pd_now_ts | minus: pd_dob_ts | divided_by: 86400
+    assign pd_weeks = pd_now_ts | minus: pd_dob_ts | divided_by: 604800 | floor
+    if pd_days >= 56
+      assign pd_ready = true
+    endif
+    assign pd_ready_ts = pd_dob_ts | plus: 4838400
+    assign pd_ready_month = pd_ready_ts | date: '%b'
+    assign pd_ready_day = pd_ready_ts | date: '%d' | plus: 0
+    capture pd_ready_date
+      echo pd_ready_month
+      echo ' '
+      echo pd_ready_day
+    endcapture
+    assign pd_ready_full = pd_ready_ts | date: '%m/%d/%Y'
+  endif
+
+  assign pd_breed_name = pru_breed.title | default: ''
+  assign pd_breed_url = pru_breed.url | default: '/collections/all'
+-%}
+
+<div class="pru-pd">
+  <div class="pru-pd__container">
+
+    <!-- Breadcrumb -->
+    <nav class="pru-pd__crumbs" aria-label="Breadcrumb">
+      <a href="/collections/all">Available Puppies</a>
+      {%- if pru_breed -%}
+        <span class="pru-pd__sep" aria-hidden="true">/</span>
+        <a href="{{ pru_breed.url }}">{{ pru_breed.title | escape }}</a>
+      {%- endif -%}
+      <span class="pru-pd__sep" aria-hidden="true">/</span>
+      <span aria-current="page">{{ product.title | escape }}</span>
+    </nav>
+
+    <!-- Top split: Gallery showcase + Intro & action card -->
+    <div class="pru-pd__hero">
+      <div class="pru-pd-card pru-pd-gallery{% if pd_state != 'available' %} pru-pd-gallery--unavailable{% endif %}" data-gallery>
+        {%- assign imgs = product.images -%}
+        {%- if pd_state == 'reserved' -%}
+          <div class="pru-pd-gallery__ribbon pru-pd-gallery__ribbon--reserved"><span>Reserved</span></div>
+        {%- elsif pd_state == 'placed' -%}
+          <div class="pru-pd-gallery__ribbon pru-pd-gallery__ribbon--placed"><span>I Found My New Home!</span></div>
+        {%- endif -%}
+
+        {%- if imgs.size > 0 -%}
+          {%- assign hero = imgs.first -%}
+          <button type="button" class="pru-pd-gallery__main" data-open-lightbox data-index="0" data-pd-main aria-label="Open image 1 of {{ imgs.size }}">
+            <img
+              src="{{ hero | image_url: width: 1200 }}"
+              srcset="{{ hero | image_url: width: 600 }} 600w, {{ hero | image_url: width: 900 }} 900w, {{ hero | image_url: width: 1200 }} 1200w"
+              sizes="(min-width: 1024px) 720px, 100vw"
+              alt="{{ hero.alt | default: product.title | escape }}"
+              loading="eager"
+              width="{{ hero.width }}"
+              height="{{ hero.height }}"
+              data-pd-main-img
+            >
+            {%- if imgs.size > 1 -%}
+              <span class="pru-pd-gallery__zoom">{{ imgs.size }} photos · Click to enlarge</span>
+            {%- else -%}
+              <span class="pru-pd-gallery__zoom">Click to enlarge</span>
+            {%- endif -%}
+          </button>
+        {%- endif -%}
+
+        {%- if imgs.size > 1 -%}
+          <div class="pru-pd-gallery__thumbs">
+            {%- for image in imgs -%}
+              <button
+                type="button"
+                class="pg-thumb pru-pd-thumb{% if forloop.first %} is-active{% endif %}"
+                data-pd-thumb
+                data-index="{{ forloop.index0 }}"
+                data-full="{{ image | image_url: width: 1200 }}"
+                data-alt="{{ image.alt | default: product.title | escape }}"
+                aria-label="Show photo {{ forloop.index }} of {{ imgs.size }}"
+              >
+                <img
+                  src="{{ image | image_url: width: 300 }}"
+                  alt="{{ image.alt | default: 'Thumbnail ' | append: forloop.index | escape }}"
+                  loading="lazy"
+                  width="300"
+                  height="225"
+                >
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <!-- Lightbox -->
+        <div class="pg-lightbox fixed inset-0 bg-black/80 hidden items-center justify-center z-[9999]" data-lightbox aria-hidden="true">
+          <button class="absolute top-4 right-5 text-4xl text-white bg-transparent border-0 cursor-pointer z-10" data-close aria-label="Close">&times;</button>
+          <button class="absolute top-1/2 -translate-y-1/2 text-[42px] text-white bg-black/35 border-0 w-14 h-14 rounded-full cursor-pointer left-4 z-10" data-prev aria-label="Previous">&#10094;</button>
+          <button class="absolute top-1/2 -translate-y-1/2 text-[42px] text-white bg-black/35 border-0 w-14 h-14 rounded-full cursor-pointer right-4 z-10" data-next aria-label="Next">&#10095;</button>
+          <div class="relative w-[min(92vw,1200px)] h-[86vh] flex items-center justify-center">
+            {%- for image in imgs -%}
+              <img
+                class="absolute inset-0 w-full h-full object-contain"
+                data-slide="{{ forloop.index0 }}"
+                src="{{ image | image_url: width: 1600 }}"
+                alt="{{ image.alt | escape }}"
+                loading="lazy"
+                {% unless forloop.first %}hidden{% endunless %}
+              >
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+
+      <!-- Intro & action card -->
+      <div class="pru-pd-card pru-pd-intro">
+        <div class="pru-pd-intro__top">
+          {%- if pru_breed -%}
+            <a class="pru-pd-intro__breed" href="{{ pru_breed.url }}">{{ pru_breed.title | escape }}</a>
+          {%- else -%}
+            <span class="pru-pd-intro__breed">Puppy</span>
+          {%- endif -%}
+          {%- if pd_id != blank -%}
+            <span class="pru-pd-intro__id">Puppy ID {{ pd_id | escape }}</span>
+          {%- endif -%}
+        </div>
+
+        <h1 class="pru-pd-intro__name">{{ product.title | escape }}</h1>
+
+        <div class="pru-pd-intro__meta">
+          {%- if pd_state == 'available' -%}
+            {%- if product.price > 0 -%}<span class="pru-pd-intro__price">{{ product.price | money_without_trailing_zeros }}</span>{%- endif -%}
+            {%- if pd_ready -%}
+              <span class="pru-pd-badge">Ready to go home</span>
+            {%- elsif pd_ready_date != blank -%}
+              <span class="pru-pd-badge">Ready by {{ pd_ready_date }}</span>
+            {%- endif -%}
+          {%- elsif pd_state == 'reserved' -%}
+            <span class="pru-pd-status pru-pd-status--reserved">Reserved</span>
+          {%- else -%}
+            <span class="pru-pd-status pru-pd-status--placed">I Found My New Home!</span>
+          {%- endif -%}
+        </div>
+
+        <p class="pru-pd-intro__blurb">
+          Meet {{ product.title | escape }}, a{% if pd_color != blank %} {{ pd_color | downcase | escape }}{% endif %}{% if pd_breed_name != blank %} {{ pd_breed_name | escape }}{% endif %} puppy looking for a loving forever home.
+          {%- if pru_breed %} See more <a href="{{ pru_breed.url }}">{{ pru_breed.title | escape }} puppies</a>.{% endif -%}
+        </p>
+
+        {%- if pd_state == 'available' -%}
+          {%- assign full_price = product.price -%}
+          {%- assign deposit_price = product.price | divided_by: 2 -%}
+          {%- assign remaining_price = full_price | minus: deposit_price -%}
+
+          <!-- Pricing Card -->
+          <div class="pricing-card" data-pricing-card>
+            <!-- Custom pill toggle -->
+            <div class="pricing-toggle" role="group" aria-label="Payment option" data-pricing-toggle>
+              <button type="button" class="pricing-toggle__btn" aria-pressed="true" data-toggle-full>Pay in Full</button>
+              <button type="button" class="pricing-toggle__btn" aria-pressed="false" data-toggle-deposit>50% Deposit</button>
+            </div>
+
+            <!-- Price Display -->
+            <div class="pricing-card__price-area" aria-live="polite">
+              <span class="pricing-card__label" data-price-label>Total price</span>
+              <span class="pricing-card__price" data-price-display>{{ full_price | money }}</span>
+            </div>
+
+            <!-- Contextual Note -->
+            <p class="pricing-card__note" data-price-note>Includes health certificate, microchip &amp; first vaccinations</p>
+
+            <!-- Product Form -->
+            <div class="product-form">
+              {% form 'product', product %}
+                {% assign current_variant = product.selected_or_first_available_variant %}
+                <input type="hidden" name="id" value="{{ current_variant.id }}">
+                <input type="hidden" name="quantity" value="1">
+
+                <!-- Depo app block (hidden via CSS) -->
+                <div class="pricing-card__depo-blocks">
+                  {% content_for 'blocks' %}
                 </div>
-                <!-- # left column -->
 
-                <div class="w-full md:w-[48%] mt-6 md:mt-0">
-                    <div class="product-info flex-1">
-                        {% if product.metafields.custom.availability == 'Reserved' %}
-                            <div class="text-center border-[1px] bg-white border-primary text-body-copy p-6 mb-6 mt-10">
-                                This puppy is not available: <strong>I AM RESERVED</strong>
-                            </div>
-                        {% endif %}
-                        {% if product.metafields.custom.availability == 'Sold, but Show' or product.metafields.custom.availability == 'Sold' %}
-                            <div class="text-center border-[1px] bg-white border-primary text-body-copy p-6 mb-6 mt-10">
-                                This puppy is not available: <strong>I FOUND MY NEW HOME</strong>
-                            </div>
-                        {% endif %}
+                <!-- Primary CTA -->
+                <button type="submit" name="add" id="take-me-home-btn" class="pricing-card__cta btn btn-primary btn--add-to-cart product-form__submit" data-cta-btn>
+                  <svg class="pricing-card__cta-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  <span data-cta-text>Take Me Home</span>
+                </button>
+              {% endform %}
+            </div>
 
-                        <p>Meet&hellip;</p>
-                        <h1 class="mt-0 text-8xl leading-[1.2]">{{ product.title }}</h1>
-                        <p style="line-height:1.6;">
-                            Take home {{ product.title }}, an adorable {{ pru_breed.title }} puppy, or any of the other
-                            <a href="{{ pru_breed.url }}" class="text-primary">{{ pru_breed.title }}</a>
-                            puppies. Puppys R Us works closely with responsible dog breeders to offer healthy designer &amp; purebred puppies for sale to loving homes.
-                        </p>
+            <!-- Inquiry Link -->
+            <p class="pricing-card__inquiry">
+              <button type="button" id="ask-about-btn" class="pricing-card__inquiry-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Ask About {{ product.title | escape }}
+              </button>
+            </p>
+          </div>
+        {%- else -%}
+          <div class="pru-pd-unavail pru-pd-unavail--{{ pd_state }}">
+            {%- if pd_state == 'reserved' -%}
+              <p class="pru-pd-unavail__title">{{ product.title | escape }} is reserved by another family</p>
+              <p class="pru-pd-unavail__text">Reservations can occasionally fall through. Send us a note and we'll let you know if {{ product.title | escape }} becomes available, or ask about upcoming litters.</p>
+            {%- else -%}
+              <p class="pru-pd-unavail__title">{{ product.title | escape }} found a new home!</p>
+              <p class="pru-pd-unavail__text">Thank you for loving {{ product.title | escape }}. Browse our other{% if pd_breed_name != blank %} {{ pd_breed_name | escape }}{% endif %} puppies, or ask us about upcoming litters.</p>
+            {%- endif -%}
+          </div>
+          {%- if pru_breed -%}
+            <a class="pru-pd-btn pru-pd-btn--deep" href="{{ pru_breed.url }}">See {{ pru_breed.title | escape }} Puppies</a>
+          {%- else -%}
+            <a class="pru-pd-btn pru-pd-btn--deep" href="/collections/all">See Available Puppies</a>
+          {%- endif -%}
+          <button type="button" id="ask-about-btn" class="pru-pd-btn pru-pd-btn--outline">Ask About {{ product.title | escape }}</button>
+        {%- endif -%}
 
-                        {% if product.metafields.custom.availability == 'Reserved' %}
-                        {% elsif product.metafields.custom.availability == 'Sold, but Show' %}
-                        {% elsif product.metafields.custom.availability == 'Sold' %}
-
-                        {% else %}
-
-                        <div class="puppy_meta_grid">
-                            <p class="pl-2 pr-4 font-semibold">Date of Birth:</p>
-                            <p>
-                                {% liquid
-                                    echo product.metafields.custom.dob.value | date: '%m/%d/%Y'
-                                %}
-                            </p>
-
-                            {% unless product.metafields.custom.availability == 'Reserved' or product.metafields.custom.availability == 'Sold, but Show' or product.metafields.custom.availability == 'Sold' %}
-                                <p class="pl-2 pr-4 font-semibold">Date Available:</p>
-
-                                {% assign dob_val = product.metafields.custom.dob.value %}
-                                {% if dob_val %}
-                                    {% assign dob_ts = dob_val | date: '%s' | plus: 0 %}
-                                    {% assign ready_ts = dob_ts | plus: 4838400 %}
-                                    {% assign now_ts = 'now' | date: '%s' | plus: 0 %}
-
-                                    <p>
-                                        {% if now_ts >= ready_ts %}
-                                            <span>I'm Ready!</span>
-                                        {% else %}
-                                            <span>{{ ready_ts | date: '%m/%d/%Y' }}</span>
-                                        {% endif %}
-                                    </p>
-                                {% endif %}
-
-                                <p class="pl-2 pr-4 font-semibold">Weeks Old:</p>
-                                <p>
-                                    {% if dob_val %}
-                                        {% assign diff_seconds = now_ts | minus: dob_ts %}
-                                        {% assign weeks_old = diff_seconds | divided_by: 604800 %}
-                                        {{ weeks_old | floor }}
-                                    {% else %}
-                                        N/A
-                                    {% endif %}
-                                </p>
-                            {% endunless %}
-
-                            <p class="pl-2 pr-4 font-semibold">Gender:</p>
-                            <p>
-                                {% liquid
-                                    echo product.metafields.custom.sex.value
-                                %}
-                            </p>
-
-                            <p class="pl-2 pr-4 font-semibold">Color:</p>
-                            <p>
-                                {% liquid
-                                    echo product.metafields.custom.color.value
-                                %}
-                            </p>
-
-                            <p class="pl-2 pr-4 font-semibold">Food:</p>
-                            <p>
-                                {% liquid
-                                    echo product.metafields.custom.food_brand.value
-                                %}
-                                {% liquid
-                                    echo product.metafields.custom.food_brand_formula.value
-                                %}
-                            </p>
-
-                            <p class="pl-2 pr-4 font-semibold">Dad Weight:</p>
-                            <p>
-                                {% liquid
-                                    echo product.metafields.custom.sire_weight.value
-                                %}&nbsp;lbs.
-                            </p>
-
-                            <p class="pl-2 pr-4 font-semibold">Mom Weight:</p>
-                            <p>
-                                {% liquid
-                                    echo product.metafields.custom.dam_weight.value
-                                %}&nbsp;lbs.
-                            </p>
-
-                            {% if product.metafields.custom.registry.value != blank %}
-                                <p class="pl-2 pr-4 font-semibold">Registry:</p>
-                                <p>
-                                    {% liquid
-                                        echo product.metafields.custom.registry.value
-                                    %}
-                                </p>
-                            {% endif %}
-
-                            {% if product.metafields.custom.generation.value != blank %}
-                                <p class="pl-2 pr-4 font-semibold">Generation:</p>
-                                <p>
-                                    {% liquid
-                                        echo product.metafields.custom.generation.value
-                                    %}
-                                </p>
-                            {% endif %}
-
-                            {% if product.metafields.custom.size.value != blank %}
-                                <p class="pl-2 pr-4 font-semibold">Size:</p>
-                                <p>
-                                    {% liquid
-                                        echo product.metafields.custom.size.value
-                                    %}
-                                </p>
-                            {% endif %}
-
-                            {% if product.metafields.custom.variety.value != blank %}
-                                <p class="pl-2 pr-4 font-semibold">Variety:</p>
-                                <p>
-                                    {% liquid
-                                        echo product.metafields.custom.variety.value
-                                    %}
-                                </p>
-                            {% endif %}
-                        </div>
-                            {% assign full_price = product.price %}
-                            {% assign deposit_price = product.price | divided_by: 2 %}
-                            {% assign remaining_price = full_price | minus: deposit_price %}
-
-                            <!-- Pricing Card -->
-                            <div class="pricing-card mt-6" data-pricing-card>
-
-                                 <!-- Custom pill toggle -->
-                                <div class="pricing-toggle" role="group" aria-label="Payment option" data-pricing-toggle>
-                                    <button type="button" class="pricing-toggle__btn" aria-pressed="true" data-toggle-full>Pay in Full</button>
-                                    <button type="button" class="pricing-toggle__btn" aria-pressed="false" data-toggle-deposit>50% Deposit</button>
-                                </div>
-                                
-                                <!-- Price Display -->
-                                <div class="pricing-card__price-area" aria-live="polite">
-                                    <span class="pricing-card__label" data-price-label>Total price</span>
-                                    <span class="pricing-card__price" data-price-display>{{ full_price | money }}</span>
-                                </div>
-
-                                <!-- Contextual Note -->
-                                <p class="pricing-card__note" data-price-note>Includes health certificate, microchip &amp; first vaccinations</p>
-
-                                <!-- Product Form -->
-                                <div class="product-form">
-                                    {% form 'product', product %}
-                                        {% assign current_variant = product.selected_or_first_available_variant %}
-                                        <input type="hidden" name="id" value="{{ current_variant.id }}">
-                                        <input type="hidden" name="quantity" value="1">
-
-                                        <!-- Depo app block (hidden via CSS) -->
-                                        <div class="pricing-card__depo-blocks">
-                                            {% content_for 'blocks' %}
-                                        </div>
-
-                                        <!-- Primary CTA -->
-                                        <button type="submit" name="add" id="take-me-home-btn" class="pricing-card__cta btn btn-primary btn--add-to-cart product-form__submit" data-cta-btn>
-                                            <svg class="pricing-card__cta-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                                            <span data-cta-text>Take Me Home</span>
-                                        </button>
-                                    {% endform %}
-                                </div>
-
-                                <!-- Inquiry Link -->
-                                <p class="pricing-card__inquiry">
-                                    <button type="button" id="ask-about-btn" class="pricing-card__inquiry-link">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                                        Have questions? Ask about {{ product.title }}
-                                    </button>
-                                </p>
-                            </div>
+        <p class="pru-pd-phone">Prefer to talk? Call <a href="tel:+18447337877">(844) 733-7877</a></p>
+      </div>
+    </div>
 
                             <script>
                                 (function() {
@@ -583,8 +763,127 @@
                                     });
                                 })();
                             </script>
-                        {% endif %}
-                        <!-- Ask modal -->
+
+    <!-- Horizontal fact bar -->
+    <div class="pru-pd__facts">
+      <div class="pru-pd-card pru-pd-facts">
+        {%- if pd_gender != blank -%}
+          <div class="pru-pd-facts__item"><span class="pru-pd-facts__label">Gender</span><span class="pru-pd-facts__value">{{ pd_gender | escape }}</span></div>
+        {%- endif -%}
+        {%- if pd_weeks != blank and pd_weeks >= 0 -%}
+          <div class="pru-pd-facts__item"><span class="pru-pd-facts__label">Age</span><span class="pru-pd-facts__value">{{ pd_weeks }} {% if pd_weeks == 1 %}week{% else %}weeks{% endif %} old</span></div>
+        {%- endif -%}
+        {%- if pd_dob != blank -%}
+          <div class="pru-pd-facts__item"><span class="pru-pd-facts__label">Date of Birth</span><span class="pru-pd-facts__value">{{ pd_dob | date: '%m/%d/%Y' }}</span></div>
+        {%- endif -%}
+        {%- if pd_dob != blank and pd_state == 'available' -%}
+          <div class="pru-pd-facts__item"><span class="pru-pd-facts__label">Ready Date</span><span class="pru-pd-facts__value pru-pd-facts__value--ready">{% if pd_ready %}Ready now{% else %}{{ pd_ready_full }}{% endif %}</span></div>
+        {%- endif -%}
+        {%- if pd_color != blank -%}
+          <div class="pru-pd-facts__item"><span class="pru-pd-facts__label">Color</span><span class="pru-pd-facts__value">{{ pd_color | escape }}</span></div>
+        {%- endif -%}
+        {%- if pd_registry != blank -%}
+          <div class="pru-pd-facts__item"><span class="pru-pd-facts__label">Registry</span><span class="pru-pd-facts__value">{{ pd_registry | escape }}</span></div>
+        {%- endif -%}
+        {%- if pd_generation != blank -%}
+          <div class="pru-pd-facts__item"><span class="pru-pd-facts__label">Generation</span><span class="pru-pd-facts__value">{{ pd_generation | escape }}</span></div>
+        {%- endif -%}
+        {%- if pd_size != blank -%}
+          <div class="pru-pd-facts__item"><span class="pru-pd-facts__label">Size</span><span class="pru-pd-facts__value">{{ pd_size | escape }}</span></div>
+        {%- endif -%}
+        {%- if pd_variety != blank -%}
+          <div class="pru-pd-facts__item"><span class="pru-pd-facts__label">Variety</span><span class="pru-pd-facts__value">{{ pd_variety | escape }}</span></div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Details row -->
+    <div class="pru-pd__details">
+      <div class="pru-pd-card pru-pd-panel">
+        <span class="pru-pd-eyebrow">Our Story</span>
+        <h2 class="pru-pd-h2">About {{ product.title | escape }} &amp; Parents</h2>
+        <div class="pru-pd-about">
+          {%- if product.description != blank -%}
+            {{ product.description }}
+          {%- else -%}
+            <p>
+              Meet {{ product.title | escape }},
+              {%- if pd_weeks != blank and pd_weeks >= 1 %} a {{ pd_weeks }}-week-old{% else %} a{% endif -%}
+              {%- if pd_color != blank %} {{ pd_color | downcase | escape }}{% endif -%}
+              {%- if pd_breed_name != blank %} {{ pd_breed_name | escape }}{% endif %} puppy{% if pd_gender != blank %} ({{ pd_gender | downcase | escape }}){% endif -%}.
+              {%- if pd_generation != blank or pd_size != blank or pd_variety != blank or pd_registry != blank %}
+                {{ product.title | escape }} is
+                {%- if pd_size != blank %} a {{ pd_size | escape }}{% endif -%}
+                {%- if pd_variety != blank %} {{ pd_variety | escape }}{% endif -%}
+                {%- if pd_generation != blank %} {{ pd_generation | escape }}{% endif -%}
+                {%- if pd_breed_name != blank %} {{ pd_breed_name | escape }}{% endif -%}
+                {%- if pd_registry != blank %}{% if pd_size != blank or pd_variety != blank or pd_generation != blank or pd_breed_name != blank %},{% endif %} registered with {{ pd_registry | escape }}{% endif -%}.
+              {%- endif %}
+              {%- if pru_breed %} You can also meet our other <a href="{{ pru_breed.url }}">{{ pru_breed.title | escape }} puppies</a>.{% endif -%}
+            </p>
+            <p>Puppys R Us works closely with responsible, carefully screened breeders to offer healthy designer and purebred puppies to loving homes.</p>
+          {%- endif -%}
+        </div>
+
+        {%- if pd_dam != blank or pd_sire != blank or pd_food != blank or pd_dewclaws != blank -%}
+          <div class="pru-pd-subhead">Parents &amp; Care</div>
+          <div class="pru-pd-mini">
+            {%- if pd_dam != blank -%}
+              <div class="pru-pd-mini__item"><span class="pru-pd-mini__label">Mom's Weight</span><span class="pru-pd-mini__value">{{ pd_dam }} lbs</span></div>
+            {%- endif -%}
+            {%- if pd_sire != blank -%}
+              <div class="pru-pd-mini__item"><span class="pru-pd-mini__label">Dad's Weight</span><span class="pru-pd-mini__value">{{ pd_sire }} lbs</span></div>
+            {%- endif -%}
+            {%- if pd_food != blank -%}
+              <div class="pru-pd-mini__item"><span class="pru-pd-mini__label">Current Food</span><span class="pru-pd-mini__value">{{ pd_food | escape }}</span></div>
+            {%- endif -%}
+            {%- if pd_dewclaws != blank -%}
+              <div class="pru-pd-mini__item"><span class="pru-pd-mini__label">Dewclaws Removed</span><span class="pru-pd-mini__value">{{ pd_dewclaws | escape }}</span></div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="pru-pd-card pru-pd-panel">
+        <span class="pru-pd-eyebrow">Peace of Mind</span>
+        <h2 class="pru-pd-h2">Included With Every Puppy</h2>
+        <ul class="pru-pd-check">
+          <li><span class="pru-pd-check__icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Health Certificate &amp; Vet Exam</strong><small>Examined by a veterinarian before departure</small></span></li>
+          <li><span class="pru-pd-check__icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>First Vaccinations &amp; Deworming</strong><small>With complete vaccination records</small></span></li>
+          <li><span class="pru-pd-check__icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Microchip</strong><small>For lifelong identification</small></span></li>
+          <li><span class="pru-pd-check__icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Puppy Health Guarantee</strong><small>Our promise of a healthy start</small></span></li>
+          <li><span class="pru-pd-check__icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Screened Breeder Standards</strong><small>Raised by carefully screened, responsible breeders</small></span></li>
+        </ul>
+        <a class="pru-pd-link" href="/pages/health-guarantee">Read our Health Guarantee &rarr;</a>
+        <div class="pru-pd-family">Proudly family-owned since 2014, Puppys R Us is dedicated to connecting loving families with happy, healthy, well-socialized puppies. We work exclusively with carefully screened breeders who share our commitment to quality care and responsible breeding practices.</div>
+      </div>
+    </div>
+
+    <!-- Travel & delivery band -->
+    <div class="pru-pd__travel">
+      <div class="pru-pd-travel">
+        <div class="pru-pd-travel__head">
+          <span class="pru-pd-eyebrow pru-pd-eyebrow--light">We Come to You</span>
+          <h2 class="pru-pd-travel__title">Travel &amp; Delivery for {{ product.title | escape }}</h2>
+          <p class="pru-pd-travel__lead">From local pickup to nationwide home delivery, we coordinate safe travel with climate-controlled transport, experienced handlers, and real-time updates.</p>
+        </div>
+        <div class="pru-pd-travel__grid">
+          <div class="pru-pd-travel__opt"><div class="pru-pd-travel__name">Home Delivery</div><div class="pru-pd-travel__desc">Door-to-door ground transport in climate-controlled Sprinter vans.</div></div>
+          <div class="pru-pd-travel__opt"><div class="pru-pd-travel__name">Public Meet-Up</div><div class="pru-pd-travel__desc">Meet your puppy at a pre-arranged public location near you.</div></div>
+          <div class="pru-pd-travel__opt"><div class="pru-pd-travel__name">Local Pick-up</div><div class="pru-pd-travel__desc">Pick up your puppy in person, free of charge.</div></div>
+          <div class="pru-pd-travel__opt"><div class="pru-pd-travel__name">Air Travel</div><div class="pru-pd-travel__desc">Flown to an airport near you with a pet carrier, when available.</div></div>
+        </div>
+        <div class="pru-pd-travel__cta">
+          <a class="pru-pd-btn pru-pd-btn--coral" href="/pages/travel">See Travel &amp; Delivery Options</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Ask modal -->
+
                         <div id="ask-modal" class="fixed inset-0 hidden items-center justify-center z-50" style="background-color:rgb(0 0 0 / 25%)" aria-hidden="true" role="dialog" aria-modal="true">
                             <div class="bg-[var(--color-bg-light)] relative rounded-lg p-6 max-w-lg w-full overflow-y-auto max-h-[90vh]">
                                 <button type="button" id="ask-close-btn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 focus:outline-none" aria-label="Close modal">
@@ -668,13 +967,6 @@
                         </div>
 
                         
-                    </div>
-                </div>
-                <!-- # right column -->
-            </div>
-        </div>
-    </div>
-</div>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -733,6 +1025,27 @@
             if (e.key === 'ArrowRight') show(i + 1);
         });
     });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var gallery = document.querySelector('[data-gallery]')
+        if (!gallery) return
+        var main = gallery.querySelector('[data-pd-main]')
+        var mainImg = gallery.querySelector('[data-pd-main-img]')
+        var thumbs = gallery.querySelectorAll('[data-pd-thumb]')
+        if (!main) return
+        if (!mainImg) return
+        thumbs.forEach(function (t) {
+            t.addEventListener('click', function () {
+                mainImg.removeAttribute('srcset')
+                mainImg.src = t.dataset.full
+                mainImg.alt = t.dataset.alt
+                main.dataset.index = t.dataset.index
+                main.setAttribute('aria-label', 'Open image ' + (parseInt(t.dataset.index, 10) + 1) + ' of ' + thumbs.length)
+                thumbs.forEach(function (o) { o.classList.toggle('is-active', o === t) })
+            })
+        })
+    })
 </script>
 
 <script>
@@ -858,8 +1171,6 @@
     });
 </script>
 
-{% render 'wave-separator' %}
-
 {%- assign current_collection = nil -%}
 {%- for pru_c in product.collections -%}
     {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
@@ -869,10 +1180,11 @@
 {%- endfor -%}
 
 {% if current_collection and current_collection.products_count > 1 %}
-    <div class="bg-bg-extralight pt-12 pb-[200px] mb-[-200px]">
+    <div class="pru-pd-similar">
         <div class="w-full px-4 mx-auto">
-            <div class="max-w-[var(--width-container-content)] mx-auto text-center">
-                <h2 class="fs-xl mb-6 text-4xl md:text-5xl">Other {{ current_collection.title }} Puppies for Sale</h2>
+            <div class="max-w-[var(--width-container-content)] mx-auto text-center pru-pd-similar__head">
+                <span class="pru-pd-eyebrow">More Puppies</span>
+                <h2 class="pru-pd-similar__title">More {{ current_collection.title }} Puppies</h2>
 
                 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
 
