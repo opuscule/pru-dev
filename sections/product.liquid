@@ -283,7 +283,9 @@
     .pru-pd-travel__title { font-family: "Amatic SC", "Bradley Hand", cursive; font-weight: 700; font-size: 3.2rem; line-height: 1; color: #FFFFFF; margin: 8px 0 10px; }
     .pru-pd-travel__lead { max-width: 680px; margin: 0 auto; color: rgba(255, 255, 255, 0.85); font-size: 0.975rem; line-height: 1.6; }
     .pru-pd-travel__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .pru-pd-travel__opt { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 14px; padding: 18px; }
+    .pru-pd-travel__opt { display: block; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 14px; padding: 18px; color: #FFFFFF; text-decoration: none; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    .pru-pd .pru-pd-travel__opt:hover, .pru-pd .pru-pd-travel__opt:focus-visible { transform: translateY(-2px); background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.42); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14); color: #FFFFFF; text-decoration: none; }
+    .pru-pd .pru-pd-travel__opt:focus-visible { outline: 2px solid #EE6A5C; outline-offset: 3px; }
     .pru-pd-travel__opt::before { content: ""; display: block; width: 34px; height: 3px; border-radius: 3px; background: #EE6A5C; margin-bottom: 12px; }
     .pru-pd-travel__name { font-weight: 700; font-size: 1rem; color: #FFFFFF; }
     .pru-pd-travel__desc { font-size: 0.85rem; line-height: 1.5; color: rgba(255, 255, 255, 0.82); margin-top: 4px; }
@@ -868,10 +870,10 @@
           <p class="pru-pd-travel__lead">From local pickup to nationwide home delivery, we coordinate safe travel with climate-controlled transport, experienced handlers, and real-time updates.</p>
         </div>
         <div class="pru-pd-travel__grid">
-          <div class="pru-pd-travel__opt"><div class="pru-pd-travel__name">Home Delivery</div><div class="pru-pd-travel__desc">Door-to-door ground transport in climate-controlled Sprinter vans.</div></div>
-          <div class="pru-pd-travel__opt"><div class="pru-pd-travel__name">Public Meet-Up</div><div class="pru-pd-travel__desc">Meet your puppy at a pre-arranged public location near you.</div></div>
-          <div class="pru-pd-travel__opt"><div class="pru-pd-travel__name">Local Pick-up</div><div class="pru-pd-travel__desc">Pick up your puppy in person, free of charge.</div></div>
-          <div class="pru-pd-travel__opt"><div class="pru-pd-travel__name">Air Travel</div><div class="pru-pd-travel__desc">Flown to an airport near you with a pet carrier, when available.</div></div>
+          <a class="pru-pd-travel__opt" href="/pages/travel#home-delivery"><div class="pru-pd-travel__name">Home Delivery</div><div class="pru-pd-travel__desc">Door-to-door ground transport in climate-controlled Sprinter vans.</div></a>
+          <a class="pru-pd-travel__opt" href="/pages/travel#public-meet-up"><div class="pru-pd-travel__name">Public Meet-Up</div><div class="pru-pd-travel__desc">Meet your puppy at a pre-arranged public location near you.</div></a>
+          <a class="pru-pd-travel__opt" href="/pages/travel#local-pickup"><div class="pru-pd-travel__name">Local Pick-up</div><div class="pru-pd-travel__desc">Pick up your puppy in person, free of charge.</div></a>
+          <a class="pru-pd-travel__opt" href="/pages/travel#air-travel"><div class="pru-pd-travel__name">Air Travel</div><div class="pru-pd-travel__desc">Flown to an airport near you with a pet carrier, when available.</div></a>
         </div>
         <div class="pru-pd-travel__cta">
           <a class="pru-pd-btn pru-pd-btn--coral" href="/pages/travel">See Travel &amp; Delivery Options</a>

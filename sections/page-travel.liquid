@@ -69,7 +69,7 @@ From local pickup to nationwide home delivery, discover how your puppy travels s
     <div class="pru-travel-wrap">
       <div class="pru-travel-cards">
 
-        <article class="pru-travel-card">
+        <article class="pru-travel-card" id="home-delivery">
           <div class="pru-travel-card__media">
             <img src="{{ 'pru-travel-home-delivery.jpg' | asset_url }}" alt="Delivery driver handing a Goldendoodle puppy to a mom and her daughter on their front porch steps, with a white van in the driveway" width="1152" height="864" loading="eager" decoding="async">
           </div>
@@ -96,7 +96,7 @@ From local pickup to nationwide home delivery, discover how your puppy travels s
           </div>
         </article>
 
-        <article class="pru-travel-card">
+        <article class="pru-travel-card" id="public-meet-up">
           <div class="pru-travel-card__media">
             <img src="{{ 'pru-travel-public-meetup.jpg' | asset_url }}" alt="Older couple welcoming a freshly groomed Goldendoodle puppy from a handler beside a white van with its doors closed in a park parking lot" width="960" height="720" loading="eager" decoding="async">
           </div>
@@ -123,7 +123,7 @@ From local pickup to nationwide home delivery, discover how your puppy travels s
           </div>
         </article>
 
-        <article class="pru-travel-card">
+        <article class="pru-travel-card" id="local-pickup">
           <div class="pru-travel-card__media">
             <img src="{{ 'pru-travel-local-pickup.jpg' | asset_url }}" alt="Family with their young daughter meeting an older breeder and a Golden Retriever puppy in a sunny neighborhood park, with their SUV in the background" width="960" height="720" loading="lazy" decoding="async">
           </div>
@@ -153,7 +153,7 @@ From local pickup to nationwide home delivery, discover how your puppy travels s
           </div>
         </article>
 
-        <article class="pru-travel-card">
+        <article class="pru-travel-card" id="air-travel">
           <div class="pru-travel-card__media">
             <img src="{{ 'pru-travel-air-travel.jpg' | asset_url }}" alt="Couple outside an airport terminal holding their Goldendoodle puppy, a manila paperwork envelope and a bag of puppy food, beside a sturdy airline-approved pet kennel" width="1152" height="864" loading="lazy" decoding="async">
           </div>
@@ -343,7 +343,7 @@ From local pickup to nationwide home delivery, discover how your puppy travels s
   /* 2. Cards */
   .pru-travel-options { padding: 56px 0 48px; background: #EAE3D2; }
   .pru-travel-cards { display: grid; grid-template-columns: 1fr; gap: 24px; }
-  .pru-travel-card { display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DDD4C1; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(12, 74, 110, 0.12); transition: box-shadow .2s ease, transform .2s ease; }
+  .pru-travel-card { scroll-margin-top: 100px; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DDD4C1; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(12, 74, 110, 0.12); transition: box-shadow .2s ease, transform .2s ease; }
   .pru-travel-card:hover { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), 0 16px 32px -14px rgba(12, 74, 110, 0.22); transform: translateY(-2px); }
   .pru-travel-card__media { aspect-ratio: 4 / 3; overflow: hidden; background: #F3EFE4; }
   .pru-travel-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
