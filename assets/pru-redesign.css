@@ -2735,3 +2735,32 @@ h1.pru-all-puppies-title {
     font-size: 5.2rem;
   }
 }
+/* ==========================================================================
+   SB-26: Left-align puppy card text lines (breed, name/price, meta, ready)
+   The "More [Breed] Puppies" carousel sits inside a text-center wrapper, which
+   centered the breed, gender/age, and ready lines. Keep the ribbon centered.
+   ========================================================================== */
+.pru-puppy-card .pru-puppy-card__body,
+.pru-puppy-card .pru-puppy-card__breed,
+.pru-puppy-card .pru-puppy-card__top,
+.pru-puppy-card .pru-puppy-card__name,
+.pru-puppy-card .pru-puppy-card__meta,
+.pru-puppy-card .pru-puppy-card__ready {
+  text-align: left !important;
+}
+
+.pru-puppy-card .pru-puppy-card__body {
+  align-items: stretch !important;
+}
+
+.pru-puppy-card .pru-puppy-card__top {
+  justify-content: space-between !important;
+}
+
+.pru-puppy-card .pru-puppy-card__price {
+  text-align: right !important;
+}
+
+.pru-puppy-card .pru-puppy-card__ribbon {
+  text-align: center;
+}
