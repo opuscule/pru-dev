@@ -502,7 +502,7 @@
 
     {%- if newest_shown > 0 -%}
       <div class="pru-newest-carousel" data-newest-carousel>
-        <button type="button" class="pru-newest-arrow pru-newest-arrow--prev" data-newest-prev aria-label="Previous newest puppies" aria-controls="newest-additions-track" disabled>
+        <button type="button" class="pru-newest-arrow pru-newest-arrow--prev" data-newest-prev aria-label="Previous newest puppies" aria-controls="newest-additions-track">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
         <div id="newest-additions-track" class="pru-newest-track" data-newest-track tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our Newest Additions puppies">
@@ -1149,8 +1149,135 @@
       var next = root.querySelector('[data-newest-next]');
       if (!track || !prev || !next) return;
 
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
       function maxScroll() { return Math.max(0, track.scrollWidth - track.clientWidth); }
+      function originals() {
+        return Array.prototype.filter.call(track.children, function (el) {
+          return !el.hasAttribute('data-newest-clone');
+        });
+      }
+      function cardStep() {
+        var card = track.querySelector('.pru-puppy-card-link, .pru-puppy-card');
+        if (!card) return track.clientWidth;
+        var gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap) || 0;
+        return card.getBoundingClientRect().width + gap;
+      }
+      function step() {
+        var one = cardStep();
+        var gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap) || 0;
+        var perView = Math.max(1, Math.round((track.clientWidth + gap) / one));
+        return one * perView;
+      }
+
+      /* ---------- Infinite loop state ---------- */
+      var loop = false;
+      var copies = 0;      /* cloned sets on each side */
+      var setWidth = 0;    /* width of one full set of real cards, including one gap */
+      var base = 0;        /* scrollLeft at which the first real card sits at the start */
+      var touching = false;
+      var animating = false;
+      var animToken = 0;
+      var settleTimer = null;
+
+      function leftOf(el) {
+        return el.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+      }
+      function jumpTo(x) {
+        var prevBehavior = track.style.scrollBehavior;
+        var prevSnap = track.style.scrollSnapType;
+        track.style.scrollBehavior = 'auto';
+        track.style.scrollSnapType = 'none';
+        track.scrollLeft = x;
+        /* force layout so the jump is applied before snapping/smooth behavior returns */
+        void track.offsetWidth;
+        track.style.scrollBehavior = prevBehavior;
+        track.style.scrollSnapType = prevSnap;
+      }
+      function makeClone(el) {
+        var c = el.cloneNode(true);
+        c.setAttribute('data-newest-clone', 'true');
+        c.setAttribute('data-newest-pos', el.getAttribute('data-newest-pos') || '0');
+        c.setAttribute('aria-hidden', 'true');
+        if (c.hasAttribute('tabindex') || c.tagName === 'A') c.setAttribute('tabindex', '-1');
+        Array.prototype.forEach.call(c.querySelectorAll('a, button, input, select, textarea, [tabindex]'), function (f) {
+          f.setAttribute('tabindex', '-1');
+        });
+        Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (f) { f.removeAttribute('id'); });
+        Array.prototype.forEach.call(c.querySelectorAll('img'), function (img) { img.setAttribute('loading', 'lazy'); });
+        return c;
+      }
+      function removeClones() {
+        Array.prototype.slice.call(track.querySelectorAll('[data-newest-clone]')).forEach(function (c) {
+          c.parentNode.removeChild(c);
+        });
+      }
+      function measure() {
+        var reals = originals();
+        if (!reals.length) return false;
+        var firstReal = reals[0];
+        var kids = track.children;
+        var firstRealIndex = Array.prototype.indexOf.call(kids, firstReal);
+        var afterReal = kids[firstRealIndex + reals.length];
+        if (!afterReal) return false;
+        var firstChildLeft = leftOf(kids[0]);
+        base = leftOf(firstReal) - firstChildLeft;
+        setWidth = leftOf(afterReal) - leftOf(firstReal);
+        return setWidth > 0;
+      }
+      function setupLoop() {
+        removeClones();
+        loop = false;
+        copies = 0;
+        var reals = originals();
+        reals.forEach(function (el, i) { el.setAttribute('data-newest-pos', String(i)); });
+        track.scrollLeft = 0;
+        if (reals.length < 2 || maxScroll() <= 2) {
+          updateArrows();
+          return;
+        }
+        var one = cardStep();
+        copies = Math.max(1, Math.ceil((track.clientWidth + one) / (one * reals.length)) + 1);
+        for (var s = 0; s < copies; s++) {
+          var head = document.createDocumentFragment();
+          var tail = document.createDocumentFragment();
+          reals.forEach(function (el) {
+            head.appendChild(makeClone(el));
+            tail.appendChild(makeClone(el));
+          });
+          track.insertBefore(head, track.firstChild);
+          track.appendChild(tail);
+        }
+        if (!measure()) { removeClones(); updateArrows(); return; }
+        loop = true;
+        jumpTo(base);
+        updateArrows();
+      }
+      /* Move scrollLeft back into the real set [base, base + setWidth) without any visible change. */
+      function normalize() {
+        if (!loop || touching || animating || resizing) return;
+        var x = track.scrollLeft;
+        var nx = x;
+        var guard = 0;
+        while (nx >= base + setWidth - 1 && guard++ < 20) nx -= setWidth;
+        while (nx < base - 1 && guard++ < 40) nx += setWidth;
+        if (Math.abs(nx - x) > 0.5) jumpTo(nx);
+      }
+      function scheduleSettle(delay) {
+        if (settleTimer) clearTimeout(settleTimer);
+        settleTimer = setTimeout(function () {
+          settleTimer = null;
+          normalize();
+        }, delay);
+      }
+
       function updateArrows() {
+        if (loop) {
+          prev.disabled = false;
+          next.disabled = false;
+          prev.hidden = false;
+          next.hidden = false;
+          return;
+        }
         var max = maxScroll();
         var x = track.scrollLeft;
         prev.disabled = x <= 2;
@@ -1159,34 +1286,121 @@
         prev.hidden = fits;
         next.hidden = fits;
       }
-      function step() {
-        var card = track.querySelector('.pru-puppy-card-link, .pru-puppy-card');
-        if (!card) return track.clientWidth;
-        var gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap) || 0;
-        var one = card.getBoundingClientRect().width + gap;
-        var perView = Math.max(1, Math.round((track.clientWidth + gap) / one));
-        return one * perView;
+
+      /* Smooth arrow scroll that also works from the clone area; normalizes when done. */
+      function scrollByStep(delta) {
+        if (!loop) {
+          track.scrollBy({ left: delta, behavior: reduceMotion && reduceMotion.matches ? 'auto' : 'smooth' });
+          return;
+        }
+        var x = track.scrollLeft;
+        /* keep room on both sides: if we are outside the real set, hop back first (invisible) */
+        if (x >= base + setWidth - 1 || x < base - 1) {
+          var nx = x;
+          var guard = 0;
+          while (nx >= base + setWidth - 1 && guard++ < 20) nx -= setWidth;
+          while (nx < base - 1 && guard++ < 40) nx += setWidth;
+          jumpTo(nx);
+          x = track.scrollLeft;
+        }
+        var target = x + delta;
+        var token = ++animToken;
+        if (reduceMotion && reduceMotion.matches) {
+          track.scrollLeft = target;
+          normalize();
+          return;
+        }
+        animating = true;
+        track.scrollTo({ left: target, behavior: 'smooth' });
+        var started = Date.now();
+        var last = track.scrollLeft;
+        var stable = 0;
+        (function poll() {
+          if (token !== animToken) return;
+          var cur = track.scrollLeft;
+          if (Math.abs(cur - target) < 1.5) stable++; else stable = 0;
+          if (Math.abs(cur - last) < 0.5 && Date.now() - started > 150) stable++;
+          last = cur;
+          if (stable >= 3 || Date.now() - started > 1500) {
+            animating = false;
+            normalize();
+            return;
+          }
+          setTimeout(poll, 40);
+        })();
       }
-      prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-      next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+
+      prev.disabled = false;
+      prev.addEventListener('click', function () { scrollByStep(-step()); });
+      next.addEventListener('click', function () { scrollByStep(step()); });
       track.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step(), behavior: 'smooth' }); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step(), behavior: 'smooth' }); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); scrollByStep(step()); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); scrollByStep(-step()); }
       });
+
+      track.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+      function touchDone() { touching = false; scheduleSettle(140); }
+      track.addEventListener('touchend', touchDone, { passive: true });
+      track.addEventListener('touchcancel', touchDone, { passive: true });
+
       var ticking = false;
       track.addEventListener('scroll', function () {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(function () { updateArrows(); ticking = false; });
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(function () { updateArrows(); ticking = false; });
+        }
+        if (!loop) return;
+        /* fallback for browsers without scrollend: wait until scrolling has paused */
+        scheduleSettle(160);
       }, { passive: true });
-      window.addEventListener('resize', updateArrows);
-      window.addEventListener('load', updateArrows);
-      updateArrows();
+      if ('onscrollend' in track) {
+        track.addEventListener('scrollend', function () {
+          if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
+          normalize();
+        });
+      }
+
+      var resizeTimer = null;
+      /* Index (0-based) of the real puppy currently snapped at the left edge, from the card positions. */
+      function currentIndex() {
+        var reals = originals();
+        if (!reals.length) return 0;
+        var tl = track.getBoundingClientRect().left;
+        var best = 0;
+        var bestDist = Infinity;
+        Array.prototype.forEach.call(track.children, function (el) {
+          var dist = Math.abs(el.getBoundingClientRect().left - tl);
+          if (dist < bestDist - 0.5) { bestDist = dist; best = parseInt(el.getAttribute('data-newest-pos'), 10) || 0; }
+        });
+        return best % reals.length;
+      }
+      var resizing = false;
+      var resizeIdx = 0;
+      function onResize() {
+        /* Remember which puppy is at the left edge before the browser adjusts scrollLeft. */
+        if (!resizing) resizeIdx = currentIndex();
+        var idx = resizeIdx;
+        resizing = true;
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          resizeTimer = null;
+          setupLoop();
+          if (loop) jumpTo(base + idx * cardStep());
+          resizing = false;
+        }, 150);
+      }
+      window.addEventListener('resize', onResize);
+      window.addEventListener('orientationchange', onResize);
+      window.addEventListener('load', function () {
+        setupLoop();
+      });
+      setupLoop();
     }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initNewestCarousel);
     } else {
       initNewestCarousel();
     }
+    document.addEventListener('shopify:section:load', initNewestCarousel);
   })();
 </script>
