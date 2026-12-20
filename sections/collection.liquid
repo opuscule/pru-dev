@@ -189,9 +189,15 @@
                     <div class="pru-coll-seo-wrap">
                         <div class="pru-coll-seo">
                             <h2 class="pru-coll-seo__title">{{ pru_seo_heading }}</h2>
-                            <div class="pru-coll-seo__body rte">
-                                {{ collection.description }}
+                            <div class="pru-coll-seo__clip" id="pru-coll-seo-clip" data-pru-seo-clip>
+                                <div class="pru-coll-seo__body rte" id="pru-coll-seo-body">
+                                    {{ collection.description }}
+                                </div>
                             </div>
+                            <button type="button" class="pru-coll-seo__toggle" id="pru-coll-seo-toggle" data-pru-seo-toggle aria-expanded="false" aria-controls="pru-coll-seo-clip">
+                                <span class="pru-coll-seo__toggle-label" data-pru-seo-label>Read more</span>
+                                <span class="pru-coll-seo__chev" aria-hidden="true">&#9662;</span>
+                            </button>
                         </div>
                     </div>
                 {% endif %}
@@ -387,6 +393,77 @@
         .collection-section .pru-fbar-wrap {
             margin-top: 0.75rem;
             margin-bottom: 1.5rem;
+        }
+    }
+
+    /* SB-44: Read more / Read less toggle for the breed description card.
+       The full collection description stays in the DOM for SEO; it is only visually clipped. */
+    .pru-coll-seo__clip {
+        position: relative;
+        max-height: 88px;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+    }
+    .pru-coll-seo__clip::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2.6em;
+        pointer-events: none;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+        transition: opacity 0.25s ease;
+    }
+    .pru-coll-seo__clip.is-expanded::after,
+    .pru-coll-seo__clip.is-short::after {
+        opacity: 0;
+    }
+    .pru-coll-seo__clip.is-short {
+        max-height: none;
+        overflow: visible;
+    }
+    .pru-coll-seo__toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 12px 0 0;
+        padding: 4px 0;
+        border: 0;
+        background: none;
+        color: #2B5F88;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1.4;
+        cursor: pointer;
+    }
+    .pru-coll-seo__toggle:hover,
+    .pru-coll-seo__toggle:focus-visible {
+        text-decoration: underline;
+    }
+    .pru-coll-seo__toggle:focus-visible {
+        outline: 2px solid #2B5F88;
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+    .pru-coll-seo__toggle[hidden] {
+        display: none;
+    }
+    .pru-coll-seo__chev {
+        display: inline-block;
+        font-size: 0.9em;
+        line-height: 1;
+        transition: transform 0.25s ease;
+    }
+    .pru-coll-seo__toggle[aria-expanded="true"] .pru-coll-seo__chev {
+        transform: rotate(180deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .pru-coll-seo__clip,
+        .pru-coll-seo__clip::after,
+        .pru-coll-seo__chev {
+            transition: none;
         }
     }
 {% endstylesheet %}
@@ -755,6 +832,76 @@
             applyFilters(false);
             syncUrl();
         });
+    })();
+
+    /* SB-44: Read more / Read less for the breed description card */
+    (function () {
+        var clip = document.getElementById('pru-coll-seo-clip');
+        var toggle = document.getElementById('pru-coll-seo-toggle');
+        if (!clip || !toggle) return;
+        var label = toggle.querySelector('[data-pru-seo-label]');
+        var COLLAPSED = 88;
+
+        function isShort() {
+            // Measure against the collapsed height even if the short state lifted the clip
+            var wasShort = clip.classList.contains('is-short');
+            if (wasShort) clip.classList.remove('is-short');
+            var short = clip.scrollHeight <= COLLAPSED + 12;
+            if (wasShort) clip.classList.add('is-short');
+            return short;
+        }
+
+        function applyShortState() {
+            if (clip.classList.contains('is-expanded')) return;
+            if (isShort()) {
+                clip.classList.add('is-short');
+                toggle.hidden = true;
+            } else {
+                clip.classList.remove('is-short');
+                toggle.hidden = false;
+            }
+        }
+
+        function expand() {
+            clip.classList.remove('is-short');
+            clip.classList.add('is-expanded');
+            clip.style.maxHeight = COLLAPSED + 'px';
+            var full = clip.scrollHeight;
+            requestAnimationFrame(function () {
+                clip.style.maxHeight = full + 'px';
+            });
+            var done = function (e) {
+                if (e && e.target !== clip) return;
+                clip.removeEventListener('transitionend', done);
+                if (clip.classList.contains('is-expanded')) clip.style.maxHeight = 'none';
+            };
+            clip.addEventListener('transitionend', done);
+            setTimeout(done, 500);
+            toggle.setAttribute('aria-expanded', 'true');
+            if (label) label.textContent = 'Read less';
+        }
+
+        function collapse() {
+            clip.style.maxHeight = clip.scrollHeight + 'px';
+            clip.classList.remove('is-expanded');
+            requestAnimationFrame(function () {
+                clip.style.maxHeight = '';
+            });
+            toggle.setAttribute('aria-expanded', 'false');
+            if (label) label.textContent = 'Read more';
+        }
+
+        toggle.addEventListener('click', function () {
+            if (clip.classList.contains('is-expanded')) collapse();
+            else expand();
+        });
+
+        applyShortState();
+        window.addEventListener('load', applyShortState);
+        window.addEventListener('resize', applyShortState);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(applyShortState);
+        }
     })();
 {% endjavascript %}
 
