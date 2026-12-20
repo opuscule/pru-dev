@@ -19,7 +19,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+
   font-family: var(--font-body-copy);
   font-weight: 600;
   font-size: 0.95rem;
@@ -123,7 +123,7 @@
 .pru-topbar__trust {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+
   font-weight: 500;
   color: #E6F0F7;
   letter-spacing: 0.01em;
@@ -496,7 +496,8 @@
 .pru-hero__badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  text-align: center;
   padding: 0.42rem 0.95rem;
   border-radius: 9999px;
   background-color: #FFFFFF;
@@ -507,10 +508,6 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   margin-bottom: 1.25rem;
-}
-
-.pru-hero__badge-star {
-  color: #EE6A5C;
 }
 
 .pru-hero__title {
@@ -591,7 +588,7 @@
 .pru-finder__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.5rem;
+
   align-items: stretch;
 }
 
@@ -879,7 +876,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
+
   margin-bottom: 0.2rem;
 }
 
@@ -1020,7 +1017,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+
 }
 
 .pru-breed-card__title {
@@ -2122,7 +2119,7 @@ h1, h2, h3, h4, h5, h6,
   align-items: center;
   justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 0.5rem;
+
   padding: 0.45rem 0.35rem 0.15rem;
 }
 
@@ -2275,7 +2272,7 @@ h1, h2, h3, h4, h5, h6,
 
 .pru-puppy-card__top {
   align-items: baseline;
-  gap: 0.5rem;
+
   margin-bottom: 0.15rem;
 }
 
@@ -2492,7 +2489,7 @@ h1, h2, h3, h4, h5, h6,
 .pru-fbar__item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+
   width: 100%;
   padding: 0.55rem 0.7rem;
   border: 0;
