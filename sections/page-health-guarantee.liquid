@@ -1,155 +1,327 @@
-<section class="py-16 bg-[var(--color-bg-light)]">
-    <div class="max-w-[var(--width-container-content)] mx-auto px-4">
-        <div class="text-center max-w-3xl mx-auto">
-            <h1 class="font-titles text-6xl md:text-8xl font-bold text-[var(--color-body-copy)] leading-none">{{ section.settings.main_heading | default: "Health Guarantee" }}</h1>
-            {% if section.settings.sub_heading != blank %}
-                <h3 class="font-titles text-2xl md:text-3xl text-[var(--color-body-copy)] mt-2">{{ section.settings.sub_heading }}</h3>
-            {% endif %}
-            <div class="mt-6 text-[var(--color-body-copy)] space-y-4 text-lg">
-                {{ section.settings.intro_text }}
-            </div>
-        </div>
+{%- comment -%}
+Health Guarantee page — Option A: Trust Summary Cards + Clean Legal Document.
+Policy text: live puppysrus.com 10-Year Genetic Health Guarantee & Puppy Purchase Agreement,
+plus Buyer’s Responsibilities (Health / Feeding / Care) with the confirmed
+72 hours of receipt (excluding Sundays and holidays) vet-exam rule.
+All styles are scoped to .pru-hg-* inside this section.
+{%- endcomment -%}
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-16 items-start">
-            <div class="space-y-6">
-                <h2 class="font-titles text-5xl md:text-6xl font-bold text-[var(--color-body-copy)] leading-none">{{ section.settings.responsibilities_heading | default: "Buyer's Responsibilities:" }}</h2>
-                {% if section.settings.responsibilities_image != blank %}
-                    {{ section.settings.responsibilities_image | image_url: width: 800 | image_tag: class: 'w-full h-auto rounded-2xl shadow-lg', loading: 'lazy' }}
-                {% else %}
-                    {{ 'image' | placeholder_svg_tag: 'w-full h-auto rounded-2xl shadow-lg bg-gray-200' }}
-                {% endif %}
-            </div>
-            <div class="space-y-6 text-[var(--color-body-copy)]">
-                <h3 class="font-titles text-3xl md:text-4xl font-bold text-[var(--color-body-copy)] leading-none">{{ section.settings.policy_heading | default: "Health Check Policy:" }}</h3>
-                <div class="space-y-4 text-base rte">
-                    {{ section.settings.policy_text }}
-                </div>
-                {% if section.settings.badge_image != blank %}
-                    {{ section.settings.badge_image | image_url: width: 400 | image_tag: class: 'mx-auto w-48 h-auto', loading: 'lazy' }}
-                {% endif %}
-            </div>
-        </div>
+<div class="pru-hg">
+
+  {%- comment -%} 1. Warm Soft Cream header {%- endcomment -%}
+  <section class="pru-hg-hero">
+    <div class="pru-hg-wrap">
+      <span class="pru-hg-eyebrow">10-Year Protection</span>
+      <h1 class="pru-hg-h1">Health Guarantee</h1>
+      <p class="pru-hg-subtitle">Puppys R Us, LLC 10-Year Genetic Health Guarantee &amp; Puppy Purchase Agreement</p>
+      <p class="pru-hg-lead">Our commitment to every puppy family, and the terms that protect your new best friend.</p>
     </div>
-</section>
+  </section>
 
-<div class="bg-[var(--color-bg-light)] -mb-px">
-    <svg width="100%" height="7vw" viewBox="0 0 1280 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-         <g fill="var(--color-bg-extralight)"><path d="M1280 86c-19.9-17.21-40.08-39.69-79.89-39.69-57.49 0-56.93 46.59-115 46.59-53.61 0-59.76-39.62-115.6-39.62C923.7 53.27 924.26 87 853.89 87c-89.35 0-78.74-87-188.2-87C554 0 543.95 121.8 423.32 121.8c-100.52 0-117.84-54.88-191.56-54.88-77.06 0-100 48.57-151.75 48.57-40 0-60-12.21-80-29.51v54H1280z"></path></g>
-    </svg>
+  <div class="pru-hg-body">
+    <div class="pru-hg-wrap">
+
+      {%- comment -%} 2. Three highlight cards {%- endcomment -%}
+      <div class="pru-hg-cards">
+        <div class="pru-hg-card">
+          <div class="pru-hg-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h2 class="pru-hg-card__title">10-Year Genetic Coverage</h2>
+          <span class="pru-hg-card__bar" aria-hidden="true"></span>
+          <p class="pru-hg-card__text">Every puppy is covered by a Ten (10) Year Limited Health Guarantee for life-threatening, hereditary or congenital genetic disorders, subject to the terms in this Agreement.</p>
+        </div>
+        <div class="pru-hg-card">
+          <div class="pru-hg-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h2 class="pru-hg-card__title">72-Hour Vet Exam (Excl. Sundays &amp; Holidays)</h2>
+          <span class="pru-hg-card__bar" aria-hidden="true"></span>
+          <p class="pru-hg-card__text">Your puppy must be examined by a licensed veterinarian within 72 hours of receipt (excluding Sundays and holidays), and we must be notified of the results by email within that same period.</p>
+        </div>
+        <div class="pru-hg-card">
+          <div class="pru-hg-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/></svg>
+          </div>
+          <h2 class="pru-hg-card__title">Vet-Examined Before Departure</h2>
+          <span class="pru-hg-card__bar" aria-hidden="true"></span>
+          <p class="pru-hg-card__text">Every pup is vet-examined, socialized around families, and backed by our health guarantee, and arrives with a Health Certificate from our licensed veterinarian.</p>
+        </div>
+      </div>
+
+      {%- comment -%} 3. Clean legal document card {%- endcomment -%}
+      <article class="pru-hg-doc">
+
+        <h2 class="pru-hg-doc__title">Health Guarantee &amp; Additional Terms</h2>
+        <p>All puppies are sold in good faith by Puppys R Us, LLC, a Missouri limited liability company, operating in accordance with the laws of the State of Missouri.</p>
+        <p>At Puppys R Us, LLC, we are committed to providing each family with a healthy, well-cared-for puppy. We recognize the importance of this decision and strive to ensure that every puppy placed through our program meets high standards of care, health, and well-being.</p>
+        <p>Each puppy is raised by experienced, independent breeders who are dedicated to proper husbandry, early socialization, and attentive care from birth until placement. While every reasonable effort is made to ensure the health and quality of each puppy, the Buyer acknowledges that all animals are living beings and no guarantee can ensure absolute perfection.</p>
+        <p>To provide additional peace of mind, Puppys R Us, LLC offers a <strong>Ten (10) Year Limited Health Guarantee</strong>, subject to the terms, conditions, and exclusions outlined in this Agreement. This guarantee reflects our ongoing commitment to supporting our customers and their puppies; however, it is not a substitute for routine veterinary care, responsible ownership, or environmental factors beyond our control.</p>
+
+        <h2 class="pru-hg-doc__title">Buyer&rsquo;s Responsibilities</h2>
+        <p><strong>Health:</strong> Puppy must be examined by a licensed veterinarian within 72 hours of receipt (excluding Sundays and holidays). Seller must be notified of the results by email within the same 72 hour period. Failure by the Buyer will result in the cancellation of the following Health Guarantee. <strong>Banfield Veterinarian hospitals and affiliates, PetSmart, Vetco, or Petco are not qualified under our Health Guarantee.</strong></p>
+        <p><strong>Feeding:</strong> Puppy should be fed an age-appropriate, premium brand puppy food.</p>
+        <p><strong>Care:</strong> The Buyer is responsible for the daily health care and maintenance of the puppy, including all immunizations, de-worming and examinations recommended after purchase, as well as providing necessary medication and follow-up treatments from veterinarian visits. In order for the guarantee to remain in effect Buyer must keep receipts and records to verify that they have regularly taken the puppy to a licensed veterinarian for checkups and all required immunizations.</p>
+        <p>If Buyer fails to follow through with immunization requirements and regularly scheduled veterinarian visits all guarantees will be void. This guarantee does not cover any veterinarian costs. The Buyer is aware that there may be visits to a veterinarian and understands that he/she will be responsible for all payments.</p>
+        <p><strong>All buyer responsibilities must be met in order for the following Health Guarantee to apply.</strong></p>
+
+        <h2 class="pru-hg-doc__title">Definition of Covered Conditions &amp; Limitations</h2>
+        <p>For the purposes of this Health Guarantee, &ldquo;covered conditions&rdquo; are strictly limited to <strong>life-threatening, hereditary or congenital genetic disorders</strong> that significantly impact the puppy&rsquo;s quality of life and are confirmed by a licensed veterinarian.</p>
+        <p>This guarantee applies only to conditions that:</p>
+        <ul>
+          <li>Are <strong>genetic in origin</strong> (inherited and present at birth), and</li>
+          <li>Are diagnosed within the applicable guarantee period, and</li>
+          <li>Substantially impair the puppy&rsquo;s normal function or longevity</li>
+        </ul>
+        <p>Covered conditions may include, but are not limited to:</p>
+        <ul>
+          <li>Severe congenital organ defects</li>
+          <li>Debilitating genetic disorders that prevent normal daily function</li>
+          <li>Life-threatening hereditary diseases confirmed through appropriate veterinary testing</li>
+        </ul>
+
+        <h2 class="pru-hg-doc__title">Non-Covered Conditions</h2>
+        <p>The following conditions are expressly excluded from this Health Guarantee:</p>
+        <ul>
+          <li>Orthopedic conditions, including but not limited to:
+            <ul>
+              <li>Luxating patella (knee issues)</li>
+              <li>Hip dysplasia</li>
+              <li>Joint, ligament, or structural issues of any kind</li>
+            </ul>
+          </li>
+          <li>Non-life-threatening conditions, including but not limited to:
+            <ul>
+              <li>Allergies</li>
+              <li>Skin conditions</li>
+              <li>Minor defects or cosmetic concerns</li>
+            </ul>
+          </li>
+          <li>Illnesses or conditions caused by environmental factors, including but not limited to:
+            <ul>
+              <li>Improper nutrition or feeding practices</li>
+              <li>Injury, trauma, or accidents</li>
+              <li>Exposure to parasites, viruses, or bacteria after delivery</li>
+              <li>Lack of proper veterinary care</li>
+            </ul>
+          </li>
+          <li>Breed-specific traits or normal variations, including size, coat, color, bite alignment, or temperament</li>
+          <li>Any condition resulting from neglect, abuse, or failure to follow proper care guidelines</li>
+        </ul>
+
+        <h2 class="pru-hg-doc__title">Veterinary Determination Requirement</h2>
+        <p>All diagnoses must be made by a licensed veterinarian and may be subject to verification by a second independent veterinarian of the Seller&rsquo;s choosing, at the Seller&rsquo;s discretion.</p>
+        <p>Puppys R Us, LLC reserves the right to request:</p>
+        <ul>
+          <li>Complete veterinary records</li>
+          <li>Diagnostic test results</li>
+          <li>Necropsy report (in the event of death) performed by a licensed veterinary pathologist</li>
+        </ul>
+        <p>Failure to provide required documentation may result in denial of coverage under this guarantee.</p>
+      </article>
+
+      {%- comment -%} 4. Deep Slate Blue closing CTA banner {%- endcomment -%}
+      <section class="pru-hg-banner">
+        <h2 class="pru-hg-banner__title">Questions About Your Puppy&rsquo;s Guarantee?</h2>
+        <p class="pru-hg-banner__text">Proudly family-owned since 2014, Puppys R Us is dedicated to connecting loving families with happy, healthy, well-socialized puppies. We work exclusively with carefully screened breeders who share our commitment to quality care and responsible breeding practices.</p>
+        <div class="pru-hg-banner__btns">
+          <a href="/pages/contact" class="pru-hg-btn pru-hg-btn--primary">Contact Us</a>
+          <a href="/collections/all" class="pru-hg-btn pru-hg-btn--outline">Browse Available Puppies</a>
+        </div>
+        <p class="pru-hg-banner__contact">
+          <span>Call <a href="tel:+18447337877">(844) 733-7877</a></span>
+          <span>Text <a href="sms:+14172014497">417-201-4497</a></span>
+          <span>Email <a href="mailto:sales@puppysrus.com">sales@puppysrus.com</a></span>
+        </p>
+      </section>
+
+    </div>
+  </div>
 </div>
 
-<section class="py-16 bg-[var(--color-bg-extralight)]">
-    <div class="max-w-[var(--width-container-content)] mx-auto px-4">
-        <h2 class="font-titles text-5xl md:text-6xl font-bold text-[var(--color-body-copy)] leading-none mb-8 text-center">{{ section.settings.additional_info_heading | default: "Additional Information" }}</h2>
-        <div class="max-w-4xl mx-auto bg-white p-4 md:p-8 rounded-2xl shadow-md text-center text-[var(--color-body-copy)] space-y-4 rte">
-            {{ section.settings.additional_info_text }}
-        </div>
-    </div>
-</section>
+{% stylesheet %}
+  .pru-hg {
+    background: #EAE3D2;
+    color: #4B5563;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  .pru-hg *, .pru-hg *::before, .pru-hg *::after { box-sizing: border-box; }
+  .pru-hg-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-<section class="bg-[var(--color-bg-main)] pt-16 pb-[200px] -mb-[200px]">
-    <div class="bg-[var(--color-bg-light)] rounded-tl-[12.5vw] ml-4 md:ml-16  pt-16" style="padding-bottom: 200px; margin-bottom: -200px;">
-        <div class="max-w-[var(--width-container-content)] mx-auto px-4">
-            <h2 class="font-titles text-5xl md:text-6xl font-bold text-gray-900 leading-none mb-8 text-center">{{ section.settings.guarantee_heading | default: "Puppys R Us Health Guarantee" }}</h2>
-            <div class="max-w-4xl mx-auto prose prose-primary max-w-none">
-                {{ section.settings.guarantee_text }}
-            </div>
-        </div>
-    </div>
-</section>
+  .pru-hg-hero { background: #F3EFE4; padding: 60px 0 44px; text-align: center; border-bottom: 1px solid #E2DAC8; }
+  .pru-hg-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2B5F88;
+  }
+  .pru-hg-eyebrow::before, .pru-hg-eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: #EE6A5C;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .pru-hg-h1 {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #204462;
+    font-size: clamp(3.2rem, 6vw, 4.75rem);
+    line-height: 1.05;
+    margin: 12px 0 0;
+  }
+  .pru-hg-subtitle { margin: 12px auto 0 !important; font-weight: 600; color: #2B5F88; font-size: clamp(0.95rem, 1.4vw, 1.08rem); max-width: 720px; text-wrap: balance; }
+  .pru-hg-lead { margin: 10px auto 0 !important; max-width: 640px; color: #4B5563; text-wrap: balance; }
+
+  .pru-hg-body { background: #EAE3D2; padding: 44px 0 72px; }
+
+  .pru-hg-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .pru-hg-card {
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pru-hg-card__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    background: #E6F0F7;
+    color: #2B5F88;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+  }
+  .pru-hg-card__title {
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    color: #204462;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+  .pru-hg-card__bar { display: block; width: 32px; height: 2px; background: #EE6A5C; border-radius: 2px; margin: 0 auto 12px; }
+  .pru-hg-card__text { margin: 0; font-size: 0.94rem; color: #4B5563; }
+
+  .pru-hg-doc {
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    max-width: 900px;
+    margin: 32px auto 0;
+    padding: 24px 48px 44px;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .pru-hg-doc__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    color: #204462;
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    line-height: 1.3;
+    margin: 36px 0 18px;
+    text-wrap: balance;
+  }
+  .pru-hg-doc__title::before, .pru-hg-doc__title::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: #EE6A5C;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .pru-hg-doc p { margin: 0 0 14px; font-size: 0.98rem; }
+  .pru-hg-doc strong { color: #204462; }
+  .pru-hg-doc ul { margin: 0 0 14px; padding-left: 22px; }
+  .pru-hg-doc li { margin: 0 0 6px; font-size: 0.98rem; }
+  .pru-hg-doc li ul { margin: 6px 0 4px; }
+
+  .pru-hg-banner {
+    background: #204462;
+    border-radius: 16px;
+    padding: 44px 32px;
+    text-align: center;
+    max-width: 980px;
+    margin: 40px auto 0;
+  }
+  .pru-hg-banner__title {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+    line-height: 1.05;
+    margin: 0;
+  }
+  .pru-hg-banner__text { color: #E6F0F7; max-width: 660px; margin: 12px auto 24px !important; }
+  .pru-hg-banner__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .pru-hg-btn {
+    display: inline-block;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.98rem;
+    border-radius: 999px;
+    padding: 12px 30px;
+    text-decoration: none !important;
+    transition: background .2s ease, color .2s ease;
+  }
+  .pru-hg-btn--primary { background: #EE6A5C; color: #FFFFFF !important; border: 2px solid #EE6A5C; }
+  .pru-hg-btn--primary:hover { background: #D8574A; border-color: #D8574A; }
+  .pru-hg-btn--outline { background: transparent; color: #FFFFFF !important; border: 2px solid #FFFFFF; }
+  .pru-hg-btn--outline:hover { background: #FFFFFF; color: #204462 !important; }
+  .pru-hg-btn:focus-visible { outline: 3px solid rgba(230, 240, 247, 0.6); outline-offset: 3px; }
+  .pru-hg-banner__contact {
+    margin: 22px 0 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 22px;
+    color: #FFFFFF;
+    font-size: 0.95rem;
+  }
+  .pru-hg .pru-hg-banner__contact a { color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+  @media (max-width: 899px) {
+    .pru-hg-cards { grid-template-columns: 1fr; gap: 16px; max-width: 560px; margin: 0 auto; }
+  }
+  @media (max-width: 749px) {
+    .pru-hg-wrap { padding: 0 16px; }
+    .pru-hg-hero { padding: 42px 0 32px; }
+    .pru-hg-body { padding: 28px 0 52px; }
+    .pru-hg-card { padding: 24px 18px; }
+    .pru-hg-doc { padding: 12px 18px 28px; margin-top: 22px; }
+    .pru-hg-doc__title { gap: 10px; margin: 28px 0 14px; }
+    .pru-hg-doc__title::before, .pru-hg-doc__title::after { width: 16px; }
+    .pru-hg-banner { padding: 34px 20px; margin-top: 28px; }
+    .pru-hg-btn { width: 100%; max-width: 320px; }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
-    "name": "Health Guarantee Page",
-    "settings": [
-        {
-            "type": "header",
-            "content": "Intro Section"
-        },
-        {
-            "type": "text",
-            "id": "main_heading",
-            "label": "Main Heading",
-            "default": "Health Guarantee"
-        },
-        {
-            "type": "text",
-            "id": "sub_heading",
-            "label": "Sub Heading",
-            "default": "Additional Information"
-        },
-        {
-            "type": "richtext",
-            "id": "intro_text",
-            "label": "Intro Text",
-            "default": "<p><b>All puppies sold in good faith...</b></p>"
-        },
-        {
-            "type": "header",
-            "content": "Responsibilities Section"
-        },
-        {
-            "type": "text",
-            "id": "responsibilities_heading",
-            "label": "Responsibilities Heading",
-            "default": "Buyer's Responsibilities:"
-        },
-        {
-            "type": "image_picker",
-            "id": "responsibilities_image",
-            "label": "Responsibilities Image"
-        },
-        {
-            "type": "text",
-            "id": "policy_heading",
-            "label": "Policy Heading",
-            "default": "Health Check Policy:"
-        },
-        {
-            "type": "richtext",
-            "id": "policy_text",
-            "label": "Policy Text"
-        },
-        {
-            "type": "image_picker",
-            "id": "badge_image",
-            "label": "Guarantee Badge Image"
-        },
-         {
-            "type": "header",
-            "content": "Additional Info Section (Middle)"
-        },
-        {
-            "type": "text",
-            "id": "additional_info_heading",
-            "label": "Heading",
-            "default": "Additional Information"
-        },
-        {
-            "type": "richtext",
-            "id": "additional_info_text",
-            "label": "Content"
-        },
-        {
-            "type": "header",
-            "content": "Health Guarantee Section (Bottom)"
-        },
-        {
-            "type": "text",
-            "id": "guarantee_heading",
-            "label": "Guarantee Heading",
-            "default": "Puppys R Us Health Guarantee"
-        },
-        {
-            "type": "richtext",
-            "id": "guarantee_text",
-            "label": "Guarantee Terms Text"
-        }
-    ],
-    "presets": [
-        {
-            "name": "Health Guarantee Page"
-        }
-    ]
+  "name": "Health Guarantee Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Health Guarantee Page"
+    }
+  ]
 }
 {% endschema %}
