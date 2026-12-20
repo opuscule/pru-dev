@@ -229,27 +229,132 @@
     {%- assign newest_shown = 0 -%}
     {%- assign newest_limit = 12 -%}
     {%- capture newest_cards_markup -%}
-      {%- for product in collections.all.products limit: 50 -%}
-        {%- if newest_shown >= newest_limit -%}{%- break -%}{%- endif -%}
-        {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
-        {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
-        {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.featured_image != blank -%}
-          {%- render 'puppy-card', product: product -%}
-          {%- assign newest_shown = newest_shown | plus: 1 -%}
-        {%- endif -%}
-      {%- endfor -%}
+      {%- comment -%}
+        Our Newest Additions: the most recently added available puppies (highest Puppy ID / custom.pruid),
+        mixed across breeds so the same breed is never shown back-to-back.
+        Paginate by 250 so every active puppy is considered, not just the first 50 alphabetically.
+      {%- endcomment -%}
+      {%- paginate collections.all.products by 250 -%}
+        {%- assign na_pool = collections.all.products -%}
 
-      {%- if newest_shown < newest_limit -%}
-        {%- for product in collections.all.products limit: 50 -%}
-          {%- if newest_shown >= newest_limit -%}{%- break -%}{%- endif -%}
+        {%- comment -%} Count eligible puppies that have a photo (photo puppies are shown first, as before). {%- endcomment -%}
+        {%- assign na_with_photo = 0 -%}
+        {%- for product in na_pool -%}
           {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
           {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
-          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.featured_image == blank -%}
-            {%- render 'puppy-card', product: product -%}
-            {%- assign newest_shown = newest_shown | plus: 1 -%}
+          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' and product.featured_image != blank -%}
+            {%- assign na_with_photo = na_with_photo | plus: 1 -%}
           {%- endif -%}
         {%- endfor -%}
-      {%- endif -%}
+
+        {%- comment -%} Build sortable keys: PHOTO_FLAG + zero-padded Puppy ID | index in pool | breed handle {%- endcomment -%}
+        {%- assign na_keys = '' -%}
+        {%- for product in na_pool -%}
+          {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
+          {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
+          {%- assign na_eligible = false -%}
+          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' -%}
+            {%- assign na_eligible = true -%}
+            {%- if na_with_photo >= newest_limit and product.featured_image == blank -%}
+              {%- assign na_eligible = false -%}
+            {%- endif -%}
+          {%- endif -%}
+          {%- if na_eligible -%}
+            {%- assign na_photo_flag = '0' -%}
+            {%- if product.featured_image != blank -%}{%- assign na_photo_flag = '1' -%}{%- endif -%}
+            {%- assign na_pruid = product.metafields.custom.pruid.value | default: product.metafields.custom.pruid -%}
+            {%- if na_pruid == blank -%}
+              {%- assign na_id_padded = '00000000' -%}
+            {%- else -%}
+              {%- assign na_id_padded = na_pruid | plus: 0 | append: '' -%}
+              {%- for na_pad_i in (1..8) -%}
+                {%- if na_id_padded.size >= 8 -%}{%- break -%}{%- endif -%}
+                {%- assign na_id_padded = na_id_padded | prepend: '0' -%}
+              {%- endfor -%}
+            {%- endif -%}
+            {%- assign na_idx = forloop.index0 | append: '' -%}
+            {%- for na_pad_i in (1..3) -%}
+              {%- if na_idx.size >= 3 -%}{%- break -%}{%- endif -%}
+              {%- assign na_idx = na_idx | prepend: '0' -%}
+            {%- endfor -%}
+            {%- assign na_breed = 'no-breed' -%}
+            {%- for na_c in product.collections -%}
+              {%- if na_c.handle != 'orderly-emails-recommended-products' and na_c.handle != 'all' and na_c.handle != 'frontpage' -%}
+                {%- assign na_breed = na_c.handle -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- assign na_keys = na_keys | append: na_photo_flag | append: na_id_padded | append: '|' | append: na_idx | append: '|' | append: na_breed | append: ',' -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- comment -%} Newest first. {%- endcomment -%}
+        {%- assign na_sorted = na_keys | split: ',' | sort | reverse -%}
+
+        {%- comment -%}
+          Breed-diverse round robin: pass 0 takes the newest puppy of each breed (newest-first),
+          pass 1 the 2nd newest of each breed, and so on, up to 12. A pick is skipped if it would
+          put the same breed next to the previous pick; skipped picks are retried at the end of the pass.
+        {%- endcomment -%}
+        {%- assign na_selected = ',' -%}
+        {%- assign na_last_breed = '' -%}
+        {%- for na_pass in (0..11) -%}
+          {%- if newest_shown >= newest_limit -%}{%- break -%}{%- endif -%}
+          {%- assign na_deferred = ',' -%}
+          {%- for na_entry in na_sorted -%}
+            {%- if newest_shown >= newest_limit -%}{%- break -%}{%- endif -%}
+            {%- assign na_parts = na_entry | split: '|' -%}
+            {%- assign na_e_idx = na_parts[1] -%}
+            {%- assign na_e_breed = na_parts[2] -%}
+            {%- assign na_pos = forloop.index0 -%}
+            {%- assign na_rank = 0 -%}
+            {%- for na_prev in na_sorted -%}
+              {%- if forloop.index0 >= na_pos -%}{%- break -%}{%- endif -%}
+              {%- assign na_prev_parts = na_prev | split: '|' -%}
+              {%- if na_prev_parts[2] == na_e_breed -%}{%- assign na_rank = na_rank | plus: 1 -%}{%- endif -%}
+            {%- endfor -%}
+            {%- if na_rank == na_pass -%}
+              {%- if na_e_breed == na_last_breed and newest_shown > 0 -%}
+                {%- assign na_deferred = na_deferred | append: na_e_idx | append: ',' -%}
+              {%- else -%}
+                {%- assign na_selected = na_selected | append: na_e_idx | append: ',' -%}
+                {%- assign na_last_breed = na_e_breed -%}
+                {%- assign newest_shown = newest_shown | plus: 1 -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- assign na_deferred_list = na_deferred | split: ',' -%}
+          {%- for na_d_idx in na_deferred_list -%}
+            {%- if newest_shown >= newest_limit -%}{%- break -%}{%- endif -%}
+            {%- if na_d_idx != blank -%}
+              {%- assign na_d_num = na_d_idx | plus: 0 -%}
+              {%- assign na_d_product = na_pool[na_d_num] -%}
+              {%- assign na_d_breed = 'no-breed' -%}
+              {%- for na_c in na_d_product.collections -%}
+                {%- if na_c.handle != 'orderly-emails-recommended-products' and na_c.handle != 'all' and na_c.handle != 'frontpage' -%}
+                  {%- assign na_d_breed = na_c.handle -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- unless na_d_breed == na_last_breed -%}
+                {%- assign na_selected = na_selected | append: na_d_idx | append: ',' -%}
+                {%- assign na_last_breed = na_d_breed -%}
+                {%- assign newest_shown = newest_shown | plus: 1 -%}
+              {%- endunless -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+
+        {%- comment -%} Render the selected puppies in order, by index in the paginated pool (no all_products lookup). {%- endcomment -%}
+        {%- assign na_selected_list = na_selected | split: ',' -%}
+        {%- for na_s_idx in na_selected_list -%}
+          {%- if na_s_idx != blank -%}
+            {%- assign na_s_num = na_s_idx | plus: 0 -%}
+            {%- assign product = na_pool[na_s_num] -%}
+            {%- render 'puppy-card', product: product -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endpaginate -%}
     {%- endcapture -%}
 
     {%- if newest_shown > 0 -%}
