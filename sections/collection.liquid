@@ -44,16 +44,11 @@
             <div class="max-w-[var(--width-container-content)] mx-auto">
                 <div class="w-full">
                     {% if collection.title == 'all' or collection.title == 'Products' %}
-                        <h1 class="text-center tracking-tight font-bold mb-6 collections pru-all-puppies-title">Meet Our Available Puppies</h1>
+                        <h1 class="pru-coll-heading text-center tracking-tight font-bold mb-6 collections pru-all-puppies-title">Meet Our Available Puppies</h1>
                     {% else %}
-                        <h1 class="text-center tracking-tight font-bold mb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl cooletall">{{ collection.title }} Puppies for sale</h1>
+                        <h1 class="pru-coll-heading text-center tracking-tight font-bold mb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl cooletall">{{ collection.title }} Puppies for sale</h1>
                     {% endif %}
 
-                    {% if collection.description != blank %}
-                        <div class="collection-description mb-8 text-center lg:max-w-[75%] mx-auto px-6">
-                            {{ collection.description }}
-                        </div>
-                    {% endif %}
 
                     <!-- PuppySpot-style filter & sort row: Breed, Sort, Female, Male, Ready to go home -->
                     <div class="pru-fbar-wrap">
@@ -186,6 +181,20 @@
                         </div>
                     {% endif %}
                 {% endpaginate %}
+                {% if collection.description != blank %}
+                    {%- assign pru_seo_heading = 'About ' | append: collection.title -%}
+                    {%- if collection.handle == 'all' or collection.title == 'Products' or collection.title == 'All' or collection.title == 'all' or collection.title == 'Home Page' -%}
+                        {%- assign pru_seo_heading = 'About Our Puppies' -%}
+                    {%- endif -%}
+                    <div class="pru-coll-seo-wrap">
+                        <div class="pru-coll-seo">
+                            <h2 class="pru-coll-seo__title">{{ pru_seo_heading }}</h2>
+                            <div class="pru-coll-seo__body rte">
+                                {{ collection.description }}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
             </div>
         </div>
     </section>
@@ -240,6 +249,146 @@
         }
     }
 
+
+    /* SB-42: compact centered collection heading (description moved below the puppy grid) */
+    .collection-section h1.pru-coll-heading {
+        font-family: "Amatic SC", "Bradley Hand", cursive;
+        font-weight: 700;
+        color: #204462;
+        text-align: center;
+        line-height: 1.05;
+        margin: 0 auto 0.35rem;
+        padding: 0 16px;
+        letter-spacing: 0.04em;
+    }
+    .collection-section h1.pru-coll-heading::after {
+        content: "";
+        display: block;
+        width: 56px;
+        height: 3px;
+        margin: 10px auto 0;
+        border-radius: 2px;
+        background-color: #EE6A5C;
+    }
+    .collection-section .pru-fbar-wrap {
+        margin-top: 0.9rem;
+    }
+
+    /* SB-42: SEO description card below the puppy grid + pagination */
+    .pru-coll-seo-wrap {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 8px 16px 24px;
+        margin: 2.5rem auto 0;
+        overflow-x: clip;
+    }
+    .pru-coll-seo {
+        width: 100%;
+        max-width: 960px;
+        box-sizing: border-box;
+        margin: 0 auto;
+        background: #FFFFFF;
+        border: 1px solid #E2DAC8;
+        border-radius: 16px;
+        padding: 28px 20px;
+        box-shadow: 0 2px 10px rgba(32, 68, 98, 0.05);
+        overflow-wrap: break-word;
+    }
+    .pru-coll-seo__title {
+        font-family: "Amatic SC", "Bradley Hand", cursive;
+        font-weight: 700;
+        color: #204462;
+        text-align: center;
+        font-size: 2.2rem;
+        line-height: 1.1;
+        margin: 0 0 16px;
+        letter-spacing: 0.04em;
+    }
+    .pru-coll-seo__body,
+    .pru-coll-seo__body p,
+    .pru-coll-seo__body li {
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #4B5563;
+        font-size: 15px;
+        line-height: 1.65;
+        text-align: left;
+    }
+    .pru-coll-seo__body p {
+        margin: 0 0 16px;
+    }
+    .pru-coll-seo__body > :last-child,
+    .pru-coll-seo__body p:last-child {
+        margin-bottom: 0;
+    }
+    .pru-coll-seo__body h2,
+    .pru-coll-seo__body h3,
+    .pru-coll-seo__body h4 {
+        color: #204462;
+        text-align: left;
+        margin: 20px 0 8px;
+    }
+    .pru-coll-seo__body img,
+    .pru-coll-seo__body iframe,
+    .pru-coll-seo__body table {
+        max-width: 100%;
+        height: auto;
+    }
+    .pru-coll-seo__body a {
+        color: #204462;
+        text-decoration: underline;
+    }
+    @media (min-width: 768px) {
+        .pru-coll-seo-wrap {
+            padding: 8px 24px 32px;
+            margin-top: 3.5rem;
+        }
+        .pru-coll-seo {
+            padding: 40px 48px;
+        }
+        .pru-coll-seo__title {
+            font-size: 2.8rem;
+        }
+        .pru-coll-seo__body,
+        .pru-coll-seo__body p,
+        .pru-coll-seo__body li {
+            font-size: 16px;
+        }
+    }
+
+    /* SB-42: mobile alignment fix.
+       .collection-section had padding-left: 4vw with no right padding, which pushed the
+       rounded panel (and the old description box) to the right and clipped it on phones. */
+    .collection-section,
+    .collection-section > .rounded-top-left,
+    .collection-section .max-w-\[var\(--width-container-content\)\] {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+    @media (max-width: 767px) {
+        .collection-section {
+            padding-left: 0;
+            padding-right: 0;
+            padding-top: 1.25rem;
+        }
+        .collection-section > .rounded-top-left {
+            width: 100%;
+            margin-left: 0;
+            margin-right: 0;
+            padding-top: 1.75rem;
+            padding-bottom: 2rem;
+        }
+        .collection-section h1.pru-coll-heading {
+            margin-bottom: 0.15rem;
+        }
+        .collection-section h1.pru-coll-heading.mb-6 {
+            margin-bottom: 0.15rem;
+        }
+        .collection-section .pru-fbar-wrap {
+            margin-top: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+    }
 {% endstylesheet %}
 
 {% javascript %}
@@ -616,3 +765,4 @@
     "settings": []
 }
 {% endschema %}
+
