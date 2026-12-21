@@ -1,233 +1,218 @@
 {% comment %}
-    Share Your Puppies R Us Experience Page
-    Custom page for customers to share their experiences with their puppies
+    Share Your Puppys R Us Experience Page
+    Restyled to the Puppys R Us brand system (matches Contact / Happy Families).
+    The Zoho form (action, method, hidden inputs, field names, field attributes, required flags) is unchanged.
+    All styles are scoped to .pru-se-* inside this section.
 {% endcomment %}
 
-<section class="share-experience-page pt-16 bg-[var(--color-bg-extralight)] pb-[200px] mb-[-200px]">
-    <div class="max-w-[var(--width-container-content)] mx-auto px-4">
-        <div class="flex flex-col md:items-center mb-16">
-            <h1 class="text-left md:text-center tracking-tight font-bold mb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl">Share your Puppys R Us Experience!</h1>
+<div class="pru-se">
 
-            <div class="space-y-4 text-left md:text-center text-[var(--color-body-copy)] max-w-3xl">
-                <p class="mb-6">Since 2013, Puppys R Us has helped unite loving families with exceptional puppies across the country. From our dedicated breeders to our caring support team and trusted delivery partners, every step of the journey is centered around health, happiness, and peace of mind.</p>
-                <p>We would love to hear about your experience with Puppys R Us. Your story helps future families feel confident as they begin their own puppy journey.</p>
-            </div>
-        </div>
-        
-        {%- comment -%} Form Section - Two Column Layout {%- endcomment -%}
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-            {%- comment -%} Left Column: Birthday Puppy Image {%- endcomment -%}
-            <div class="order-2 lg:order-1 relative">
-                <div class="absolute -left-2 -bottom-2 w-full h-full rounded-3xl bg-primary"></div>
-                <div class="relative group">
-                    <img
-                        src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/birthday-pup.jpg?v=1763389024"
-                        width="778"
-                        height="1123"
-                        alt="Birthday Puppy"
-                        class="w-full h-auto rounded-3xl"
-                        loading="lazy"
-                        decoding="async"
-                    >
-
-                </div>
-            </div>
-
-            {%- comment -%} Right Column: Zoho Form {%- endcomment -%}
-            <div class="order-1 lg:order-2">
-                <div class="">
-                    <div class="mb-8">
-                        <h2 class="font-titles text-[var(--color-body-copy)] text-3xl lg:text-4xl font-bold tracking-tight mb-3">Share Your Story</h2>
-                        <p class="text-[var(--color-body-copy)] leading-relaxed">Tell us about your wonderful experience and help other families discover the joy of a Puppies R Us puppy.</p>
-                    </div>
-
-                    <form
-                        action="https://forms.zohopublic.com/zohodocs3024/form/ShareYourPuppysRUsExperience/formperma/ZQB-Zz4CveLj2nqpvYz322JfawE_0cJeAxzyaVTPBEw/htmlRecords/submit"
-                        name="form"
-                        id="share-testimonial-form"
-                        method="POST"
-                        accept-charset="UTF-8"
-                        enctype="multipart/form-data"
-                        class="space-y-6"
-                    >
-                        <input type="hidden" name="zf_referrer_name" value="">
-                        <input type="hidden" name="zf_redirect_url" value="">
-                        <input type="hidden" name="zc_gad" value="">
-
-                        {%- comment -%} Title Field {%- endcomment -%}
-                        <div class="space-y-2">
-                            <label class="block text-sm font-semibold text-[var(--color-body-copy)]">
-                                Title
-                                <span class="text-red-500 ml-1">*</span>
-                            </label>
-                            <input
-                                type="text"
-                                name="SingleLine"
-                                value=""
-                                fieldType="1"
-                                maxlength="255"
-                                placeholder="e.g., Best Decision Ever!"
-                                required
-                                class="w-full px-4 py-3 focus:border-[var(--color-primary)] focus:ring-0 transition-colors duration-200 placeholder-gray-400"
-                                style="border: 1px solid #dee2e6; border-radius: 0;"
-                            >
-                            <p class="text-xs text-[var(--color-body-copy)] mt-1">Please give your testimonial a catchy title.</p>
-                        </div>
-
-                        {%- comment -%} Name Field {%- endcomment -%}
-                        <div class="space-y-2">
-                            <label class="block text-sm font-semibold text-[var(--color-body-copy)]">
-                                Name
-                                <span class="text-red-500 ml-1">*</span>
-                            </label>
-                            <input
-                                type="text"
-                                name="SingleLine1"
-                                value=""
-                                fieldType="1"
-                                maxlength="255"
-                                placeholder="e.g., Samantha or The Jones Family"
-                                required
-                                class="w-full px-4 py-3 focus:border-[var(--color-primary)] focus:ring-0 transition-colors duration-200 placeholder-gray-400"
-                                style="border: 1px solid #dee2e6; border-radius: 0;"
-                            >
-                            <p class="text-xs text-[var(--color-body-copy)] mt-1">Please give the name to be displayed. Examples: "Samantha" or "Dave & Charlotte" or "The Jones Family".</p>
-                        </div>
-
-                        {%- comment -%} Email Field {%- endcomment -%}
-                        <div class="space-y-2">
-                            <label class="block text-sm font-semibold text-[var(--color-body-copy)]">
-                                Email Address
-                                <span class="text-red-500 ml-1">*</span>
-                            </label>
-                            <input
-                                type="email"
-                                maxlength="255"
-                                name="Email"
-                                value=""
-                                fieldType="9"
-                                placeholder="your@email.com"
-                                required
-                                class="w-full px-4 py-3 focus:border-[var(--color-primary)] focus:ring-0 transition-colors duration-200 placeholder-gray-400"
-                                style="border: 1px solid #dee2e6; border-radius: 0;"
-                            >
-                            <p class="text-xs text-green-600 mt-1 flex items-center">
-                                <svg class="w-3 h-3 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                </svg>
-                                This information will&nbsp;<strong>not</strong>&nbsp;be publicly displayed.
-                            </p>
-                        </div>
-
-                        {%- comment -%} Puppy Info Fields {%- endcomment -%}
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="space-y-2">
-                                <label class="block text-sm font-semibold text-[var(--color-body-copy)]">
-                                    Name of Puppy
-                                    <span class="text-red-500 ml-1">*</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    name="SingleLine2"
-                                    value=""
-                                    fieldType="1"
-                                    maxlength="255"
-                                    placeholder="e.g., Buddy"
-                                    required
-                                    class="w-full px-4 py-3 focus:border-[var(--color-primary)] focus:ring-0 transition-colors duration-200 placeholder-gray-400"
-                                    style="border: 1px solid #dee2e6; border-radius: 0;"
-                                >
-                            </div>
-
-                            <div class="space-y-2">
-                                <label class="block text-sm font-semibold text-[var(--color-body-copy)]">Breed of Puppy</label>
-                                <input
-                                    type="text"
-                                    name="SingleLine3"
-                                    value=""
-                                    fieldType="1"
-                                    maxlength="255"
-                                    placeholder="e.g., Golden Retriever"
-                                    class="w-full px-4 py-3 focus:border-[var(--color-primary)] focus:ring-0 transition-colors duration-200 placeholder-gray-400"
-                                    style="border: 1px solid #dee2e6; border-radius: 0;"
-                                >
-                            </div>
-                        </div>
-
-                        {%- comment -%} Testimonial Textarea {%- endcomment -%}
-                        <div class="space-y-2">
-                            <label class="block text-sm font-semibold text-[var(--color-body-copy)]">
-                                Your Testimonial
-                                <span class="text-red-500 ml-1">*</span>
-                            </label>
-                            <textarea
-                                name="MultiLine"
-                                maxlength="65535"
-                                placeholder="Tell us about your experience with Puppies R Us. How has your new family member brought joy to your home? What made the process special?"
-                                rows="6"
-                                required
-                                class="w-full px-4 py-3 focus:border-[var(--color-primary)] focus:ring-0 transition-colors duration-200 placeholder-gray-400 resize-y"
-                                style="border: 1px solid #dee2e6; border-radius: 0;"
-                            ></textarea>
-                        </div>
-
-                        {%- comment -%} Image Upload Field {%- endcomment -%}
-                        <div class="space-y-2">
-                            <label class="block text-sm font-semibold text-[var(--color-body-copy)]">Image Upload</label>
-                            <div class="relative">
-                                <input
-                                    type="file"
-                                    accept="image/*"
-                                    name="ImageUpload"
-                                    checktype="c1"
-                                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                                    id="testimonial-image-upload"
-                                >
-                                <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-[var(--color-primary)] hover:bg-gray-50 transition-all duration-200">
-                                    <div class="space-y-3">
-                                        <svg class="w-12 h-12 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                                        </svg>
-                                        <div>
-                                            <p class="text-sm font-medium text-gray-700">Click to upload an image</p>
-                                            <p class="text-xs text-gray-500 mt-1">PNG, JPG, GIF up to 10MB</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-xs text-[var(--color-body-copy)]">
-                                <span class="inline-flex items-center">
-                                    <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
-                                    </svg>
-                                    You can select and upload 1 image along with your testimonial. Depending on the website's settings, this image may be cropped or resized.
-                                </span>
-                            </p>
-                        </div>
-
-                        {%- comment -%} Disclosure Agreement {%- endcomment -%}
-                        <div class="bg-white border-2 border-gray-200 rounded-xl p-6">
-                            <p class="text-sm text-[var(--color-body-copy)] leading-relaxed">
-                                <span class="font-semibold text-gray-900">Agreement:</span>
-                                By submitting this form, I certify that the information provided is accurate, truthful, and current. I agree to Puppys R Us displaying this information on their website and/or any social media platforms for the purpose of communication and promotion related to the services provided. I understand that the information submitted may be subject to review and verification.
-                            </p>
-                        </div>
-
-                        {%- comment -%} Submit Button {%- endcomment -%}
-                        <div class="pt-4">
-                            <button
-                                type="submit"
-                                class="w-full bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 text-white font-bold py-4 px-8 rounded-full transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[var(--color-primary)]/30"
-                            >
-                                Submit
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+  {%- comment -%} 1. Soft Cream hero {%- endcomment -%}
+  <section class="pru-se-hero">
+    <div class="pru-se-wrap">
+      <h1 class="pru-se-h1">Share Your Puppys R Us Experience</h1>
+      <p class="pru-se-hero__text">We would love to hear about your experience with Puppys R Us and see a photo of your puppy.</p>
     </div>
-</section>
+  </section>
+
+  {%- comment -%} 2. Form + photo {%- endcomment -%}
+  <section class="pru-se-main">
+    <div class="pru-se-wrap pru-se-grid">
+
+      {%- comment -%} Photo (left on desktop, below the form on mobile) {%- endcomment -%}
+      <aside class="pru-se-side">
+        <figure class="pru-se-photo-card">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/birthday-pup.jpg?v=1763389024"
+            width="778"
+            height="1123"
+            alt="Birthday Puppy"
+            class="pru-se-photo"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+        <a href="/pages/happy-families" class="pru-se-back">&larr; View Happy Families</a>
+      </aside>
+
+      {%- comment -%} Zoho Form {%- endcomment -%}
+      <div class="pru-se-card pru-se-form-card">
+        <div class="pru-se-form-head">
+          <h2 class="pru-se-h2">Share Your Story</h2>
+          <p class="pru-se-form-intro">Tell us about your wonderful experience and help other families discover the joy of a Puppys R Us puppy.</p>
+        </div>
+
+        <form
+          action="https://forms.zohopublic.com/zohodocs3024/form/ShareYourPuppysRUsExperience/formperma/ZQB-Zz4CveLj2nqpvYz322JfawE_0cJeAxzyaVTPBEw/htmlRecords/submit"
+          name="form"
+          id="share-testimonial-form"
+          method="POST"
+          accept-charset="UTF-8"
+          enctype="multipart/form-data"
+          class="pru-se-form"
+        >
+          <input type="hidden" name="zf_referrer_name" value="">
+          <input type="hidden" name="zf_redirect_url" value="">
+          <input type="hidden" name="zc_gad" value="">
+
+          {%- comment -%} Title Field {%- endcomment -%}
+          <div class="pru-se-field">
+            <label for="pru-se-title" class="pru-se-label">
+              Title <span class="pru-se-req">*</span>
+            </label>
+            <input
+              type="text"
+              id="pru-se-title"
+              name="SingleLine"
+              value=""
+              fieldType="1"
+              maxlength="255"
+              placeholder="e.g., Best Decision Ever!"
+              required
+              class="pru-se-input"
+            >
+            <p class="pru-se-hint">Please give your testimonial a catchy title.</p>
+          </div>
+
+          {%- comment -%} Name Field {%- endcomment -%}
+          <div class="pru-se-field">
+            <label for="pru-se-name" class="pru-se-label">
+              Name <span class="pru-se-req">*</span>
+            </label>
+            <input
+              type="text"
+              id="pru-se-name"
+              name="SingleLine1"
+              value=""
+              fieldType="1"
+              maxlength="255"
+              placeholder="e.g., Samantha or The Jones Family"
+              required
+              class="pru-se-input"
+            >
+            <p class="pru-se-hint">Please give the name to be displayed. Examples: "Samantha" or "Dave &amp; Charlotte" or "The Jones Family".</p>
+          </div>
+
+          {%- comment -%} Email Field {%- endcomment -%}
+          <div class="pru-se-field">
+            <label for="pru-se-email" class="pru-se-label">
+              Email Address <span class="pru-se-req">*</span>
+            </label>
+            <input
+              type="email"
+              id="pru-se-email"
+              maxlength="255"
+              name="Email"
+              value=""
+              fieldType="9"
+              placeholder="your@email.com"
+              required
+              class="pru-se-input"
+            >
+            <p class="pru-se-hint pru-se-hint--private">
+              <svg class="pru-se-hint__icon" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              This information will&nbsp;<strong>not</strong>&nbsp;be publicly displayed.
+            </p>
+          </div>
+
+          {%- comment -%} Puppy Info Fields {%- endcomment -%}
+          <div class="pru-se-row">
+            <div class="pru-se-field">
+              <label for="pru-se-puppy" class="pru-se-label">
+                Name of Puppy <span class="pru-se-req">*</span>
+              </label>
+              <input
+                type="text"
+                id="pru-se-puppy"
+                name="SingleLine2"
+                value=""
+                fieldType="1"
+                maxlength="255"
+                placeholder="e.g., Buddy"
+                required
+                class="pru-se-input"
+              >
+            </div>
+
+            <div class="pru-se-field">
+              <label for="pru-se-breed" class="pru-se-label">Breed of Puppy</label>
+              <input
+                type="text"
+                id="pru-se-breed"
+                name="SingleLine3"
+                value=""
+                fieldType="1"
+                maxlength="255"
+                placeholder="e.g., Golden Retriever"
+                class="pru-se-input"
+              >
+            </div>
+          </div>
+
+          {%- comment -%} Testimonial Textarea {%- endcomment -%}
+          <div class="pru-se-field">
+            <label for="pru-se-testimonial" class="pru-se-label">
+              Your Testimonial <span class="pru-se-req">*</span>
+            </label>
+            <textarea
+              id="pru-se-testimonial"
+              name="MultiLine"
+              maxlength="65535"
+              placeholder="Tell us about your experience with Puppys R Us. How has your new family member brought joy to your home? What made the process special?"
+              rows="6"
+              required
+              class="pru-se-input pru-se-textarea"
+            ></textarea>
+          </div>
+
+          {%- comment -%} Image Upload Field {%- endcomment -%}
+          <div class="pru-se-field">
+            <label for="testimonial-image-upload" class="pru-se-label">Image Upload</label>
+            <div class="pru-se-upload">
+              <input
+                type="file"
+                accept="image/*"
+                name="ImageUpload"
+                checktype="c1"
+                class="pru-se-upload__input"
+                id="testimonial-image-upload"
+              >
+              <div class="pru-se-dropzone">
+                <div class="pru-se-dropzone__inner">
+                  <svg class="pru-se-dropzone__icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                  </svg>
+                  <div>
+                    <p class="pru-se-dropzone__title">Click to upload an image</p>
+                    <p class="pru-se-dropzone__note">PNG, JPG, GIF up to 10MB</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="pru-se-hint">You can select and upload 1 image along with your testimonial. Depending on the website's settings, this image may be cropped or resized.</p>
+          </div>
+
+          {%- comment -%} Disclosure Agreement {%- endcomment -%}
+          <div class="pru-se-agreement">
+            <p class="pru-se-agreement__text">
+              <span class="pru-se-agreement__label">Agreement:</span>
+              By submitting this form, I certify that the information provided is accurate, truthful, and current. I agree to Puppys R Us displaying this information on their website and/or any social media platforms for the purpose of communication and promotion related to the services provided. I understand that the information submitted may be subject to review and verification.
+            </p>
+          </div>
+
+          {%- comment -%} Submit Button {%- endcomment -%}
+          <div class="pru-se-submit-wrap">
+            <button type="submit" class="pru-se-submit">Submit</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+</div>
 
 {% javascript %}
     document.addEventListener('DOMContentLoaded', function () {
@@ -237,21 +222,13 @@
         if (form) {
             form.addEventListener('submit', function (e) {
                 e.preventDefault(); // Prevent default form submission
-                
+
                 const submitBtn = form.querySelector('button[type="submit"]');
                 const formData = new FormData(form);
-                
+
                 // Show loading state
                 if (submitBtn) {
-                    submitBtn.innerHTML = `
-            <span class="flex items-center justify-center space-x-2">
-              <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-              <span>Submitting...</span>
-            </span>
-          `;
+                    submitBtn.innerHTML = '<span class="pru-se-loading"><svg class="pru-se-spinner" aria-hidden="true" fill="none" viewBox="0 0 24 24"><circle class="pru-se-spinner__track" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="pru-se-spinner__head" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Submitting...</span></span>';
                     submitBtn.disabled = true;
                 }
 
@@ -264,21 +241,15 @@
                 .then(() => {
                     // Hide form and show success message
                     form.style.display = 'none';
-                    
+
                     // Create and show success message
                     const successMessage = document.createElement('div');
-                    successMessage.className = 'bg-green-20 border-2 border-green-200 rounded-xl p-8 text-center';
-                    successMessage.innerHTML = `
-                        <svg class="w-16 h-16 mx-auto text-green-500 mb-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                        </svg>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Thank You!</h3>
-                        <p class="text-[var(--color-body-copy)] mb-4">Your testimonial has been submitted successfully. We appreciate you sharing your Puppys R Us experience!</p>
-                        <p class="text-sm text-gray-600">Our team will review your submission and it may appear on our website soon.</p>
-                    `;
-                    
+                    successMessage.className = 'pru-se-success';
+                    successMessage.setAttribute('role', 'status');
+                    successMessage.innerHTML = '<span class="pru-se-success__icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg></span><h3 class="pru-se-success__title">Thank You!</h3><p class="pru-se-success__text">Your testimonial has been submitted successfully. We appreciate you sharing your Puppys R Us experience!</p><p class="pru-se-success__note">Our team will review your submission and it may appear on our website soon.</p><a href="/pages/happy-families" class="pru-se-success__link">View Happy Families</a>';
+
                     form.parentNode.insertBefore(successMessage, form);
-                    
+
                     // Scroll to success message
                     successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 })
@@ -286,7 +257,7 @@
                     console.error('Error:', error);
                     // Show error message
                     alert('There was an error submitting your testimonial. Please try again.');
-                    
+
                     // Reset button
                     if (submitBtn) {
                         submitBtn.innerHTML = 'Submit';
@@ -302,6 +273,7 @@
             fileInput.addEventListener('change', function (e) {
                 const file = e.target.files[0];
                 const uploadArea = fileInput.nextElementSibling;
+                if (!uploadArea) return;
 
                 if (file) {
                     // Validate file size (10MB limit)
@@ -311,40 +283,266 @@
                         return;
                     }
 
-                    // Update upload area to show selected file
-                    uploadArea.innerHTML = `
-            <div class="space-y-3">
-              <svg class="w-12 h-12 mx-auto text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-              </svg>
-              <div>
-                <p class="text-sm font-medium text-gray-700">${file.name}</p>
-                <p class="text-xs text-gray-500 mt-1">Click to change image</p>
-              </div>
-            </div>
-          `;
-                    uploadArea.classList.remove('border-gray-300');
-                    uploadArea.classList.add('border-green-300', 'bg-green-50');
+                    // Update upload area to show selected file (filename set as text, never as HTML)
+                    uploadArea.innerHTML = '';
+                    const inner = document.createElement('div');
+                    inner.className = 'pru-se-dropzone__inner';
+                    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    icon.setAttribute('class', 'pru-se-dropzone__icon pru-se-dropzone__icon--done');
+                    icon.setAttribute('aria-hidden', 'true');
+                    icon.setAttribute('fill', 'currentColor');
+                    icon.setAttribute('viewBox', '0 0 20 20');
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('fill-rule', 'evenodd');
+                    path.setAttribute('clip-rule', 'evenodd');
+                    path.setAttribute('d', 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z');
+                    icon.appendChild(path);
+                    const textWrap = document.createElement('div');
+                    const nameEl = document.createElement('p');
+                    nameEl.className = 'pru-se-dropzone__title';
+                    nameEl.textContent = file.name;
+                    const noteEl = document.createElement('p');
+                    noteEl.className = 'pru-se-dropzone__note';
+                    noteEl.textContent = 'Click to change image';
+                    textWrap.appendChild(nameEl);
+                    textWrap.appendChild(noteEl);
+                    inner.appendChild(icon);
+                    inner.appendChild(textWrap);
+                    uploadArea.appendChild(inner);
+                    uploadArea.classList.add('is-selected');
                 } else {
                     // Reset to original state
-                    uploadArea.innerHTML = `
-            <div class="space-y-3">
-              <svg class="w-12 h-12 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-              </svg>
-              <div>
-                <p class="text-sm font-medium text-gray-700">Click to upload an image</p>
-                <p class="text-xs text-gray-500 mt-1">PNG, JPG, GIF up to 10MB</p>
-              </div>
-            </div>
-          `;
-                    uploadArea.classList.remove('border-green-300', 'bg-green-50');
-                    uploadArea.classList.add('border-gray-300');
+                    uploadArea.innerHTML = '<div class="pru-se-dropzone__inner"><svg class="pru-se-dropzone__icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg><div><p class="pru-se-dropzone__title">Click to upload an image</p><p class="pru-se-dropzone__note">PNG, JPG, GIF up to 10MB</p></div></div>';
+                    uploadArea.classList.remove('is-selected');
                 }
             });
         }
     });
 {% endjavascript %}
+
+{% stylesheet %}
+  .pru-se {
+    background: #EAE3D2;
+    color: #4B5563;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  .pru-se *, .pru-se *::before, .pru-se *::after { box-sizing: border-box; }
+  .pru-se-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .pru-se-hero { background: #F3EFE4; padding: 40px 0 36px; text-align: center; border-bottom: 1px solid #E2DAC8; }
+  .pru-se-h1 {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #204462;
+    font-size: clamp(3rem, 6vw, 4.75rem);
+    line-height: 1.05;
+    margin: 0 0 10px;
+  }
+  .pru-se-hero__text { max-width: 640px; margin: 0 auto !important; color: #4B5563; font-size: 1.02rem; }
+
+  /* Layout */
+  .pru-se-main { padding: 40px 0 72px; }
+  .pru-se-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+  .pru-se-form-card { order: 1; }
+  .pru-se-side { order: 2; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  @media (min-width: 900px) {
+    .pru-se-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; }
+    .pru-se-side { order: 1; position: sticky; top: 24px; }
+    .pru-se-form-card { order: 2; }
+  }
+
+  /* Photo card */
+  .pru-se-photo-card {
+    margin: 0;
+    width: 100%;
+    max-width: 460px;
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 8px 22px rgba(120, 96, 60, 0.12);
+  }
+  .pru-se-photo { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .pru-se-back {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #2B5F88 !important;
+    text-decoration: none !important;
+    padding: 6px 4px;
+  }
+  .pru-se-back:hover { text-decoration: underline !important; color: #204462 !important; }
+  .pru-se-back:focus-visible { outline: 3px solid #2B5F88; outline-offset: 3px; border-radius: 6px; }
+
+  /* Form card */
+  .pru-se-card {
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(120, 96, 60, 0.10);
+  }
+  .pru-se-form-card { padding: 32px; }
+  .pru-se-form-head { margin-bottom: 22px; }
+  .pru-se-h2 {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #204462;
+    font-size: clamp(2.4rem, 4vw, 3rem);
+    line-height: 1.05;
+    margin: 0 0 6px;
+  }
+  .pru-se-form-intro { margin: 0; color: #4B5563; font-size: 0.98rem; }
+
+  .pru-se-form { display: flex; flex-direction: column; gap: 18px; }
+  .pru-se-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  @media (min-width: 560px) {
+    .pru-se-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .pru-se-label { display: block; font-weight: 700; font-size: 0.92rem; color: #204462; margin-bottom: 6px; }
+  .pru-se-req { color: #EE6A5C; margin-left: 2px; }
+  .pru-se-input {
+    display: block;
+    width: 100%;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #1F2937;
+    background: #FFFFFF;
+    border: 1px solid #D6CEBC;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 0;
+    box-shadow: none;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .pru-se-input::placeholder { color: #94A3B8; opacity: 1; }
+  .pru-se-input:focus { border-color: #2B5F88; box-shadow: 0 0 0 3px rgba(43, 95, 136, 0.2); }
+  .pru-se-textarea { resize: vertical; min-height: 150px; }
+  .pru-se-hint { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.5; color: #6B7280; }
+  .pru-se-hint--private { display: flex; align-items: center; color: #2F7A4F; }
+  .pru-se-hint--private strong { font-weight: 700; }
+  .pru-se-hint__icon { width: 13px; height: 13px; margin-right: 5px; flex-shrink: 0; }
+
+  /* Upload dropzone */
+  .pru-se-upload { position: relative; }
+  .pru-se-upload__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+    margin: 0;
+  }
+  .pru-se-dropzone {
+    background: #E6F0F7;
+    border: 2px dashed #9DBBD3;
+    border-radius: 12px;
+    padding: 28px 18px;
+    text-align: center;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .pru-se-upload:hover .pru-se-dropzone { border-color: #2B5F88; }
+  .pru-se-upload__input:focus-visible + .pru-se-dropzone { border-color: #2B5F88; box-shadow: 0 0 0 3px rgba(43, 95, 136, 0.2); }
+  .pru-se-dropzone.is-selected { border-color: #2B5F88; background: #F3EFE4; border-style: solid; }
+  .pru-se-dropzone__inner { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .pru-se-dropzone__icon { width: 40px; height: 40px; color: #2B5F88; }
+  .pru-se-dropzone__icon--done { color: #2F7A4F; }
+  .pru-se-dropzone__title { margin: 0; font-size: 0.95rem; font-weight: 700; color: #204462; word-break: break-word; }
+  .pru-se-dropzone__note { margin: 2px 0 0; font-size: 0.8rem; color: #6B7280; }
+
+  /* Agreement */
+  .pru-se-agreement { background: #F3EFE4; border: 1px solid #E2DAC8; border-radius: 12px; padding: 16px 18px; }
+  .pru-se-agreement__text { margin: 0; font-size: 0.86rem; line-height: 1.6; color: #4B5563; }
+  .pru-se-agreement__label { font-weight: 700; color: #204462; }
+
+  /* Submit */
+  .pru-se-submit-wrap { padding-top: 4px; }
+  .pru-se-submit {
+    display: block;
+    width: 100%;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #FFFFFF;
+    background: #EE6A5C;
+    border: 2px solid #EE6A5C;
+    border-radius: 999px;
+    padding: 15px 28px;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .pru-se-submit:hover { background: #E2574A; border-color: #E2574A; }
+  .pru-se-submit:focus-visible { outline: 3px solid rgba(43, 95, 136, 0.5); outline-offset: 3px; }
+  .pru-se-submit:disabled { opacity: 0.8; cursor: progress; }
+  .pru-se-loading { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .pru-se-spinner { width: 20px; height: 20px; animation: pru-se-spin 0.9s linear infinite; }
+  .pru-se-spinner__track { opacity: 0.25; }
+  .pru-se-spinner__head { opacity: 0.85; }
+  @keyframes pru-se-spin { to { transform: rotate(360deg); } }
+
+  /* Thank you */
+  .pru-se-success {
+    background: #F3EFE4;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .pru-se-success__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #E6F0F7;
+    color: #2B5F88;
+    margin-bottom: 14px;
+  }
+  .pru-se-success__icon svg { width: 32px; height: 32px; }
+  .pru-se-success__title {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #204462;
+    font-size: 3rem;
+    line-height: 1.05;
+    margin: 0 0 8px;
+  }
+  .pru-se-success__text { margin: 0 0 8px; color: #1F2937; }
+  .pru-se-success__note { margin: 0 0 20px; font-size: 0.9rem; color: #6B7280; }
+  .pru-se-success__link {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 0.98rem;
+    line-height: 1.2;
+    border-radius: 999px;
+    padding: 12px 28px;
+    background: #EE6A5C;
+    border: 2px solid #EE6A5C;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+  }
+  .pru-se-success__link:hover { background: #E2574A; border-color: #E2574A; }
+  .pru-se-success__link:focus-visible { outline: 3px solid #2B5F88; outline-offset: 3px; }
+
+  @media (max-width: 639px) {
+    .pru-se-wrap { padding: 0 16px; }
+    .pru-se-hero { padding: 28px 0 24px; }
+    .pru-se-main { padding: 20px 0 48px; }
+    .pru-se-form-card { padding: 22px 18px; }
+    .pru-se-photo-card { max-width: 360px; padding: 10px; }
+    .pru-se-dropzone { padding: 22px 14px; }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -358,7 +556,7 @@
             "type": "text",
             "id": "page_title",
             "label": "Page Title",
-            "default": "Share Your Puppies R Us Experience"
+            "default": "Share Your Puppys R Us Experience"
         },
         {
             "type": "textarea",
