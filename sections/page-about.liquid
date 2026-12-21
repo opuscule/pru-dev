@@ -8,7 +8,7 @@
   All styles are scoped to .pru-au-* inside this section.
 {%- endcomment -%}
 
-{%- assign pru_au_default_photo = 'https://cdn.shopify.com/s/files/1/0603/0471/9957/files/amy-sonny-puppysrus_6d40c565-4def-4214-9bd3-08ad8f87bd46.webp?v=1772422632' -%}
+{%- assign pru_au_default_photo = 'about-owners-live.webp' | asset_url -%}
 
 <div class="pru-au">
 
@@ -35,7 +35,7 @@
           {%- if section.settings.owner_photo != blank -%}
             {{ section.settings.owner_photo | image_url: width: 1000 | image_tag: class: 'pru-au-story__img', alt: 'Owners Amy and Sonny Smith', loading: 'lazy', widths: '400, 600, 800, 1000' }}
           {%- else -%}
-            <img class="pru-au-story__img" src="{{ pru_au_default_photo }}" alt="Owners Amy and Sonny Smith" title="Owners Amy and Sonny Smith" width="750" height="800" decoding="async" loading="lazy">
+            <img class="pru-au-story__img" src="{{ pru_au_default_photo }}" alt="Owners Amy and Sonny Smith" title="Owners Amy and Sonny Smith" width="600" height="601" decoding="async" loading="lazy">
           {%- endif -%}
         </figure>
       </section>
@@ -196,8 +196,8 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 750 / 800;
-    object-fit: cover;
+    aspect-ratio: 600 / 601;
+    object-fit: contain;
     object-position: center top;
     border-radius: 16px;
     border: 1px solid #E2DAC8;
