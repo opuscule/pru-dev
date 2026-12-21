@@ -1,173 +1,529 @@
-<section id="happy-families" class="pt-24 bg-[var(--color-bg-extralight)]" style="padding-bottom:200px;margin-bottom:-200px">
-  <div class="max-w-[var(--width-container-content)] mx-auto px-4">
-    <h1 class="font-titles text-center text-5xl md:text-7xl font-bold mb-6">Happy Families</h1>
-    <p class="text-center text-lg md:text-xl text-gray-700 mb-16">Want to share your experience? <a href="/pages/share-experience/" class="text-primary underline">We'd love to hear from you!</a></p>
-    
-    <!-- Masonry Grid Container -->
-    <div id="happy-families-grid" class="masonry-grid"></div>
-  </div>
-</section>
+{%- comment -%}
+  Happy Families page — Option A: Photo-First Story Grid & Breed Filter (approved by Amy).
+  Stories load from the same Contentful "happy_families" content type, space, and token
+  the page already used, so new Contentful stories appear automatically.
+  Changes: newest-first sort (dateSubmitted, then sys.createdAt), breed filter pills built
+  from the breeds on the loaded stories, photo-first cards with family name and puppy/breed
+  tag, Show More pagination, safe "__UPDATE:__" cleanup, and the closing CTA banner.
+  All styles are scoped to .pru-hf-* inside this section.
+{%- endcomment -%}
+
+<div class="pru-hf">
+
+  {%- comment -%} 1. Soft Cream hero {%- endcomment -%}
+  <section class="pru-hf-hero">
+    <div class="pru-hf-wrap">
+      <span class="pru-hf-eyebrow">Happy Families</span>
+      <h1 class="pru-hf-h1">Happy Families</h1>
+      <p class="pru-hf-subtitle">Real stories and photos from families who welcomed a puppy from our family-owned team, serving families since 2013.</p>
+      <a href="/pages/share-experience" class="pru-hf-btn pru-hf-btn--primary">Share Your Story</a>
+    </div>
+  </section>
+
+  {%- comment -%} 2. Breed filter + photo-first story grid {%- endcomment -%}
+  <section class="pru-hf-stories" aria-label="Family stories">
+    <div class="pru-hf-wrap">
+      <div id="pru-hf-filters" class="pru-hf-filters" role="group" aria-label="Filter stories by breed" hidden></div>
+      <p id="pru-hf-count" class="pru-hf-count" aria-live="polite"></p>
+      <div id="pru-hf-grid" class="pru-hf-grid">
+        <p class="pru-hf-status">Loading family stories&hellip;</p>
+      </div>
+      <div class="pru-hf-more-wrap">
+        <button type="button" id="pru-hf-more" class="pru-hf-btn pru-hf-btn--outline" hidden>Show More Stories</button>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 3. Deep Slate Blue closing CTA banner {%- endcomment -%}
+  <section class="pru-hf-close">
+    <div class="pru-hf-wrap">
+      <div class="pru-hf-banner">
+        <span class="pru-hf-eyebrow pru-hf-eyebrow--light">Your Turn</span>
+        <h2 class="pru-hf-banner__title">Ready to Find Your New Best Friend?</h2>
+        <p class="pru-hf-banner__text">Meet the puppies ready for their new homes. Already part of the Puppys R Us family? We would love to hear your story.</p>
+        <div class="pru-hf-banner__btns">
+          <a href="/collections/all" class="pru-hf-btn pru-hf-btn--primary">Browse Available Puppies</a>
+          <a href="/pages/share-experience" class="pru-hf-btn pru-hf-btn--light-outline">Share Your Experience</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    (async () => {
-      const SPACE_ID = '{{ settings.contentful_space_id | escape }}';
-      const ACCESS_TOKEN = '{{ settings.contentful_access_token | escape }}';
-      const CONTENT_TYPE = 'happy_families';
+  (function () {
+    var PAGE_SIZE = 9;
+
+    function init() {
+      var grid = document.getElementById('pru-hf-grid');
+      var filters = document.getElementById('pru-hf-filters');
+      var moreBtn = document.getElementById('pru-hf-more');
+      var countEl = document.getElementById('pru-hf-count');
+      if (!grid) return;
+
+      var SPACE_ID = {{ settings.contentful_space_id | json }};
+      var ACCESS_TOKEN = {{ settings.contentful_access_token | json }};
+      var CONTENT_TYPE = 'happy_families';
+
+      function setStatus(text) {
+        grid.innerHTML = '';
+        var p = document.createElement('p');
+        p.className = 'pru-hf-status';
+        p.textContent = text;
+        grid.appendChild(p);
+        if (countEl) countEl.textContent = '';
+        if (moreBtn) moreBtn.hidden = true;
+      }
 
       if (!SPACE_ID || !ACCESS_TOKEN) {
         console.warn('Happy Families: Contentful credentials not configured');
+        setStatus('Family stories are not available right now.');
         return;
       }
 
-      const endpoint = `https://cdn.contentful.com/spaces/${SPACE_ID}/environments/master/entries?access_token=${ACCESS_TOKEN}&content_type=${CONTENT_TYPE}&include=2`;
-      try {
-        const res = await fetch(endpoint);
-        if (!res.ok) throw new Error(await res.text());
-        const data = await res.json();
-        const grid = document.getElementById('happy-families-grid');
-        
-        if (!data.items || data.items.length === 0) {
-          grid.innerHTML = '<p class="text-center col-span-2">No testimonials found.</p>';
-          return;
-        }
+      var endpoint = 'https://cdn.contentful.com/spaces/' + SPACE_ID + '/environments/master/entries?access_token=' + ACCESS_TOKEN + '&content_type=' + CONTENT_TYPE + '&include=2';
 
-        const assetMap = new Map();
-        if (data.includes && data.includes.Asset) {
-          for (const a of data.includes.Asset) assetMap.set(a.sys.id, a.fields);
-        }
+      fetch(endpoint)
+        .then(function (res) {
+          if (!res.ok) throw new Error('Contentful responded ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data.items || data.items.length === 0) {
+            setStatus('No family stories yet.');
+            return;
+          }
 
-        // Show all testimonials
-        const testimonials = data.items
-          .map((v) => ({ v, r: Math.random() }))
-          .sort((a, b) => a.r - b.r)
-          .map(({ v }) => v);
+          var assetMap = {};
+          if (data.includes && data.includes.Asset) {
+            data.includes.Asset.forEach(function (a) { assetMap[a.sys.id] = a.fields; });
+          }
 
-        const cards = [];
-        const schemas = [];
-        
-        testimonials.forEach((item, i) => {
-          const f = item.fields;
-          let imageUrl = '';
-          if (f.image && f.image.sys && f.image.sys.id) {
-            const asset = assetMap.get(f.image.sys.id);
+          function clean(v) { return (v == null ? '' : String(v)).replace(/\u00a0/g, ' ').trim(); }
+
+          function normalizeBreed(b) {
+            b = clean(b).replace(/\s+/g, ' ');
+            if (!b) return '';
+            return b.replace(/\w\S*/g, function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); });
+          }
+
+          function timeOf(item) {
+            var f = item.fields || {};
+            var t = f.dateSubmitted ? Date.parse(f.dateSubmitted) : NaN;
+            if (isNaN(t) && item.sys && item.sys.createdAt) t = Date.parse(item.sys.createdAt);
+            return isNaN(t) ? 0 : t;
+          }
+
+          // Newest first (by the date the family submitted, then when the story was added)
+          var stories = data.items.slice().sort(function (a, b) {
+            var d = timeOf(b) - timeOf(a);
+            if (d !== 0) return d;
+            var ca = Date.parse((a.sys && a.sys.createdAt) || '') || 0;
+            var cb = Date.parse((b.sys && b.sys.createdAt) || '') || 0;
+            return cb - ca;
+          }).map(function (item) {
+            var f = item.fields || {};
+            var imageUrl = '';
+            var imgId = f.image && f.image.sys && f.image.sys.id;
+            var asset = imgId ? assetMap[imgId] : null;
             if (asset && asset.file && asset.file.url) {
-              imageUrl = asset.file.url.startsWith('//') ? 'https:' + asset.file.url : asset.file.url;
+              imageUrl = asset.file.url.indexOf('//') === 0 ? 'https:' + asset.file.url : asset.file.url;
             }
-          }
-          
-          const stars = '<span class="text-[var(--color-primary)]">★</span>'.repeat(5);
-          
-          // Generate card HTML with masonry-friendly structure
-          cards.push(`
-            <div class="testimonial-card bg-[#E8E4D9] rounded-[32px] p-8 break-inside-avoid mb-8">
-              <div class="flex items-start gap-6 mb-4">
-                <div class="relative shrink-0">
-                  <div class="absolute -left-2 -bottom-2 w-32 h-32 rounded-3xl bg-[#F2635B]"></div>
-                  ${
-                    imageUrl
-                      ? `<img src="${imageUrl}?w=300&h=300" alt="${
-                          f.puppysName || ''
-                        }" width="300" height="300" class="relative rounded-3xl w-32 h-32 object-cover" loading="lazy">`
-                      : '<div class="relative rounded-3xl w-32 h-32 bg-gray-300"></div>'
-                  }
-                </div>
-                <div class="flex-1 pt-2">
-                  <div class="mb-2 leading-none text-lg">${stars}</div>
-                  <h3 class="font-titles text-3xl tracking-wide mb-4 leading-tight">${f.title || ''}</h3>
-                </div>
-              </div>
-              
-              <p class="leading-relaxed text- text-gray-800">${f.quote || ''}</p>
-            </div>`);
-          
-          // Format date for schema (YYYY-MM-DD format)
-          let formattedDate = '';
-          if (f.dateSubmitted) {
-            const date = new Date(f.dateSubmitted);
-            if (!isNaN(date.getTime())) {
-              formattedDate = date.toISOString().split('T')[0];
+            return {
+              title: clean(f.title),
+              quote: clean(f.quote),
+              owner: clean(f.ownersName),
+              puppy: clean(f.puppysName),
+              breed: normalizeBreed(f.breed),
+              date: clean(f.dateSubmitted),
+              image: imageUrl,
+              raw: f
+            };
+          });
+
+          // Writes story text safely (text nodes only) and turns __UPDATE:__ / __like this__ into bold text.
+          function appendRichText(el, text) {
+            var re = /__([^_\n]+?)__/g;
+            var last = 0;
+            var m;
+            while ((m = re.exec(text)) !== null) {
+              if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+              var label = m[1].trim();
+              if (/^update:?$/i.test(label)) label = 'Update:';
+              var strong = document.createElement('strong');
+              strong.textContent = label;
+              el.appendChild(strong);
+              last = m.index + m[0].length;
             }
+            if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
           }
-          
-          // Generate schema.org Review markup
-          const schema = {
-            "@context": "https://schema.org/",
-            "@type": "Review",
-            "itemReviewed": {
-              "@type": "Organization",
-              "name": "Puppys R Us, LLC.",
-              "url": "https://puppysrus.com/",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "1404 Southern Hills #246",
-                "addressLocality": "West Plains",
-                "addressRegion": "MO",
-                "postalCode": "65775",
-                "addressCountry": "US"
-              },
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "telephone": "+1-844-733-7877",
-                "contactType": "Sales",
-                "email": "sales@puppysrus.com"
+
+          function buildCard(s) {
+            var card = document.createElement('article');
+            card.className = 'pru-hf-card';
+
+            var media = document.createElement('div');
+            media.className = 'pru-hf-card__media';
+            if (s.image) {
+              var img = document.createElement('img');
+              img.src = s.image + (s.image.indexOf('?') === -1 ? '?w=900' : '&w=900');
+              img.alt = s.puppy ? 'Photo of ' + s.puppy + (s.owner ? ', shared by ' + s.owner : '') : 'Photo shared by a Puppys R Us family';
+              img.loading = 'lazy';
+              img.decoding = 'async';
+              media.appendChild(img);
+            }
+            card.appendChild(media);
+
+            var body = document.createElement('div');
+            body.className = 'pru-hf-card__body';
+
+            var stars = document.createElement('div');
+            stars.className = 'pru-hf-stars';
+            stars.setAttribute('aria-label', '5 out of 5 stars');
+            stars.textContent = '\u2605\u2605\u2605\u2605\u2605';
+            body.appendChild(stars);
+
+            if (s.title) {
+              var h = document.createElement('h2');
+              h.className = 'pru-hf-card__title';
+              h.textContent = s.title;
+              body.appendChild(h);
+            }
+
+            if (s.quote) {
+              var q = document.createElement('p');
+              q.className = 'pru-hf-card__quote';
+              appendRichText(q, s.quote);
+              body.appendChild(q);
+            }
+
+            var foot = document.createElement('div');
+            foot.className = 'pru-hf-card__foot';
+            if (s.owner) {
+              var by = document.createElement('span');
+              by.className = 'pru-hf-card__by';
+              by.textContent = '\u2014 ' + s.owner;
+              foot.appendChild(by);
+            }
+            if (s.puppy || s.breed) {
+              var tag = document.createElement('span');
+              tag.className = 'pru-hf-tag';
+              tag.textContent = s.puppy && s.breed ? s.puppy + ' \u00b7 ' + s.breed : (s.puppy || s.breed);
+              foot.appendChild(tag);
+            }
+            body.appendChild(foot);
+            card.appendChild(body);
+            return card;
+          }
+
+          // Breed pills: only breeds that appear on the loaded stories, most stories first
+          var breedCounts = {};
+          stories.forEach(function (s) { if (s.breed) breedCounts[s.breed] = (breedCounts[s.breed] || 0) + 1; });
+          var breeds = Object.keys(breedCounts).sort(function (a, b) {
+            return breedCounts[b] - breedCounts[a] || a.localeCompare(b);
+          });
+
+          var activeBreed = '';
+          var visible = PAGE_SIZE;
+
+          function renderFilters() {
+            if (!filters) return;
+            filters.innerHTML = '';
+            if (breeds.length === 0) { filters.hidden = true; return; }
+            [''].concat(breeds).forEach(function (b) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'pru-hf-pill' + (b === activeBreed ? ' is-active' : '');
+              btn.textContent = b === '' ? 'All Stories' : b;
+              btn.setAttribute('aria-pressed', b === activeBreed ? 'true' : 'false');
+              btn.addEventListener('click', function () {
+                if (activeBreed === b) return;
+                activeBreed = b;
+                visible = PAGE_SIZE;
+                renderFilters();
+                renderGrid();
+              });
+              filters.appendChild(btn);
+            });
+            filters.hidden = false;
+          }
+
+          function renderGrid() {
+            var list = activeBreed ? stories.filter(function (s) { return s.breed === activeBreed; }) : stories;
+            var shown = list.slice(0, visible);
+            grid.innerHTML = '';
+            shown.forEach(function (s) { grid.appendChild(buildCard(s)); });
+            if (countEl) {
+              var noun = list.length === 1 ? ' story' : ' stories';
+              countEl.textContent = activeBreed
+                ? activeBreed + ' \u00b7 ' + list.length + noun
+                : 'Showing ' + shown.length + ' of ' + list.length + ' family stories \u00b7 newest first';
+            }
+            if (moreBtn) moreBtn.hidden = shown.length >= list.length;
+          }
+
+          if (moreBtn) {
+            moreBtn.addEventListener('click', function () {
+              var before = grid.children.length;
+              visible += PAGE_SIZE;
+              renderGrid();
+              var next = grid.children[before];
+              if (next) {
+                next.setAttribute('tabindex', '-1');
+                next.focus({ preventScroll: true });
               }
-            },
-            "author": {
-              "@type": "Person",
-              "name": f.ownersName || "Anonymous"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            },
-            "reviewBody": f.quote || ""
-          };
-          
-          // Only add datePublished if we have a valid date
-          if (formattedDate) {
-            schema.datePublished = formattedDate;
+            });
           }
-          
-          schemas.push(`<script type="application/ld+json">${JSON.stringify(schema)}<\/script>`);
+
+          renderFilters();
+          renderGrid();
+
+          // Schema.org Review markup (same as before, with the raw update marker removed from the text)
+          var schemas = [];
+          stories.forEach(function (s) {
+            var f = s.raw;
+            var formattedDate = '';
+            if (f.dateSubmitted) {
+              var date = new Date(f.dateSubmitted);
+              if (!isNaN(date.getTime())) formattedDate = date.toISOString().split('T')[0];
+            }
+            var schema = {
+              "@context": "https://schema.org/",
+              "@type": "Review",
+              "itemReviewed": {
+                "@type": "Organization",
+                "name": "Puppys R Us, LLC.",
+                "url": "https://puppysrus.com/",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "1404 Southern Hills #246",
+                  "addressLocality": "West Plains",
+                  "addressRegion": "MO",
+                  "postalCode": "65775",
+                  "addressCountry": "US"
+                },
+                "contactPoint": {
+                  "@type": "ContactPoint",
+                  "telephone": "+1-844-733-7877",
+                  "contactType": "Sales",
+                  "email": "sales@puppysrus.com"
+                }
+              },
+              "author": { "@type": "Person", "name": f.ownersName || "Anonymous" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+              "reviewBody": clean(f.quote).replace(/__([^_\n]+?)__/g, '$1')
+            };
+            if (formattedDate) schema.datePublished = formattedDate;
+            schemas.push(schema);
+          });
+          var ld = document.createElement('script');
+          ld.type = 'application/ld+json';
+          ld.textContent = JSON.stringify(schemas).replace(/<\//g, '<\\/');
+          document.head.appendChild(ld);
+        })
+        .catch(function (e) {
+          console.error('Happy Families testimonials load error', e);
+          setStatus('We could not load family stories right now. Please try again later.');
         });
+    }
 
-        grid.innerHTML = cards.join('');
-        
-        // Append all schema markup to the page head
-        const schemaContainer = document.createElement('div');
-        schemaContainer.innerHTML = schemas.join('');
-        document.head.appendChild(schemaContainer);
-
-      } catch (e) {
-        console.error('Happy Families testimonials load error', e);
-        const grid = document.getElementById('happy-families-grid');
-        if (grid) {
-          grid.innerHTML =
-            '<p class="text-center text-red-600 col-span-2">Error loading testimonials. Please try again later.</p>';
-        }
-      }
-    })();
-  });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
 </script>
 
 {% stylesheet %}
-  .masonry-grid {
-    column-count: 1;
-    column-gap: 2rem;
+  .pru-hf {
+    background: #EAE3D2;
+    color: #4B5563;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  .pru-hf *, .pru-hf *::before, .pru-hf *::after { box-sizing: border-box; }
+  .pru-hf-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  .pru-hf-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2B5F88;
+  }
+  .pru-hf-eyebrow::before, .pru-hf-eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: #EE6A5C;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .pru-hf-eyebrow--light { color: #FFFFFF; }
+
+  .pru-hf-hero { background: #F3EFE4; padding: 60px 0 48px; text-align: center; border-bottom: 1px solid #E2DAC8; }
+  .pru-hf-h1 {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #204462;
+    font-size: clamp(3.2rem, 6vw, 4.75rem);
+    line-height: 1.05;
+    margin: 12px 0 0;
+  }
+  .pru-hf-subtitle {
+    margin: 12px auto 24px !important;
+    max-width: 620px;
+    font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+    line-height: 1.6;
+    color: #4B5563;
+    text-wrap: balance;
   }
 
-  @media (min-width: 768px) {
-    .masonry-grid {
-      column-count: 2;
-    }
-  }
-
-  .testimonial-card {
+  .pru-hf-btn {
     display: inline-block;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.98rem;
+    line-height: 1.2;
+    border-radius: 999px;
+    padding: 12px 28px;
+    text-decoration: none !important;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .pru-hf-btn--primary { background: #EE6A5C; border-color: #EE6A5C; color: #FFFFFF !important; }
+  .pru-hf-btn--primary:hover { background: #E2574A; border-color: #E2574A; }
+  .pru-hf-btn--outline { background: #FFFFFF; border-color: #2B5F88; color: #2B5F88 !important; }
+  .pru-hf-btn--outline:hover { background: #2B5F88; color: #FFFFFF !important; }
+  .pru-hf-btn--light-outline { background: transparent; border-color: rgba(255,255,255,0.75); color: #FFFFFF !important; }
+  .pru-hf-btn--light-outline:hover { background: #FFFFFF; color: #204462 !important; border-color: #FFFFFF; }
+  .pru-hf-btn:focus-visible, .pru-hf-pill:focus-visible { outline: 3px solid #2B5F88; outline-offset: 3px; }
+  .pru-hf-btn--light-outline:focus-visible { outline-color: #FFFFFF; }
+
+  .pru-hf-stories { padding: 36px 0 48px; }
+  .pru-hf-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 14px; }
+  .pru-hf-filters[hidden] { display: none; }
+  .pru-hf-pill {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.86rem;
+    line-height: 1.2;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #204462;
+    border: 1px solid #E2DAC8;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .pru-hf-pill:hover { border-color: #2B5F88; }
+  .pru-hf-pill.is-active { background: #2B5F88; border-color: #2B5F88; color: #FFFFFF; }
+  .pru-hf-count { text-align: center; font-size: 0.82rem; color: #4B5563; margin: 0 0 22px !important; min-height: 1.2em; }
+
+  .pru-hf-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  @media (min-width: 640px) {
+    .pru-hf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  }
+  @media (min-width: 1024px) {
+    .pru-hf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+  .pru-hf-status { grid-column: 1 / -1; text-align: center; color: #4B5563; padding: 24px 0; margin: 0; }
+
+  .pru-hf-card {
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: box-shadow .25s ease, transform .25s ease;
+  }
+  .pru-hf-card:hover { box-shadow: 0 10px 26px rgba(120, 96, 60, 0.16); transform: translateY(-2px); }
+  .pru-hf-card:focus { outline: none; }
+  .pru-hf-card__media { aspect-ratio: 4 / 3; background: #F3EFE4; overflow: hidden; }
+  .pru-hf-card__media img {
+    display: block;
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+  .pru-hf-card__body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .pru-hf-stars { color: #EE6A5C; font-size: 0.95rem; letter-spacing: 2px; line-height: 1; }
+  .pru-hf-card__title {
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    color: #204462;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    margin: 10px 0 8px;
+  }
+  .pru-hf-card__quote {
+    margin: 0 0 16px !important;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #1F2937;
+    white-space: pre-line;
+  }
+  .pru-hf-card__title + .pru-hf-card__quote { margin-top: 0 !important; }
+  .pru-hf-stars + .pru-hf-card__quote { margin-top: 10px !important; }
+  .pru-hf-card__quote strong { font-weight: 700; color: #204462; }
+  .pru-hf-card__foot {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding-top: 4px;
+  }
+  .pru-hf-card__by { font-weight: 700; font-size: 0.9rem; color: #204462; }
+  .pru-hf-tag {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: #2B5F88;
+    background: #E6F0F7;
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .pru-hf-more-wrap { text-align: center; margin-top: 30px; }
+  .pru-hf-more-wrap:empty { display: none; }
+  .pru-hf-more-wrap .pru-hf-btn[hidden] { display: none; }
+
+  .pru-hf-close { padding: 0 0 72px; }
+  .pru-hf-banner { background: #204462; border-radius: 16px; padding: 44px 32px; text-align: center; max-width: 980px; margin: 0 auto; }
+  .pru-hf-banner__title {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+    line-height: 1.05;
+    margin: 8px 0 0;
+  }
+  .pru-hf-banner__text { color: #E6F0F7; max-width: 660px; margin: 12px auto 24px !important; }
+  .pru-hf-banner__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+  @media (max-width: 639px) {
+    .pru-hf-wrap { padding: 0 16px; }
+    .pru-hf-hero { padding: 40px 0 34px; }
+    .pru-hf-subtitle { font-size: 0.92rem; margin-bottom: 20px !important; }
+    .pru-hf-stories { padding: 26px 0 36px; }
+    .pru-hf-pill { font-size: 0.8rem; padding: 7px 13px; }
+    .pru-hf-card__body { padding: 16px 16px 18px; }
+    .pru-hf-banner { padding: 32px 18px; }
+    .pru-hf-close { padding-bottom: 48px; }
+    .pru-hf-banner__btns .pru-hf-btn { width: 100%; max-width: 300px; }
   }
 {% endstylesheet %}
 
