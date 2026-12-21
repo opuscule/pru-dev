@@ -16,8 +16,8 @@
   <section class="pru-au-hero">
     <div class="pru-au-wrap">
       <span class="pru-au-eyebrow">Family-Owned Since 2013</span>
-      <h1 class="pru-au-h1">About Puppys R Us</h1>
-      <p class="pru-au-subtitle">Amy &amp; Sonny Smith, Owners &middot; Puppys R Us, LLC &middot; West Plains, Missouri</p>
+      <h1 class="pru-au-h1">About Us</h1>
+      <p class="pru-au-subtitle"><span class="pru-au-subtitle__part">Amy &amp; Sonny Smith, Owners</span><span class="pru-au-subtitle__sep" aria-hidden="true">&middot;</span><span class="pru-au-subtitle__group"><span class="pru-au-subtitle__part">Puppys R Us, LLC</span><span class="pru-au-subtitle__dot" aria-hidden="true">&middot;</span> <span class="pru-au-subtitle__part">West Plains, Missouri</span></span></p>
     </div>
   </section>
 
@@ -154,6 +154,13 @@
     margin: 12px 0 0;
   }
   .pru-au-subtitle { margin: 12px auto 0 !important; font-weight: 600; color: #2B5F88; font-size: clamp(0.95rem, 1.4vw, 1.08rem); }
+  .pru-au-subtitle__part { white-space: nowrap; }
+  .pru-au-subtitle__sep, .pru-au-subtitle__dot { padding: 0 6px; }
+  .pru-au-subtitle__sep { display: inline-block; }
+  @media (max-width: 749px) {
+    .pru-au-subtitle { font-size: 0.875rem; line-height: 1.6; }
+    .pru-au-subtitle__sep { display: block; height: 0; overflow: hidden; visibility: hidden; }
+  }
   .pru-au-h2 {
     font-family: "Amatic SC", "Bradley Hand", cursive;
     font-weight: 700;
