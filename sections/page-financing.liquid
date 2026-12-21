@@ -1,87 +1,387 @@
-<section class="w-full bg-bg-extralight pt-[5rem] pb-[200px] -mb-[200px]">
-    <div class="rounded-top-left w-auto bg-bg-light rounded-none rounded-tl-[12.5vw] ms-[4vw] py-16" style="padding-bottom:200px;margin-bottom:-200px">
-        <div class="max-w-[var(--width-container-content)] mx-auto px-16">
-            <h1 class="font-titles text-5xl md:text-8xl mb-8 md:mb-11 font-semibold leading-tight tracking-tight text-center">Financing</h1>
-            <div class="flex flex-col md:flex-row gap-8 md:gap-12">
-              <div class="w-full md:w-1/2">
-                <img 
-                  src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/Terrace-Logo-Powered-by-350-300x89.png?v=1763732701" 
-                  alt="Powered by Terrace Finance" 
-                  loading="lazy" 
-                  decoding="async" 
-                  width="350" 
-                  height="89" 
-                  class="mb-8" 
-                  style="max-width:350px"
-                >
+{%- comment -%}
+Financing page — Option B: Two-Column Split (Overview + Sticky Apply Card).
+Approved by Amy: heading "Puppy Financing", primary CTA "Apply Now".
+Content: Terrace Finance details from live puppysrus.com/financing/ (logo, pre-qualify
+checklist, Terrace contact, state-exclusion disclaimer) plus reservation/payment wording
+already on the How to Purchase and FAQ pages. All styles are scoped to .pru-fin-* inside this section.
+{%- endcomment -%}
 
-                <h3 class="text-3xl md:text-4xl font-titles mb-4">
-                  {{ 'financing.terrace.questions' | t }}
-                </h3>
+{%- assign fin_apply_url = "https://terracefinance.azurewebsites.net/onlineApplication/preApplication?source=1&amp;identifier=2616" -%}
 
-                <p class="mb-2">
-                  <a href="mailto:info@terracefinance.com" class="text-primary hover:underline">
-                    info@terracefinance.com
-                  </a>
-                </p>
-                <p class="mb-4">
-                  <a href="tel:+18885091370" class="text-primary hover:underline">
-                    888-509-1370
-                  </a>
-                </p>
+<div class="pru-fin">
 
-                <p class="mb-1">
-                  <strong class="font-semibold">{{ 'financing.terrace.hours.monday_saturday' | t }}</strong> 
-                  {{ 'financing.terrace.hours.monday_saturday_time' | t }}
-                </p>
-                <p>
-                  <strong class="font-semibold">{{ 'financing.terrace.hours.sunday' | t }}</strong> 
-                  {{ 'financing.terrace.hours.sunday_time' | t }}
-                </p>
+  {%- comment -%} 1. Warm Soft Cream header {%- endcomment -%}
+  <section class="pru-fin-hero">
+    <div class="pru-fin-wrap">
+      <span class="pru-fin-eyebrow">Flexible Payments</span>
+      <h1 class="pru-fin-h1">Puppy Financing</h1>
+      <p class="pru-fin-lead">Everything you need to reserve your puppy and apply for financing through Terrace Finance.</p>
+    </div>
+  </section>
+
+  <div class="pru-fin-body">
+    <div class="pru-fin-wrap">
+      <div class="pru-fin-split">
+
+        {%- comment -%} Right column (shown first on mobile): Terrace Finance apply box + Puppys R Us help card {%- endcomment -%}
+        <aside class="pru-fin-side" aria-label="Apply for Terrace Finance">
+          <div class="pru-fin-apply">
+            <div class="pru-fin-apply__logo">
+              <a href="{{ fin_apply_url }}" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.shopify.com/s/files/1/0603/0471/9957/files/Terrace-Logo-Powered-by-350-300x89.png?v=1763732701" alt="Powered by Terrace Finance" width="300" height="89" loading="lazy" decoding="async">
+              </a>
+            </div>
+            <h2 class="pru-fin-apply__title">To Pre-Qualify&hellip;</h2>
+            <p class="pru-fin-apply__sub">all you need is to:</p>
+            <div class="pru-fin-apply__reqs">
+              <ul class="pru-fin-reqs">
+            <li><span class="pru-fin-reqs__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Have been with your current employer for 12 months</span></li>
+            <li><span class="pru-fin-reqs__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Have an open checking account for 3 months</span></li>
+            <li><span class="pru-fin-reqs__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Have a minimum net income of $1,300 per month</span></li>
+          </ul>
+            </div>
+            <a href="{{ fin_apply_url }}" class="pru-fin-btn pru-fin-btn--primary pru-fin-btn--block" target="_blank" rel="noopener noreferrer">Apply Now</a>
+            <p class="pru-fin-apply__note">Opens the Terrace Finance application in a new tab</p>
+            <div class="pru-fin-apply__contact">
+              <p class="pru-fin-apply__contact-title">Questions? Contact Terrace Finance</p>
+              <p><strong>Email:</strong> <a href="mailto:info@terracefinance.com">info@terracefinance.com</a></p>
+              <p><strong>Phone:</strong> <a href="tel:+18885091370">888-509-1370</a></p>
+              <p><strong>Monday&ndash;Saturday:</strong> 9am&ndash;11pm (EST)</p>
+              <p><strong>Sunday:</strong> 10am&ndash;8pm (EST)</p>
+            </div>
+          </div>
+
+          <div class="pru-fin-card pru-fin-help">
+            <h2 class="pru-fin-card__title"><span class="pru-fin-bar" aria-hidden="true"></span>Talk to Puppys R Us</h2>
+            <p>Questions about reserving your puppy or financing? Call, text, or email our family team.</p>
+            <ul class="pru-fin-help__list">
+              <li><strong>Call:</strong> <a href="tel:+18447337877">(844) 733-7877</a></li>
+              <li><strong>Text:</strong> <a href="sms:+14172014497">417-201-4497</a></li>
+              <li><strong>Email:</strong> <a href="mailto:sales@puppysrus.com">sales@puppysrus.com</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        {%- comment -%} Left column: overview, reserving steps, key questions {%- endcomment -%}
+        <div class="pru-fin-main">
+          <section class="pru-fin-card">
+            <h2 class="pru-fin-card__title"><span class="pru-fin-bar" aria-hidden="true"></span>Flexible Financing Through Terrace Finance</h2>
+            <p>Prefer to pay upfront or over time? You can pay in full or apply for flexible financing through Terrace Finance.</p>
+            <p>To pre-qualify, all you need is to have been with your current employer for 12 months, have an open checking account for 3 months, and have a minimum net income of $1,300 per month.</p>
+          </section>
+
+          <section class="pru-fin-card">
+            <h2 class="pru-fin-card__title"><span class="pru-fin-bar" aria-hidden="true"></span>How Reserving Your Puppy Works</h2>
+            <div class="pru-fin-steps">
+              <div class="pru-fin-step">
+                <div class="pru-fin-step__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </div>
+                <div>
+                  <h3 class="pru-fin-step__title">Find your puppy</h3>
+                  <p>Browse our available puppies, or contact us before placing a reserve.</p>
+                </div>
               </div>
-
-              <div class="w-full md:w-1/2">
-                <h2 class="text-4xl md:text-5xl font-titles mb-6">
-                  {{ 'financing.terrace.prequalify_title' | t }}
-                </h2>
-
-                <h3 class="text-2xl font-titles mb-6">
-                  {{ 'financing.terrace.prequalify_subtitle' | t }}
-                </h3>
-
-                <ul class="space-y-4 mb-8">
-                  <li class="text-body-copy">
-                    {{ 'financing.terrace.requirement_employer' | t }}
-                  </li>
-                  <li class="text-body-copy">
-                    {{ 'financing.terrace.requirement_checking' | t }}
-                  </li>
-                  <li class="text-body-copy">
-                    {{ 'financing.terrace.requirement_income' | t }}
-                  </li>
-                </ul>
-
-                <div class="text-center md:text-left">
-                  <a 
-                    href="https://terracefinance.azurewebsites.net/onlineApplication/preApplication?source=1&identifier=2616" 
-                    class="btn btn-primary inline-block hover:opacity-90 transition-opacity"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {{ 'financing.cta_button' | t }}
-                  </a>
+              <div class="pru-fin-step">
+                <div class="pru-fin-step__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+                </div>
+                <div>
+                  <h3 class="pru-fin-step__title">Reserve online</h3>
+                  <p>Complete the &ldquo;Reserve Me&rdquo; form. We place a reserve hold after we have been in contact with you by email or phone.</p>
+                </div>
+              </div>
+              <div class="pru-fin-step">
+                <div class="pru-fin-step__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+                </div>
+                <div>
+                  <h3 class="pru-fin-step__title">Secure with a deposit or financing</h3>
+                  <p>We send you an invoice for the 50% deposit, payable by credit or debit card &mdash; or pay in full or apply for financing.</p>
                 </div>
               </div>
             </div>
+          </section>
 
-            <div class="mt-12 text-center">
-              <p class="text-body-copy italic">
-                {{ 'financing.terrace.disclaimer' | t }}
-              </p>
-            </div>
+          <section class="pru-fin-card">
+            <h2 class="pru-fin-card__title"><span class="pru-fin-bar" aria-hidden="true"></span>Key Questions</h2>
+            <h3 class="pru-fin-q">What do I need to pre-qualify?</h3>
+            <ul class="pru-fin-reqs">
+            <li><span class="pru-fin-reqs__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Have been with your current employer for 12 months</span></li>
+            <li><span class="pru-fin-reqs__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Have an open checking account for 3 months</span></li>
+            <li><span class="pru-fin-reqs__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Have a minimum net income of $1,300 per month</span></li>
+          </ul>
+            <h3 class="pru-fin-q">When is the final payment due?</h3>
+            <p>If a deposit has been made, the final payment will be due 3 days prior to shipping. Full payment must be made by the time the puppy is 10 weeks old.</p>
+            <h3 class="pru-fin-q">Where is Terrace Finance available?</h3>
+            <p>Terrace Finance is <strong>not</strong> available in the following areas: California, Connecticut, Massachusetts, Minnesota, Nevada, New Jersey, New York, Vermont, Washington, Wisconsin, Puerto Rico, and Canada.</p>
+          </section>
         </div>
+      </div>
+
+      <p class="pru-fin-disclaimer">Terrace Finance is <strong>not</strong> available in the following areas: California, Connecticut, Massachusetts, Minnesota, Nevada, New Jersey, New York, Vermont, Washington, Wisconsin, Puerto Rico, and Canada.</p>
+
+      {%- comment -%} Deep Slate Blue closing CTA banner {%- endcomment -%}
+      <section class="pru-fin-banner">
+        <h2 class="pru-fin-banner__title">Ready to Find Your Puppy?</h2>
+        <p class="pru-fin-banner__text">Proudly family-owned since 2013, Puppys R Us is dedicated to connecting loving families with happy, healthy, well-socialized puppies. Questions about reserving or financing? Our team is happy to help.</p>
+        <div class="pru-fin-banner__btns">
+          <a href="/collections/all" class="pru-fin-btn pru-fin-btn--primary">Browse Available Puppies</a>
+          <a href="/pages/contact" class="pru-fin-btn pru-fin-btn--outline">Contact Us</a>
+        </div>
+        <p class="pru-fin-banner__contact">
+          <span>Call <a href="tel:+18447337877">(844) 733-7877</a></span>
+          <span>Text <a href="sms:+14172014497">417-201-4497</a></span>
+          <span>Email <a href="mailto:sales@puppysrus.com">sales@puppysrus.com</a></span>
+        </p>
+      </section>
     </div>
-</section>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pru-fin {
+    background: #EAE3D2;
+    color: #4B5563;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  .pru-fin *, .pru-fin *::before, .pru-fin *::after { box-sizing: border-box; }
+  .pru-fin-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  .pru-fin-hero { background: #F3EFE4; padding: 60px 0 44px; text-align: center; border-bottom: 1px solid #E2DAC8; }
+  .pru-fin-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2B5F88;
+  }
+  .pru-fin-eyebrow::before, .pru-fin-eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: #EE6A5C;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .pru-fin-h1 {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #204462;
+    font-size: clamp(3.2rem, 6vw, 4.75rem);
+    line-height: 1.05;
+    margin: 12px 0 0;
+  }
+  .pru-fin-lead { margin: 12px auto 0 !important; max-width: 640px; color: #4B5563; text-wrap: balance; }
+
+  .pru-fin-body { background: #EAE3D2; padding: 44px 0 72px; }
+
+  .pru-fin-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .pru-fin-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; order: 1; }
+  .pru-fin-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; order: 2; position: sticky; top: 110px; }
+
+  .pru-fin-card {
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    padding: 28px 30px;
+    min-width: 0;
+  }
+  .pru-fin-card__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    color: #204462;
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    line-height: 1.3;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .pru-fin-bar { display: inline-block; width: 22px; height: 2px; background: #EE6A5C; border-radius: 2px; flex-shrink: 0; }
+  .pru-fin-card p { margin: 0 0 12px; font-size: 0.98rem; }
+  .pru-fin-card p:last-child { margin-bottom: 0; }
+  .pru-fin-card strong { color: #204462; }
+
+  .pru-fin-steps { display: flex; flex-direction: column; gap: 18px; }
+  .pru-fin-step { display: flex; gap: 16px; align-items: flex-start; }
+  .pru-fin-step__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #E6F0F7;
+    color: #2B5F88;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pru-fin-step__title {
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    color: #204462;
+    font-size: 1rem;
+    line-height: 1.35;
+    margin: 2px 0 4px;
+  }
+  .pru-fin-step p { margin: 0; font-size: 0.95rem; }
+
+  .pru-fin-q {
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    color: #204462;
+    font-size: 1rem;
+    margin: 18px 0 6px;
+  }
+  .pru-fin-card .pru-fin-q:first-of-type { margin-top: 4px; }
+
+  .pru-fin-reqs { list-style: none; margin: 0 0 12px; padding: 0; }
+  .pru-fin-reqs li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; line-height: 1.5; color: #1F2937; margin: 0 0 8px; }
+  .pru-fin-reqs__check {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #E6F0F7;
+    color: #2B5F88;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pru-fin-apply {
+    background: #204462;
+    border-radius: 16px;
+    padding: 26px 24px;
+    color: #FFFFFF;
+    text-align: center;
+  }
+  .pru-fin-apply__logo {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .pru-fin-apply__logo a { display: block; }
+  .pru-fin-apply__logo img { width: 220px; max-width: 100%; height: auto; display: block; }
+  .pru-fin-apply__title {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-size: 2.8rem;
+    line-height: 1;
+    margin: 0 0 6px;
+  }
+  .pru-fin-apply__sub { font-weight: 600; font-size: 0.92rem; color: #E6F0F7; margin: 0 0 14px !important; }
+  .pru-fin-apply__reqs { background: #FFFFFF; border-radius: 12px; padding: 16px 16px 8px; margin-bottom: 18px; text-align: left; }
+  .pru-fin-apply__reqs .pru-fin-reqs { margin-bottom: 0; }
+  .pru-fin-apply__note { font-size: 0.8rem; color: #E6F0F7; margin: 8px 0 16px !important; }
+  .pru-fin-apply__contact {
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    padding-top: 14px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #E6F0F7;
+  }
+  .pru-fin-apply__contact p { margin: 0 !important; }
+  .pru-fin-apply__contact-title { font-weight: 700; color: #FFFFFF; margin-bottom: 2px !important; }
+  .pru-fin-apply__contact strong { color: #FFFFFF; }
+  .pru-fin .pru-fin-apply__contact a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 2px; }
+
+  .pru-fin-help__list { list-style: none; margin: 12px 0 0; padding: 0; font-size: 0.98rem; color: #1F2937; }
+  .pru-fin-help__list li { margin: 0 0 6px; }
+  .pru-fin-help__list strong { color: #2B5F88; }
+  .pru-fin .pru-fin-help__list a { color: #1F2937; text-decoration: none; }
+  .pru-fin .pru-fin-help__list a:hover { text-decoration: underline; }
+
+  .pru-fin-btn {
+    display: inline-block;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.98rem;
+    border-radius: 999px;
+    padding: 12px 30px;
+    text-decoration: none !important;
+    transition: background .2s ease, color .2s ease;
+  }
+  .pru-fin-btn--block { display: block; width: 100%; }
+  .pru-fin-btn--primary { background: #EE6A5C; color: #FFFFFF !important; border: 2px solid #EE6A5C; }
+  .pru-fin-btn--primary:hover { background: #D8574A; border-color: #D8574A; }
+  .pru-fin-btn--outline { background: transparent; color: #FFFFFF !important; border: 2px solid #FFFFFF; }
+  .pru-fin-btn--outline:hover { background: #FFFFFF; color: #204462 !important; }
+  .pru-fin-btn:focus-visible { outline: 3px solid rgba(230, 240, 247, 0.6); outline-offset: 3px; }
+
+  .pru-fin-disclaimer {
+    font-style: italic;
+    font-size: 0.85rem;
+    text-align: center;
+    max-width: 760px;
+    margin: 24px auto 0 !important;
+    color: #4B5563;
+  }
+
+  .pru-fin-banner {
+    background: #204462;
+    border-radius: 16px;
+    padding: 44px 32px;
+    text-align: center;
+    max-width: 980px;
+    margin: 40px auto 0;
+  }
+  .pru-fin-banner__title {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+    line-height: 1.05;
+    margin: 0;
+  }
+  .pru-fin-banner__text { color: #E6F0F7; max-width: 660px; margin: 12px auto 24px !important; }
+  .pru-fin-banner__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .pru-fin-banner__contact {
+    margin: 22px 0 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 22px;
+    color: #FFFFFF;
+    font-size: 0.95rem;
+  }
+  .pru-fin .pru-fin-banner__contact a { color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+  @media (max-width: 899px) {
+    .pru-fin-split { grid-template-columns: 1fr; gap: 18px; max-width: 640px; margin: 0 auto; }
+    .pru-fin-side { position: static; order: 1; }
+    .pru-fin-main { order: 2; }
+  }
+  @media (max-width: 749px) {
+    .pru-fin-wrap { padding: 0 16px; }
+    .pru-fin-hero { padding: 42px 0 32px; }
+    .pru-fin-body { padding: 28px 0 52px; }
+    .pru-fin-card { padding: 22px 18px; }
+    .pru-fin-apply { padding: 22px 18px; }
+    .pru-fin-step__icon { width: 42px; height: 42px; }
+    .pru-fin-banner { padding: 34px 20px; margin-top: 28px; }
+    .pru-fin-banner .pru-fin-btn { width: 100%; max-width: 320px; }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
