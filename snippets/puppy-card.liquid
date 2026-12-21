@@ -1,5 +1,5 @@
 {% doc %}
-  Renders a puppy product card with image, title, breed, sex, age, price, and availability status.
+  Renders a puppy product card with image, title, breed, sex, age, and availability status. Prices are shown only on the puppy detail page, not on listing cards.
   Borderless PuppySpot-style card: rounded photo directly on the page background, details below.
   Reserved / placed puppies get a crisp top ribbon above a strongly faded photo (Option C).
   Used in homepage grid, collection pages, and product carousels.
@@ -107,9 +107,6 @@
 
         <div class="pru-puppy-card__top">
           <h3 class="pru-puppy-card__name">{{ p.title | escape }}</h3>
-          {%- if card_status != 'sold' and p.price > 0 and availability_val != 'Sold' and availability_val != 'Sold, but Show' -%}
-            <span class="pru-puppy-card__price">{{ p.price | money_without_trailing_zeros }}</span>
-          {%- endif -%}
         </div>
 
         {%- if sex != blank or weeks != blank and weeks >= 0 -%}

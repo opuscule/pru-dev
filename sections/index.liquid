@@ -32,50 +32,6 @@
         </a>
       </div>
 
-      <form id="pru-quick-finder" class="pru-finder" aria-label="Quick Puppy Finder">
-        <div class="pru-finder__grid">
-          <label class="pru-finder__field" for="pru-finder-breed">
-            <span class="pru-finder__label">Breed</span>
-            <select id="pru-finder-breed" class="pru-finder__select" name="breed">
-              <option value="/collections/all">All Available Breeds</option>
-              {%- for collection in collections -%}
-                {%- assign active_breed_count = collection.products | where: 'available', true | size -%}
-                {%- if active_breed_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
-                  <option value="{{ collection.url }}">{{ collection.title | escape }}</option>
-                {%- endif -%}
-              {%- endfor -%}
-            </select>
-          </label>
-
-          <label class="pru-finder__field" for="pru-finder-sex">
-            <span class="pru-finder__label">Gender</span>
-            <select id="pru-finder-sex" class="pru-finder__select" name="sex">
-              <option value="">Any Gender</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-            </select>
-          </label>
-
-          <button type="submit" class="pru-btn pru-btn-primary pru-finder__btn">
-            Find Puppies
-          </button>
-        </div>
-        <div class="pru-finder__options">
-          <button
-            type="button"
-            id="pru-finder-ready"
-            class="pru-ready-toggle pru-finder__ready"
-            aria-pressed="false"
-            title="Only show puppies that are 8 weeks old or older"
-          >
-            <span class="pru-ready-toggle__check" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-            </span>
-            Ready to go home
-          </button>
-          <span class="pru-finder__hint">8+ weeks old</span>
-        </div>
-      </form>
     </div>
 
     <div class="pru-hero__media">
@@ -101,9 +57,87 @@
         >
       {%- endif -%}
     </div>
+
+      <form id="pru-quick-finder" class="pru-finder" aria-label="Quick Puppy Finder">
+        <div class="pru-finder__grid">
+          <label class="pru-finder__field" for="pru-finder-breed">
+            <span class="pru-finder__label">Breed</span>
+            <select id="pru-finder-breed" class="pru-finder__select" name="breed">
+              <option value="/collections/all">All Available Breeds</option>
+              {%- for collection in collections -%}
+                {%- assign active_breed_count = collection.products | where: 'available', true | size -%}
+                {%- if active_breed_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
+                  <option value="{{ collection.url }}">{{ collection.title | escape }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+          </label>
+
+          <label class="pru-finder__field" for="pru-finder-sex">
+            <span class="pru-finder__label">Gender</span>
+            <select id="pru-finder-sex" class="pru-finder__select" name="sex">
+              <option value="">Any Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </label>
+
+          <label class="pru-finder__field" for="pru-finder-ready">
+            <span class="pru-finder__label">Availability</span>
+            <select id="pru-finder-ready" class="pru-finder__select" name="ready">
+              <option value="">Any Timing</option>
+              <option value="1">Ready Now (8+ wks)</option>
+            </select>
+          </label>
+
+          <button type="submit" class="pru-btn pru-btn-primary pru-finder__btn">
+            Find Puppies
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 </section>
+{%- comment -%} SB-51: Quick Puppy Finder with three dropdowns (Breed, Gender, Availability) on one row inside the white search bar. {%- endcomment -%}
+<style>
+  #homepage-hero .pru-finder__grid { gap: 6px; }
+  #homepage-hero .pru-finder__field { min-width: 0; }
+  #homepage-hero .pru-finder__select { min-width: 0; }
+  @media (min-width: 640px) {
+    #homepage-hero .pru-finder__grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1.15fr) auto;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 959px) {
+    #homepage-hero .pru-hero__content { order: 1; }
+    #homepage-hero .pru-finder { order: 2; width: 100%; max-width: 760px; }
+    #homepage-hero .pru-hero__media { order: 3; }
+  }
+  @media (min-width: 960px) {
+    #homepage-hero .pru-hero__grid {
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      grid-template-areas:
+        "copy media"
+        "finder finder";
+      row-gap: 2rem;
+    }
+    #homepage-hero .pru-hero__content { grid-area: copy; }
+    #homepage-hero .pru-hero__media { grid-area: media; }
+    #homepage-hero .pru-finder {
+      grid-area: finder;
+      width: 100%;
+      max-width: 1000px;
+      margin-inline: auto;
+    }
+  }
+  @media (max-width: 767px) {
+    #homepage-hero .pru-finder {
+      width: calc(100% - 40px);
+      margin: 0 20px 30px;
+    }
+    #homepage-hero .pru-hero__content { padding-bottom: 16px; }
+  }
+</style>
 {%- comment -%} Single-row horizontal carousel for Our Newest Additions (scoped to #newest-additions). {%- endcomment -%}
 <style>
   #newest-additions .pru-newest-carousel {
@@ -814,14 +848,6 @@
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     var finderForm = document.getElementById('pru-quick-finder');
-    var finderReady = document.getElementById('pru-finder-ready');
-    if (finderReady) {
-      finderReady.addEventListener('click', function () {
-        var on = finderReady.getAttribute('aria-pressed') === 'true';
-        finderReady.setAttribute('aria-pressed', on ? 'false' : 'true');
-        finderReady.classList.toggle('is-active', !on);
-      });
-    }
     if (finderForm) {
       finderForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -832,8 +858,8 @@
           var sep = targetUrl.indexOf('?') === -1 ? '?' : '&';
           targetUrl += sep + 'sex=' + encodeURIComponent(sexSelect.value);
         }
-        var readyToggle = document.getElementById('pru-finder-ready');
-        if (readyToggle && readyToggle.getAttribute('aria-pressed') === 'true') {
+        var readySelect = document.getElementById('pru-finder-ready');
+        if (readySelect && readySelect.value === '1') {
           var readySep = targetUrl.indexOf('?') === -1 ? '?' : '&';
           targetUrl += readySep + 'ready=1';
         }
