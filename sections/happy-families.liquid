@@ -2,7 +2,7 @@
   Happy Families page — Option A: Photo-First Story Grid & Breed Filter (approved by Amy).
   Stories load from the same Contentful "happy_families" content type, space, and token
   the page already used, so new Contentful stories appear automatically.
-  Changes: newest-first sort (dateSubmitted, then sys.createdAt), breed filter pills built
+  Changes: newest-first sort (dateSubmitted, then sys.createdAt), a compact breed dropdown built
   from the breeds on the loaded stories, photo-first cards with family name and puppy/breed
   tag, Show More pagination, safe "__UPDATE:__" cleanup, and the closing CTA banner.
   All styles are scoped to .pru-hf-* inside this section.
@@ -13,9 +13,7 @@
   {%- comment -%} 1. Soft Cream hero {%- endcomment -%}
   <section class="pru-hf-hero">
     <div class="pru-hf-wrap">
-      <span class="pru-hf-eyebrow">Happy Families</span>
       <h1 class="pru-hf-h1">Happy Families</h1>
-      <p class="pru-hf-subtitle">Real stories and photos from families who welcomed a puppy from our family-owned team, serving families since 2013.</p>
       <a href="/pages/share-experience" class="pru-hf-btn pru-hf-btn--primary">Share Your Story</a>
     </div>
   </section>
@@ -23,8 +21,15 @@
   {%- comment -%} 2. Breed filter + photo-first story grid {%- endcomment -%}
   <section class="pru-hf-stories" aria-label="Family stories">
     <div class="pru-hf-wrap">
-      <div id="pru-hf-filters" class="pru-hf-filters" role="group" aria-label="Filter stories by breed" hidden></div>
-      <p id="pru-hf-count" class="pru-hf-count" aria-live="polite"></p>
+      <div class="pru-hf-toolbar">
+        <div id="pru-hf-filters" class="pru-hf-filters" hidden>
+          <label class="pru-hf-breed" for="pru-hf-breed">Breed</label>
+          <span class="pru-hf-select-wrap">
+            <select id="pru-hf-breed" class="pru-hf-select"></select>
+          </span>
+        </div>
+        <p id="pru-hf-count" class="pru-hf-count" aria-live="polite"></p>
+      </div>
       <div id="pru-hf-grid" class="pru-hf-grid">
         <p class="pru-hf-status">Loading family stories&hellip;</p>
       </div>
@@ -217,11 +222,11 @@
             return card;
           }
 
-          // Breed pills: only breeds that appear on the loaded stories, most stories first
+          // Breed dropdown: only breeds that appear on the loaded stories, A to Z
           var breedCounts = {};
           stories.forEach(function (s) { if (s.breed) breedCounts[s.breed] = (breedCounts[s.breed] || 0) + 1; });
           var breeds = Object.keys(breedCounts).sort(function (a, b) {
-            return breedCounts[b] - breedCounts[a] || a.localeCompare(b);
+            return a.localeCompare(b);
           });
 
           var activeBreed = '';
@@ -229,23 +234,23 @@
 
           function renderFilters() {
             if (!filters) return;
-            filters.innerHTML = '';
+            var select = document.getElementById('pru-hf-breed');
+            if (!select) return;
             if (breeds.length === 0) { filters.hidden = true; return; }
-            [''].concat(breeds).forEach(function (b) {
-              var btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'pru-hf-pill' + (b === activeBreed ? ' is-active' : '');
-              btn.textContent = b === '' ? 'All Stories' : b;
-              btn.setAttribute('aria-pressed', b === activeBreed ? 'true' : 'false');
-              btn.addEventListener('click', function () {
-                if (activeBreed === b) return;
-                activeBreed = b;
+            if (select.options.length === 0) {
+              [''].concat(breeds).forEach(function (b) {
+                var opt = document.createElement('option');
+                opt.value = b;
+                opt.textContent = b === '' ? 'All Breeds' : b;
+                select.appendChild(opt);
+              });
+              select.addEventListener('change', function () {
+                activeBreed = select.value;
                 visible = PAGE_SIZE;
-                renderFilters();
                 renderGrid();
               });
-              filters.appendChild(btn);
-            });
+            }
+            select.value = activeBreed;
             filters.hidden = false;
           }
 
@@ -369,22 +374,14 @@
   }
   .pru-hf-eyebrow--light { color: #FFFFFF; }
 
-  .pru-hf-hero { background: #F3EFE4; padding: 60px 0 48px; text-align: center; border-bottom: 1px solid #E2DAC8; }
+  .pru-hf-hero { background: #F3EFE4; padding: 40px 0 36px; text-align: center; border-bottom: 1px solid #E2DAC8; }
   .pru-hf-h1 {
     font-family: "Amatic SC", "Bradley Hand", cursive;
     font-weight: 700;
     color: #204462;
     font-size: clamp(3.2rem, 6vw, 4.75rem);
     line-height: 1.05;
-    margin: 12px 0 0;
-  }
-  .pru-hf-subtitle {
-    margin: 12px auto 24px !important;
-    max-width: 620px;
-    font-size: clamp(0.95rem, 1.4vw, 1.08rem);
-    line-height: 1.6;
-    color: #4B5563;
-    text-wrap: balance;
+    margin: 0 0 16px;
   }
 
   .pru-hf-btn {
@@ -406,28 +403,56 @@
   .pru-hf-btn--outline:hover { background: #2B5F88; color: #FFFFFF !important; }
   .pru-hf-btn--light-outline { background: transparent; border-color: rgba(255,255,255,0.75); color: #FFFFFF !important; }
   .pru-hf-btn--light-outline:hover { background: #FFFFFF; color: #204462 !important; border-color: #FFFFFF; }
-  .pru-hf-btn:focus-visible, .pru-hf-pill:focus-visible { outline: 3px solid #2B5F88; outline-offset: 3px; }
+  .pru-hf-btn:focus-visible, .pru-hf-select:focus-visible { outline: 3px solid #2B5F88; outline-offset: 3px; }
   .pru-hf-btn--light-outline:focus-visible { outline-color: #FFFFFF; }
 
-  .pru-hf-stories { padding: 36px 0 48px; }
-  .pru-hf-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 14px; }
+  .pru-hf-stories { padding: 28px 0 48px; }
+  .pru-hf-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin: 0 0 22px;
+  }
+  .pru-hf-filters { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .pru-hf-filters[hidden] { display: none; }
-  .pru-hf-pill {
-    font-family: inherit;
-    font-weight: 600;
-    font-size: 0.86rem;
-    line-height: 1.2;
-    padding: 8px 16px;
+  .pru-hf-breed { font-weight: 700; font-size: 0.9rem; color: #204462; margin: 0; cursor: pointer; }
+  .pru-hf-select-wrap { position: relative; display: inline-block; min-width: 0; }
+  .pru-hf-select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #204462;
+    border-bottom: 2px solid #204462;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .pru-hf-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    display: block;
+    height: 44px;
+    min-width: 190px;
+    max-width: 100%;
+    padding: 0 42px 0 18px;
     border-radius: 999px;
     background: #FFFFFF;
     color: #204462;
     border: 1px solid #E2DAC8;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 42px;
     cursor: pointer;
-    transition: background .2s ease, color .2s ease, border-color .2s ease;
+    text-overflow: ellipsis;
   }
-  .pru-hf-pill:hover { border-color: #2B5F88; }
-  .pru-hf-pill.is-active { background: #2B5F88; border-color: #2B5F88; color: #FFFFFF; }
-  .pru-hf-count { text-align: center; font-size: 0.82rem; color: #4B5563; margin: 0 0 22px !important; min-height: 1.2em; }
+  .pru-hf-select:hover { border-color: #2B5F88; }
+  .pru-hf-count { font-size: 0.82rem; color: #4B5563; margin: 0 !important; text-align: right; }
 
   .pru-hf-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   @media (min-width: 640px) {
@@ -516,10 +541,11 @@
 
   @media (max-width: 639px) {
     .pru-hf-wrap { padding: 0 16px; }
-    .pru-hf-hero { padding: 40px 0 34px; }
-    .pru-hf-subtitle { font-size: 0.92rem; margin-bottom: 20px !important; }
-    .pru-hf-stories { padding: 26px 0 36px; }
-    .pru-hf-pill { font-size: 0.8rem; padding: 7px 13px; }
+    .pru-hf-hero { padding: 28px 0 26px; }
+    .pru-hf-stories { padding: 20px 0 36px; }
+    .pru-hf-toolbar { margin-bottom: 16px; }
+    .pru-hf-select { min-width: 170px; font-size: 0.88rem; }
+    .pru-hf-count { font-size: 0.78rem; }
     .pru-hf-card__body { padding: 16px 16px 18px; }
     .pru-hf-banner { padding: 32px 18px; }
     .pru-hf-close { padding-bottom: 48px; }
