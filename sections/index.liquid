@@ -135,6 +135,38 @@
     #pru-home-search .pru-home-search__inner { gap: 1rem; }
     #pru-home-search .pru-hero__ctas .pru-btn { width: 100%; }
   }
+
+  /* SB-64: centered "Why Puppys R Us" heading above the white trust card, matching the
+     Our Newest Additions title (Amatic SC 700, Deep Slate Blue #204462, coral accent bar). */
+  .pru-trust-wrap .pru-trust-head {
+    margin-bottom: 1.5rem;
+  }
+  .pru-trust-wrap h2.pru-trust-heading {
+    color: #204462;
+    margin-bottom: 0;
+  }
+  .pru-trust-wrap h2.pru-trust-heading::after {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 3px;
+    border-radius: 999px;
+    background: #EE6A5C;
+    margin: 10px auto 0;
+  }
+  @media (min-width: 768px) {
+    .pru-trust-wrap {
+      margin-top: 0.5rem;
+    }
+  }
+  @media (max-width: 767px) {
+    .pru-trust-wrap {
+      padding-top: 0.75rem;
+    }
+    .pru-trust-wrap .pru-trust-head {
+      margin-bottom: 1.15rem;
+    }
+  }
 </style>
 {%- comment -%} Single-row horizontal carousel for Our Newest Additions (scoped to #newest-additions). {%- endcomment -%}
 <style>
@@ -613,7 +645,11 @@
 </section>
 
 <div class="pru-trust-wrap">
+  {%- comment -%} SB-64: centered "Why Puppys R Us" heading above the white 4-item trust card. {%- endcomment -%}
   <div class="pru-container">
+    <div class="pru-section-head pru-trust-head">
+      <h2 class="pru-section-title pru-trust-heading">Why Puppys R Us</h2>
+    </div>
     <div class="pru-trust-grid">
       <div class="pru-trust-item">
         <div class="pru-trust-icon" aria-hidden="true">
