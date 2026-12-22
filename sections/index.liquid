@@ -1,4 +1,4 @@
-{%- comment -%} Homepage only: Browse by Lifestyle sits between Popular Breeds (Soft Cream) and How It Works (Medium Cream), so it uses a White band to keep the alternating rhythm. {%- endcomment -%}
+{%- comment -%} Homepage only: Browse by Lifestyle sits between the trust bar (Medium Cream page background) and How It Works (Medium Cream), so it uses a White band to keep the alternating rhythm. {%- endcomment -%}
 <style>
   #browse-by-lifestyle.pru-lifestyle { background-color: #FFFFFF; }
 </style>
@@ -638,73 +638,6 @@
   </div>
 </div>
 
-
-<section id="homepage-breeds" class="pru-section pru-section--sky">
-  <div class="pru-container">
-    <div class="pru-section-head">
-      <span class="pru-eyebrow">Explore by Breed</span>
-      <h2 class="pru-section-title">
-        {{ section.settings.breeds_heading | default: 'Popular Breeds' | escape }}
-      </h2>
-      <p class="pru-section-sub">
-        {{ section.settings.breeds_subheading | default: 'Browse our active breeds to compare temperaments, sizes, and currently available puppies.' | escape }}
-      </p>
-    </div>
-
-    <div class="pru-breeds-grid">
-      {%- comment -%} Top 8 Popular Breeds in Amy's order {%- endcomment -%}
-      {%- assign pru_top8_handles = 'beagle,dachshund,labrador-retriever,rottweiler,golden-retriever,goldendoodle,poodle,german-shepherd' | split: ',' -%}
-      {%- for pru_top8_handle in pru_top8_handles -%}
-        {%- assign collection = collections[pru_top8_handle] -%}
-        {%- if collection.handle != blank -%}
-          {%- assign breed_img = collection.image -%}
-          {%- if breed_img == blank -%}
-            {%- for bp in collection.products limit: 10 -%}
-              {%- if bp.featured_image != blank -%}
-                {%- assign breed_img = bp.featured_image -%}
-                {%- break -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-
-          <a href="{{ collection.url }}" class="pru-breed-card">
-            <div class="pru-breed-card__media">
-              {%- if breed_img != blank -%}
-                <img
-                  src="{{ breed_img | image_url: width: 800 }}"
-                  srcset="{{ breed_img | image_url: width: 400 }} 400w, {{ breed_img | image_url: width: 640 }} 640w, {{ breed_img | image_url: width: 800 }} 800w"
-                  sizes="(min-width: 1024px) 280px, 45vw"
-                  alt="{{ collection.title | escape }} puppies"
-                  width="640"
-                  height="480"
-                  loading="lazy"
-                  class="pru-breed-card__img"
-                >
-              {%- else -%}
-                <div class="pru-breed-card__placeholder" aria-hidden="true">
-                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <circle cx="7" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><path d="M12 11c-3 0-5 2.5-5 5 0 1.7 1.3 3 3 3h4c1.7 0 3-1.3 3-3 0-2.5-2-5-5-5Z"/>
-                  </svg>
-                </div>
-              {%- endif -%}
-            </div>
-            <div class="pru-breed-card__body">
-              <h3 class="pru-breed-card__title">{{ collection.title | escape }}</h3>
-              <span class="pru-breed-card__explore">Explore <span aria-hidden="true">&rarr;</span></span>
-            </div>
-          </a>
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
-
-    <div style="text-align:center;margin-top:2.5rem;">
-      <a href="/collections/all" class="pru-btn pru-btn-secondary">
-        Explore All Breeds
-      </a>
-    </div>
-  </div>
-</section>
-
 {% render 'browse-by-lifestyle', heading: section.settings.lifestyle_heading, subheading: section.settings.lifestyle_subheading %}
 
 {%- comment -%} Slim link banner to /pages/how-to-purchase, replacing the former 3-card How Bringing Your Puppy Home Works section. Sits on the Medium Cream band between White Browse by Lifestyle and Soft Cream The Puppys R Us Difference. {%- endcomment -%}
@@ -1090,18 +1023,6 @@
       "type": "textarea",
       "id": "newest_subheading",
       "label": "Newest additions subheading"
-    },
-    {
-      "type": "text",
-      "id": "breeds_heading",
-      "label": "Popular breeds heading",
-      "default": "Popular Breeds"
-    },
-    {
-      "type": "textarea",
-      "id": "breeds_subheading",
-      "label": "Popular breeds subheading",
-      "default": "Browse our active breeds to compare temperaments, sizes, and currently available puppies."
     },
     {
       "type": "text",
