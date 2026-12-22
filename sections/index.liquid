@@ -8,7 +8,17 @@
     <div class="pru-hero__content">
       {%- if section.settings.hero_badge != blank -%}
         <div class="pru-hero__badge">
-          <span>{{ section.settings.hero_badge | escape }}</span>
+          {%- assign pru_badge_parts = section.settings.hero_badge | split: '•' -%}
+          {%- if pru_badge_parts.size > 1 -%}
+            {%- for pru_badge_part in pru_badge_parts -%}
+              {%- unless forloop.first -%}
+                <span class="pru-hero__badge-sep{% if forloop.last %} pru-hero__badge-sep--trail{% endif %}" aria-hidden="true"> &bull; </span>
+              {%- endunless -%}
+              <span class="pru-hero__badge-item{% if forloop.last %} pru-hero__badge-item--last{% endif %}">{{ pru_badge_part | strip | escape }}</span>
+            {%- endfor -%}
+          {%- else -%}
+            <span>{{ section.settings.hero_badge | escape }}</span>
+          {%- endif -%}
         </div>
       {%- endif -%}
 

@@ -3217,4 +3217,36 @@ h1.pru-all-puppies-title {
     align-items: flex-start;
   }
 }
+
+
+/* Hero trust badge: keep each phrase together; on phones show two balanced lines
+   (Family-Owned • Vetted Breeders / Health Guaranteed) with the trailing bullet hidden. */
+.pru-hero__badge {
+  flex-wrap: wrap;
+  row-gap: 0.1rem;
+}
+
+.pru-hero__badge-item {
+  white-space: nowrap;
+}
+
+.pru-hero__badge-sep {
+  white-space: pre;
+}
+
+@media (max-width: 520px) {
+  .pru-hero__badge {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    padding: 0.45rem 1rem;
+  }
+
+  .pru-hero__badge-item--last {
+    flex-basis: 100%;
+  }
+
+  .pru-hero__badge-sep--trail {
+    display: none;
+  }
+}
 </style>
