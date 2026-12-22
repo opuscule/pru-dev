@@ -30,18 +30,6 @@
         {{ section.settings.hero_subtitle | default: "Safe nationwide delivery or personal pickup. We'll guide you every step of the way." | escape }}
       </p>
 
-      <div class="pru-hero__ctas">
-        <a
-          href="{{ section.settings.hero_primary_cta_url | default: '/collections/all' }}"
-          class="pru-btn pru-btn-primary"
-        >
-          {{ section.settings.hero_primary_cta_label | default: 'Browse Available Puppies' | escape }}
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
-          </svg>
-        </a>
-      </div>
-
     </div>
 
     <div class="pru-hero__media">
@@ -67,52 +55,14 @@
         >
       {%- endif -%}
     </div>
-
-      <form id="pru-quick-finder" class="pru-finder" aria-label="Quick Puppy Finder">
-        <div class="pru-finder__grid">
-          <label class="pru-finder__field" for="pru-finder-breed">
-            <span class="pru-finder__label">Breed</span>
-            <select id="pru-finder-breed" class="pru-finder__select" name="breed">
-              <option value="/collections/all">Breed</option>
-              {%- for collection in collections -%}
-                {%- assign active_breed_count = collection.products | where: 'available', true | size -%}
-                {%- if active_breed_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
-                  <option value="{{ collection.url }}">{{ collection.title | escape }}</option>
-                {%- endif -%}
-              {%- endfor -%}
-            </select>
-          </label>
-
-          <label class="pru-finder__field" for="pru-finder-sex">
-            <span class="pru-finder__label">Gender</span>
-            <select id="pru-finder-sex" class="pru-finder__select" name="sex">
-              <option value="">Gender</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-            </select>
-          </label>
-
-          <label class="pru-finder__field" for="pru-finder-ready">
-            <span class="pru-finder__label">Availability</span>
-            <select id="pru-finder-ready" class="pru-finder__select" name="ready">
-              <option value="">Availability</option>
-              <option value="1">Ready Now (8+ wks)</option>
-            </select>
-          </label>
-
-          <button type="submit" class="pru-btn pru-btn-primary pru-finder__btn">
-            Find Puppies
-          </button>
-        </div>
-      </form>
     </div>
   </div>
 </section>
-{%- comment -%} SB-51: Quick Puppy Finder with three dropdowns (Breed, Gender, Availability) on one row inside the white search bar. {%- endcomment -%}
+{%- comment -%} SB-51: Quick Puppy Finder with three dropdowns (Breed, Gender, Availability) on one row inside the white search bar. SB-63: finder now sits below Our Newest Additions, so selectors are scoped to #pru-quick-finder / #pru-home-search. {%- endcomment -%}
 <style>
-  #homepage-hero .pru-finder__grid { gap: 6px; }
-  #homepage-hero .pru-finder__field { min-width: 0; }
-  #homepage-hero .pru-finder__select { min-width: 0; }
+  #pru-quick-finder .pru-finder__grid { gap: 6px; }
+  #pru-quick-finder .pru-finder__field { min-width: 0; }
+  #pru-quick-finder .pru-finder__select { min-width: 0; }
   /* SB-60: one clean label per dropdown (Breed / Gender / Availability); micro-labels kept for screen readers only. */
   #pru-quick-finder .pru-finder__field {
     position: relative;
@@ -141,38 +91,49 @@
     min-height: 48px;
   }
   @media (min-width: 640px) {
-    #homepage-hero .pru-finder__grid {
+    #pru-quick-finder .pru-finder__grid {
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1.15fr) auto;
     }
   }
-  @media (min-width: 768px) and (max-width: 959px) {
-    #homepage-hero .pru-hero__content { order: 1; }
-    #homepage-hero .pru-finder { order: 2; width: 100%; max-width: 760px; }
-    #homepage-hero .pru-hero__media { order: 3; }
-  }
-  @media (min-width: 960px) {
-    #homepage-hero .pru-hero__grid {
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-      grid-template-areas:
-        "copy media"
-        "finder finder";
-      row-gap: 2rem;
-    }
-    #homepage-hero .pru-hero__content { grid-area: copy; }
-    #homepage-hero .pru-hero__media { grid-area: media; }
-    #homepage-hero .pru-finder {
-      grid-area: finder;
-      width: 100%;
-      max-width: 1000px;
-      margin-inline: auto;
-    }
+
+  /* SB-63: hero now ends with the intro line; tighten the join into Our Newest Additions. */
+  #homepage-hero .pru-hero__subtitle { margin-bottom: 0; }
+  @media (min-width: 768px) {
+    #homepage-hero { padding-bottom: 1rem; }
+    #newest-additions { padding-top: 2rem; }
   }
   @media (max-width: 767px) {
-    #homepage-hero .pru-finder {
-      width: calc(100% - 40px);
-      margin: 0 20px 30px;
-    }
-    #homepage-hero .pru-hero__content { padding-bottom: 16px; }
+    #homepage-hero .pru-hero__content { padding-bottom: 4px; }
+    #newest-additions { padding-top: 1.5rem; }
+  }
+
+  /* SB-63: Browse Available Puppies + Quick Puppy Finder, centered below the newest-puppies carousel. */
+  #pru-home-search {
+    background-color: var(--color-cream, #EAE3D2);
+    padding: 0 0 3.5rem;
+  }
+  #newest-additions { padding-bottom: 2.25rem; }
+  #pru-home-search .pru-home-search__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  #pru-home-search .pru-hero__ctas {
+    justify-content: center;
+    margin-bottom: 0;
+    width: 100%;
+  }
+  #pru-home-search .pru-finder {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  @media (max-width: 767px) {
+    #newest-additions { padding-bottom: 1.25rem; }
+    #pru-home-search { padding-bottom: 2rem; }
+    #pru-home-search .pru-home-search__inner { gap: 1rem; }
+    #pru-home-search .pru-hero__ctas .pru-btn { width: 100%; }
   }
 </style>
 {%- comment -%} Single-row horizontal carousel for Our Newest Additions (scoped to #newest-additions). {%- endcomment -%}
@@ -591,6 +552,63 @@
         <a href="/pages/contact" class="pru-btn pru-btn-primary">Ask About Upcoming Litters</a>
       </div>
     {%- endif -%}
+  </div>
+</section>
+
+{%- comment -%} SB-63: Browse Available Puppies button + Quick Puppy Finder moved below Our Newest Additions so visitors see puppies right away. {%- endcomment -%}
+<section id="pru-home-search" class="pru-home-search" aria-label="Browse available puppies">
+  <div class="pru-container">
+    <div class="pru-home-search__inner">
+      <div class="pru-hero__ctas">
+        <a
+          href="{{ section.settings.hero_primary_cta_url | default: '/collections/all' }}"
+          class="pru-btn pru-btn-primary"
+        >
+          {{ section.settings.hero_primary_cta_label | default: 'Browse Available Puppies' | escape }}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+          </svg>
+        </a>
+      </div>
+
+      <form id="pru-quick-finder" class="pru-finder" aria-label="Quick Puppy Finder">
+        <div class="pru-finder__grid">
+          <label class="pru-finder__field" for="pru-finder-breed">
+            <span class="pru-finder__label">Breed</span>
+            <select id="pru-finder-breed" class="pru-finder__select" name="breed">
+              <option value="/collections/all">Breed</option>
+              {%- for collection in collections -%}
+                {%- assign active_breed_count = collection.products | where: 'available', true | size -%}
+                {%- if active_breed_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
+                  <option value="{{ collection.url }}">{{ collection.title | escape }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+          </label>
+
+          <label class="pru-finder__field" for="pru-finder-sex">
+            <span class="pru-finder__label">Gender</span>
+            <select id="pru-finder-sex" class="pru-finder__select" name="sex">
+              <option value="">Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </label>
+
+          <label class="pru-finder__field" for="pru-finder-ready">
+            <span class="pru-finder__label">Availability</span>
+            <select id="pru-finder-ready" class="pru-finder__select" name="ready">
+              <option value="">Availability</option>
+              <option value="1">Ready Now (8+ wks)</option>
+            </select>
+          </label>
+
+          <button type="submit" class="pru-btn pru-btn-primary pru-finder__btn">
+            Find Puppies
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 </section>
 
