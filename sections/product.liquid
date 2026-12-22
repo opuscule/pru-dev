@@ -259,6 +259,8 @@
     /* Details row */
     .pru-pd__details { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; margin-top: 28px; }
     .pru-pd-panel { padding: 28px 30px; }
+    .pru-pd-panel--included > .pru-pd-eyebrow { display: flex; justify-content: center; }
+    .pru-pd-panel--included > .pru-pd-h2 { text-align: center; }
     .pru-pd-about { font-size: 0.975rem; line-height: 1.7; }
     .pru-pd-about p { margin: 0 0 12px; }
     .pru-pd-about a { color: #2B5F88; font-weight: 600; }
@@ -846,7 +848,7 @@
         {%- endif -%}
       </div>
 
-      <div class="pru-pd-card pru-pd-panel">
+      <div class="pru-pd-card pru-pd-panel pru-pd-panel--included">
         <span class="pru-pd-eyebrow">Peace of Mind</span>
         <h2 class="pru-pd-h2">Included With Every Puppy</h2>
         <ul class="pru-pd-check">
