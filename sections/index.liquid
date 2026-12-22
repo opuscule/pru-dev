@@ -265,9 +265,11 @@
       <h2 class="pru-section-title pru-newest-title">
         {{ section.settings.newest_heading | default: 'Our Newest Additions' | escape }}
       </h2>
-      <p class="pru-section-sub">
-        {{ section.settings.newest_subheading | default: 'Meet our currently available puppies. Every pup is vet-examined, socialized around families, and backed by our health guarantee.' | escape }}
-      </p>
+      {%- if section.settings.newest_subheading != blank -%}
+        <p class="pru-section-sub">
+          {{ section.settings.newest_subheading | escape }}
+        </p>
+      {%- endif -%}
     </div>
 
     {%- assign newest_shown = 0 -%}
@@ -1087,8 +1089,7 @@
     {
       "type": "textarea",
       "id": "newest_subheading",
-      "label": "Newest additions subheading",
-      "default": "Meet our currently available puppies. Every pup is vet-examined, socialized around families, and backed by our health guarantee."
+      "label": "Newest additions subheading"
     },
     {
       "type": "text",
