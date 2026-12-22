@@ -1,3 +1,7 @@
+{%- comment -%} Homepage only: Browse by Lifestyle sits between the trust bar (Medium Cream page background) and How It Works (Medium Cream), so it uses a White band to keep the alternating rhythm. {%- endcomment -%}
+<style>
+  #browse-by-lifestyle.pru-lifestyle { background-color: #FFFFFF; }
+</style>
 <section id="homepage-hero" class="pru-hero">
   <div class="pru-container">
     <div class="pru-hero__grid">
@@ -661,8 +665,9 @@
   </div>
 </div>
 
+{% render 'browse-by-lifestyle', heading: section.settings.lifestyle_heading, subheading: section.settings.lifestyle_subheading %}
 
-{%- comment -%} Slim link banner to /pages/how-to-purchase, replacing the former 3-card How Bringing Your Puppy Home Works section. Sits on a White band between the trust bar (Medium Cream page background, white card) and Soft Cream The Puppys R Us Difference, keeping the alternating rhythm after the White Browse by Lifestyle band was removed. {%- endcomment -%}
+{%- comment -%} Slim link banner to /pages/how-to-purchase, replacing the former 3-card How Bringing Your Puppy Home Works section. Sits on the Medium Cream band between White Browse by Lifestyle and Soft Cream The Puppys R Us Difference. {%- endcomment -%}
 <section id="how-it-works" class="pru-hiw-banner" aria-labelledby="pru-hiw-banner-title">
   <div class="pru-container">
     <div class="pru-hiw-banner__bar">
@@ -678,7 +683,7 @@
 </section>
 <style>
   #how-it-works.pru-hiw-banner {
-    background-color: #FFFFFF;
+    background-color: #EAE3D2;
     padding: 28px 0;
   }
   #how-it-works .pru-hiw-banner__bar {
@@ -1057,6 +1062,18 @@
       "id": "steps_subheading",
       "label": "How it works subheading",
       "default": "Three clear steps from finding your match to welcoming a healthy, happy puppy into your arms."
+    },
+    {
+      "type": "text",
+      "id": "lifestyle_heading",
+      "label": "Browse by Lifestyle heading",
+      "default": "Browse by Lifestyle"
+    },
+    {
+      "type": "textarea",
+      "id": "lifestyle_subheading",
+      "label": "Browse by Lifestyle subheading",
+      "default": "Every home is different. Start with the lifestyle that fits your family and discover puppies raised with love by vetted family breeders."
     },
     {
       "type": "text",
