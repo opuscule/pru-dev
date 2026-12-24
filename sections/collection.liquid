@@ -185,6 +185,31 @@
                     {%- assign pru_seo_heading = 'About ' | append: collection.title -%}
                     {%- if collection.handle == 'all' or collection.title == 'Products' or collection.title == 'All' or collection.title == 'all' or collection.title == 'Home Page' -%}
                         {%- assign pru_seo_heading = 'About Our Puppies' -%}
+                    {%- else -%}
+                        {%- comment -%} Pluralize singular breed names in the About heading only. Collection titles stay unchanged. {%- endcomment -%}
+                        {%- assign pru_about_name = collection.title -%}
+                        {%- case collection.handle -%}
+                            {%- when 'maltese', 'havanese' -%}
+                                {%- assign pru_about_name = collection.title -%}
+                            {%- when 'siberian-husky' -%}
+                                {%- assign pru_about_name = 'Siberian Huskies' -%}
+                            {%- when 'morkie' -%}
+                                {%- assign pru_about_name = 'Morkies' -%}
+                            {%- when 'shih-tzu' -%}
+                                {%- assign pru_about_name = 'Shih Tzus' -%}
+                            {%- when 'shiba-inu' -%}
+                                {%- assign pru_about_name = 'Shiba Inus' -%}
+                            {%- else -%}
+                                {%- assign pru_last = collection.title | slice: -1, 1 | downcase -%}
+                                {%- if pru_last == 's' -%}
+                                    {%- assign pru_about_name = collection.title -%}
+                                {%- else -%}
+                                    {%- assign pru_about_name = collection.title | append: 's' -%}
+                                {%- endif -%}
+                        {%- endcase -%}
+                        {%- if collection.handle != 'orderly-emails-recommended-products' -%}
+                            {%- assign pru_seo_heading = 'About ' | append: pru_about_name -%}
+                        {%- endif -%}
                     {%- endif -%}
                     <div class="pru-coll-seo-wrap">
                         <div class="pru-coll-seo">
