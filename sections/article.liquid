@@ -1,104 +1,272 @@
-{% comment %}
-  This section is used in the article template to render the article page, which
-  displays the full content of the blog post and can optionally include a
-  comments section for customers (not shown in this example).
+{%- comment -%}
+  Article page — styled to match the redesigned Learning Center (Option B).
+{%- endcomment -%}
+{%- liquid
+  assign words = article.content | strip_html | strip | split: ' ' | size
+  assign mins = words | plus: 100 | divided_by: 200
+  if mins < 1
+    assign mins = 1
+  endif
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/article
-{% endcomment %}
+  assign topic_label = ''
+  for tag in article.tags
+    assign t = tag | downcase | strip | remove_first: 'lc:' | replace: '&', 'and'
+    if t == 'getting ready' or t == 'getting ready for a puppy' or t == 'ready'
+      assign topic_label = 'Getting Ready for a Puppy'
+      break
+    elsif t == 'puppy care and health' or t == 'care and health' or t == 'care' or t == 'health'
+      assign topic_label = 'Puppy Care & Health'
+      break
+    elsif t == 'life with your puppy' or t == 'life together' or t == 'life'
+      assign topic_label = 'Life With Your Puppy'
+      break
+    elsif t == 'breed guides' or t == 'breeds' or t == 'breed'
+      assign topic_label = 'Breed Guides'
+      break
+    elsif t == 'holidays and travel' or t == 'holiday' or t == 'holidays' or t == 'travel'
+      assign topic_label = 'Holidays & Travel'
+      break
+    endif
+  endfor
 
-<section class="article-page py-16 bg-[var(--color-bg-light)]" style="padding-bottom:200px;margin-bottom:-200px">
-  <div class="max-w-[var(--width-container-content)] mx-auto px-4">
-    
-    <article class="w-full max-w-2xl mx-auto bg-white rounded-3xl p-6">
-      
-      {%- comment -%} Featured Image {%- endcomment -%}
-      {% if article.image %}
-        <div class="mb-6">
-          {{ article.image | image_url: width: 700 | image_tag: class: "w-full h-auto rounded-2xl object-cover" }}
+  assign h_key = '|' | append: article.handle | append: '|'
+  if topic_label == ''
+    if '|five-questions-to-determine-if-you-re-ready-for-a-puppy|seven-great-reasons-to-get-a-puppy|small-medium-or-large-choosing-the-right-size-dog-breed|' contains h_key
+      assign topic_label = 'Getting Ready for a Puppy'
+    elsif '|what-should-i-feed-my-puppy|the-importance-of-veterinarian-visits-for-your-puppy|signs-your-puppy-may-not-feel-well|what-to-expect-in-your-new-puppys-first-year|' contains h_key
+      assign topic_label = 'Puppy Care & Health'
+    elsif '|why-does-my-puppy-stare-at-me|sharing-your-bed-with-your-puppy-pros-and-cons|' contains h_key
+      assign topic_label = 'Life With Your Puppy'
+    elsif '|beagles-are-bundles-of-enthusiasm|australian-shepherds-brainy-go-getters|understanding-aussiedoodles|' contains h_key
+      assign topic_label = 'Breed Guides'
+    elsif '|holiday-car-travel-tips-for-road-tripping-with-your-dog|tips-for-protecting-your-pets-this-holiday-season|' contains h_key
+      assign topic_label = 'Holidays & Travel'
+    endif
+  endif
+-%}
+
+<div class="pru-art">
+  <div class="pru-art-wrap">
+    <a href="/pages/learning-center" class="pru-art-back"><span aria-hidden="true">←</span> Back to Learning Center</a>
+
+    <header class="pru-art-head">
+      {%- if topic_label != '' -%}
+        <span class="pru-art-tag">{{ topic_label }}</span>
+      {%- endif -%}
+      <h1 class="pru-art-h1">{{ article.title | escape }}</h1>
+      <span class="pru-art-underline" aria-hidden="true"></span>
+      <p class="pru-art-meta">
+        {%- if article.author != blank -%}<span>By {{ article.author | replace: 'Amy Smith', 'Amy' }}</span><span aria-hidden="true"> · </span>{%- endif -%}
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%b %d, %Y' }}</time><span aria-hidden="true"> · </span><span>{{ mins }} min read</span>
+      </p>
+    </header>
+
+    <article class="pru-art-card">
+      {%- if article.image -%}
+        <div class="pru-art-media">
+          {{ article.image | image_url: width: 1600 | image_tag: class: 'pru-art-img', alt: article.image.alt | default: article.title, loading: 'eager', widths: '400, 600, 800, 1200, 1600', sizes: '(min-width: 860px) 800px, 100vw' }}
         </div>
-      {% endif %}
-
-      {%- comment -%} Title {%- endcomment -%}
-      <h1 class="text-3xl md:text-6xl font-normal tracking-tight text-gray-900 mb-4 leading-tight">
-        {{ article.title }}
-      </h1>
-
-      {%- comment -%} Meta Information {%- endcomment -%}
-      <div class="flex items-center gap-2 text-gray-600 mb-6 text-sm">
-        <span class="font-bold text-gray-900">Amy</span>
-        <span>•</span>
-        {% assign date = article.published_at | date: "%b. %d, %Y" %}
-        <span>{{ date }}</span>
-        {% if article.tags.size > 0 %}
-          <span>•</span>
-          <span>{{ article.tags.first | capitalize }}</span>
-        {% endif %}
-      </div>
-
-      {%- comment -%} Article Content {%- endcomment -%}
-      <div class="article-content prose prose-lg max-w-none leading-relaxed" style="color: var(--color-body-copy);">
+      {%- endif -%}
+      <div class="pru-art-body rte">
         {{ article.content }}
       </div>
-
     </article>
 
+    <nav class="pru-art-nav" aria-label="Article navigation">
+      {%- if blog.previous_article -%}
+        <a href="{{ blog.previous_article.url }}" class="pru-art-nav__link pru-art-nav__link--prev"><span class="pru-art-nav__dir">← Newer article</span><span class="pru-art-nav__title">{{ blog.previous_article.title | escape }}</span></a>
+      {%- endif -%}
+      {%- if blog.next_article -%}
+        <a href="{{ blog.next_article.url }}" class="pru-art-nav__link pru-art-nav__link--next"><span class="pru-art-nav__dir">Older article →</span><span class="pru-art-nav__title">{{ blog.next_article.title | escape }}</span></a>
+      {%- endif -%}
+    </nav>
+
+    {%- assign more_count = 0 -%}
+    {%- capture more_cards -%}
+      {%- for a in blog.articles -%}
+        {%- if a.id != article.id and more_count < 3 -%}
+          {%- assign more_count = more_count | plus: 1 -%}
+          <a href="{{ a.url }}" class="pru-art-more__card" aria-label="Read article: {{ a.title | escape }}">
+            <span class="pru-art-more__thumb">
+              {%- if a.image -%}
+                {{ a.image | image_url: width: 600 | image_tag: class: 'pru-art-more__img', alt: a.image.alt | default: a.title, loading: 'lazy', widths: '200, 300, 450, 600' }}
+              {%- endif -%}
+            </span>
+            <span class="pru-art-more__title">{{ a.title | escape }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    {%- if more_count > 0 -%}
+      <section class="pru-art-more">
+        <div class="pru-art-more__head">
+          <h2 class="pru-art-h2">More from the Learning Center</h2>
+          <span class="pru-art-underline" aria-hidden="true"></span>
+        </div>
+        <div class="pru-art-more__grid">
+          {{ more_cards }}
+        </div>
+        <div class="pru-art-more__all"><a href="/pages/learning-center" class="pru-art-more__all-link">See all Learning Center articles <span aria-hidden="true">→</span></a></div>
+      </section>
+    {%- endif -%}
   </div>
-</section>
 
-
+  <section class="pru-art-close">
+    <div class="pru-art-wrap">
+      <div class="pru-art-banner">
+        <h2 class="pru-art-banner__title">Ready to Meet Your Puppy?</h2>
+        <span class="pru-art-underline" aria-hidden="true"></span>
+        <div class="pru-art-banner__actions">
+          <a href="/collections/all?sort_by=created-descending" class="pru-art-btn">Browse Available Puppies</a>
+          <a href="/pages/contact" class="pru-art-btn pru-art-btn--light">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
 {% stylesheet %}
-  .article-content {
-    line-height: 1.7;
-    color: var(--color-body-copy);
+  .pru-art {
+    background: #EAE3D2;
+    color: #4B5563;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    padding-top: 26px;
   }
-  
-  .article-content h2,
-  .article-content h3,
-  .article-content h4 {
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    font-weight: 600;
-    color: var(--color-body-copy);
-    line-height: 1.15;
-  }
-  .article-content h2 {
-    font-size: 2.5em;
+  .pru-art *, .pru-art *::before, .pru-art *::after { box-sizing: border-box; }
+  .pru-art-wrap { max-width: 848px; margin: 0 auto; padding: 0 24px; }
 
+  .pru-art-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #2B5F88;
+    text-decoration: none;
+    padding: 6px 0;
   }
-  .article-content h3 {
-    font-size:2.25em;
+  .pru-art-back:hover { color: #204462; text-decoration: underline; text-underline-offset: 3px; }
+  .pru-art-back:focus-visible, .pru-art-more__card:focus-visible, .pru-art-nav__link:focus-visible, .pru-art-btn:focus-visible { outline: 3px solid rgba(43, 95, 136, 0.35); outline-offset: 2px; }
+
+  .pru-art-head { text-align: center; padding: 18px 0 24px; }
+  .pru-art-tag {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: #2B5F88;
+    background: #E6F0F7;
+    border-radius: 999px;
+    padding: 4px 12px;
+    line-height: 1.4;
+    margin-bottom: 12px;
   }
-  
-  .article-content p {
-    margin-bottom: 1.25rem;
-    color: var(--color-body-copy);
+  .pru-art-h1 {
+    font-family: "Amatic SC", "Bradley Hand", cursive;
+    font-weight: 700;
+    color: #204462;
+    font-size: clamp(2.9rem, 5.5vw, 4.4rem);
+    line-height: 1.02;
+    margin: 0;
+    letter-spacing: 0;
+    text-wrap: balance;
   }
-  
-  .article-content ul,
-  .article-content ol {
-    margin-bottom: 1.25rem;
-    padding-left: 1.5rem;
-    color: var(--color-body-copy);
-    list-style-type: auto;
+  .pru-art-underline { display: block; width: 52px; height: 3px; background: #EE6A5C; border-radius: 2px; margin: 14px auto 0; }
+  .pru-art-meta { margin: 14px 0 0; font-size: 0.84rem; color: #4B5563; }
+
+  .pru-art-card { background: #FFFFFF; border: 1px solid #E2DAC8; border-radius: 16px; overflow: hidden; }
+  .pru-art-media { background: #F3EFE4; line-height: 0; }
+  .pru-art-img { width: 100%; height: auto; max-height: 520px; object-fit: cover; display: block; }
+  .pru-art-body { padding: 30px 40px 38px; color: #374151; font-size: 1.05rem; line-height: 1.8; }
+  .pru-art-body p { margin: 0 0 1.15em; color: #374151; }
+  .pru-art-body h2, .pru-art-body h3, .pru-art-body h4 {
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    color: #204462;
+    line-height: 1.3;
+    margin: 1.8em 0 0.6em;
   }
-  .article-content ul {
-    list-style-type: disc;
+  .pru-art-body h2 { font-size: 1.4rem; }
+  .pru-art-body h3 { font-size: 1.2rem; }
+  .pru-art-body h4 { font-size: 1.08rem; }
+  .pru-art-body > :first-child { margin-top: 0; }
+  .pru-art-body a { color: #2B5F88; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .pru-art-body a:hover { color: #204462; }
+  .pru-art-body ul, .pru-art-body ol { margin: 0 0 1.15em; padding-left: 1.4em; }
+  .pru-art-body ul { list-style: disc; }
+  .pru-art-body ol { list-style: decimal; }
+  .pru-art-body li { margin-bottom: 0.4em; }
+  .pru-art-body li::marker { color: #2B5F88; }
+  .pru-art-body strong, .pru-art-body b { color: #1F2937; }
+  .pru-art-body blockquote { border-left: 4px solid #EE6A5C; background: #F3EFE4; border-radius: 0 12px 12px 0; padding: 12px 18px; margin: 1.4em 0; font-style: italic; }
+  .pru-art-body img { max-width: 100%; height: auto; border-radius: 12px; }
+  .pru-art-body iframe { max-width: 100%; }
+
+  .pru-art-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .pru-art-nav__link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    padding: 14px 16px;
+    text-decoration: none;
   }
-  
-  
-  .article-content blockquote {
-    border-left: 4px solid var(--color-primary);
-    padding-left: 1rem;
-    margin: 1.5rem 0;
-    font-style: italic;
-    color: var(--color-body-copy);
+  .pru-art-nav__link--next { text-align: right; grid-column: 2; }
+  .pru-art-nav__dir { font-size: 0.76rem; font-weight: 700; color: #2B5F88; }
+  .pru-art-nav__title { font-size: 0.9rem; font-weight: 600; color: #204462; line-height: 1.35; }
+
+  .pru-art-more { padding: 44px 0 8px; }
+  .pru-art-more__head { text-align: center; margin-bottom: 22px; }
+  .pru-art-h2 { font-family: "Amatic SC", "Bradley Hand", cursive; font-weight: 700; color: #204462; font-size: clamp(2.4rem, 4.5vw, 3.2rem); line-height: 1; margin: 0; }
+  .pru-art-more__head .pru-art-underline { margin-top: 8px; }
+  .pru-art-more__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .pru-art-more__card { display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E2DAC8; border-radius: 16px; overflow: hidden; text-decoration: none; transition: box-shadow .2s ease; }
+  .pru-art-more__card:hover { box-shadow: 0 8px 22px rgba(32, 68, 98, 0.10); }
+  .pru-art-more__thumb { display: block; aspect-ratio: 3 / 2; background: #F3EFE4; overflow: hidden; }
+  .pru-art-more__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pru-art-more__title { display: block; padding: 12px 14px 14px; font-weight: 700; font-size: 0.92rem; line-height: 1.35; color: #204462; }
+  .pru-art-more__all { text-align: center; margin-top: 18px; }
+  .pru-art-more__all-link { font-weight: 700; font-size: 0.92rem; color: #2B5F88; text-decoration: none; }
+  .pru-art-more__all-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .pru-art-close { padding: 40px 0 64px; }
+  .pru-art-banner { background: #204462; border-radius: 16px; padding: 38px 32px; text-align: center; }
+  .pru-art-banner__title { font-family: "Amatic SC", "Bradley Hand", cursive; font-weight: 700; color: #FFFFFF; font-size: clamp(2.4rem, 4vw, 3.25rem); line-height: 1; margin: 0; }
+  .pru-art-banner .pru-art-underline { margin: 10px auto 20px; }
+  .pru-art-banner__actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .pru-art-btn { display: inline-block; background: #EE6A5C; color: #FFFFFF; font-weight: 700; font-size: 0.9rem; border-radius: 999px; padding: 11px 20px; text-decoration: none; line-height: 1.2; transition: background .2s ease; }
+  .pru-art-btn:hover { background: #D8574A; color: #FFFFFF; }
+  .pru-art-btn--light { background: transparent; color: #FFFFFF; border: 2px solid rgba(255, 255, 255, 0.75); padding: 9px 20px; }
+  .pru-art-btn--light:hover { background: #FFFFFF; color: #204462; }
+
+  @media (max-width: 699px) {
+    .pru-art { padding-top: 14px; }
+    .pru-art-wrap { padding: 0 14px; }
+    .pru-art-head { padding: 12px 0 18px; }
+    .pru-art-underline { margin-top: 10px; }
+    .pru-art-body { padding: 20px 18px 26px; font-size: 1rem; line-height: 1.75; }
+    .pru-art-body h2 { font-size: 1.25rem; }
+    .pru-art-body h3 { font-size: 1.12rem; }
+    .pru-art-img { max-height: 320px; }
+    .pru-art-nav { grid-template-columns: 1fr; }
+    .pru-art-nav__link--next { text-align: left; grid-column: auto; }
+    .pru-art-more { padding-top: 34px; }
+    .pru-art-more__grid { grid-template-columns: 1fr; gap: 10px; }
+    .pru-art-more__card { flex-direction: row; align-items: center; padding: 10px; gap: 12px; }
+    .pru-art-more__thumb { flex: 0 0 auto; width: 96px; aspect-ratio: 1 / 1; border-radius: 12px; }
+    .pru-art-more__title { padding: 0; font-size: 0.92rem; }
+    .pru-art-close { padding: 32px 0 44px; }
+    .pru-art-banner { padding: 28px 18px; }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:general.article",
+  "name": "Article",
   "settings": []
 }
 {% endschema %}
