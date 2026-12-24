@@ -8,13 +8,13 @@
  * ------------------------------------------------------------
  */
 {
-    "sections": {
-        "main": {
-            "type": "page-terms",
-            "settings": {}
-        }
-    },
-    "order": [
-        "main"
-    ]
+  "sections": {
+    "main": {
+      "type": "page-legal",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
 }
