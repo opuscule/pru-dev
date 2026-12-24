@@ -2,11 +2,6 @@
   Article page — styled to match the redesigned Learning Center (Option B).
 {%- endcomment -%}
 {%- liquid
-  assign words = article.content | strip_html | strip | split: ' ' | size
-  assign mins = words | plus: 100 | divided_by: 200
-  if mins < 1
-    assign mins = 1
-  endif
 
   assign topic_label = ''
   for tag in article.tags
@@ -57,7 +52,7 @@
       <span class="pru-art-underline" aria-hidden="true"></span>
       <p class="pru-art-meta">
         {%- if article.author != blank -%}<span>By {{ article.author | replace: 'Amy Smith', 'Amy' }}</span><span aria-hidden="true"> · </span>{%- endif -%}
-        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%b %d, %Y' }}</time><span aria-hidden="true"> · </span><span>{{ mins }} min read</span>
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%b %d, %Y' }}</time>
       </p>
     </header>
 
