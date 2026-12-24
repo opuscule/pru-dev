@@ -101,14 +101,14 @@
   }
   .pru-lg-pill:hover { border-color: #2B5F88; color: #2B5F88; }
   .pru-lg-pill.is-active { background: #204462; border-color: #204462; color: #FFFFFF; }
-  .pru-lg-pill:focus-visible, .pru-lg-btn:focus-visible, .pru-lg-body a:focus-visible, .pru-lg-body summary:focus-visible { outline: 3px solid rgba(43, 95, 136, 0.35); outline-offset: 2px; }
+  .pru-lg-pill:focus-visible, .pru-lg-btn:focus-visible, .pru-lg-body a:focus-visible { outline: 3px solid rgba(43, 95, 136, 0.35); outline-offset: 2px; }
 
   .pru-lg-main { padding: 32px 0 64px; }
   .pru-lg-card { background: #FFFFFF; border: 1px solid #E2DAC8; border-radius: 16px; padding: 36px 44px 40px; }
 
   .pru-lg-body { color: #374151; font-size: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
   .pru-lg-body p { margin: 0 0 1.05em; }
-  .pru-lg-body .tg-last-updated-date { color: #6B7280; font-size: 0.86rem; font-weight: 600; margin-bottom: 1.4em; }
+  .pru-lg-body .pru-lg-updated { color: #6B7280; font-size: 0.86rem; font-weight: 600; margin-bottom: 1.4em; }
   .pru-lg-body h2 {
     font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
     font-weight: 700;
@@ -129,39 +129,6 @@
   .pru-lg-body a { color: #2B5F88; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
   .pru-lg-body a:hover { color: #204462; }
   .pru-lg-body strong, .pru-lg-body b { color: #1F2937; }
-
-  .pru-lg-body .accordions { display: grid; gap: 10px; margin: 14px 0 22px; }
-  .pru-lg-body details.accordion { background: #F3EFE4; border: 1px solid #E2DAC8; border-radius: 12px; overflow: hidden; }
-  .pru-lg-body details.accordion[open] { background: #FFFFFF; border-color: #C9D9E6; }
-  .pru-lg-body summary.accordion-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px 16px;
-    cursor: pointer;
-    list-style: none;
-  }
-  .pru-lg-body summary.accordion-summary::-webkit-details-marker { display: none; }
-  .pru-lg-body summary.accordion-summary::marker { content: ""; }
-  .pru-lg-body details.accordion[open] > summary.accordion-summary { background: #E6F0F7; }
-  .pru-lg-body summary.accordion-summary::after {
-    content: "";
-    flex: 0 0 auto;
-    width: 9px;
-    height: 9px;
-    border-right: 2px solid #2B5F88;
-    border-bottom: 2px solid #2B5F88;
-    transform: rotate(45deg);
-    margin-top: -4px;
-    transition: transform .2s ease;
-  }
-  .pru-lg-body details.accordion[open] > summary.accordion-summary::after { transform: rotate(-135deg); margin-top: 4px; }
-  .pru-lg-body .accordion-content { padding: 14px 16px 6px; }
-  .pru-lg-body .accordion-section { margin-bottom: 12px; }
-  .pru-lg-body .accordion-section-content { color: #374151; font-size: 0.95rem; }
-  .pru-lg-body .accordion-section-content ul { margin-bottom: 0; }
-  .pru-lg-body .table-responsive { overflow-x: auto; }
 
   .pru-lg-contact {
     margin-top: 24px;
@@ -191,8 +158,7 @@
     .pru-lg-card { padding: 22px 18px 26px; }
     .pru-lg-body { font-size: 0.96rem; line-height: 1.7; }
     .pru-lg-body h2 { font-size: 1.2rem; margin-top: 1.6em; }
-    .pru-lg-body summary.accordion-summary { padding: 12px 14px; }
-    .pru-lg-contact { padding: 26px 18px 28px; margin-top: 18px; }
+      .pru-lg-contact { padding: 26px 18px 28px; margin-top: 18px; }
   }
 {% endstylesheet %}
 
