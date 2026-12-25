@@ -219,6 +219,18 @@
     </div>
   </section>
 
+  <section class="pru-lc-checklist">
+    <div class="pru-lc-wrap">
+      <div class="pru-lc-checklist__card">
+        <div class="pru-lc-checklist__copy">
+          <h2 class="pru-lc-checklist__title">New Puppy Checklist</h2>
+          <p class="pru-lc-checklist__note">See the exact NutriSource puppy food and everyday supplies we recommend before bringing your puppy home.</p>
+        </div>
+        <a href="/pages/new-puppy-checklist" class="pru-lc-checklist__btn">View Checklist <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="pru-lc-close">
     <div class="pru-lc-wrap">
       <div class="pru-lc-banner">
@@ -433,6 +445,50 @@
     .pru-lc-row__title { font-size: 0.92rem; }
     .pru-lc-close { padding: 6px 0 44px; }
     .pru-lc-banner { padding: 28px 18px; }
+  }
+
+  .pru-lc-checklist { padding: 0 0 36px; }
+  .pru-lc-checklist__card {
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .pru-lc-checklist__title {
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: #204462;
+    margin: 0 0 4px;
+  }
+  .pru-lc-checklist__note {
+    margin: 0;
+    color: #204462;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .pru-lc-checklist__btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #2B5F88;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+  .pru-lc-checklist__btn:hover { background: #204462; }
+  @media (max-width: 680px) {
+    .pru-lc-checklist__card { flex-direction: column; align-items: flex-start; padding: 18px; }
   }
 {% endstylesheet %}
 
