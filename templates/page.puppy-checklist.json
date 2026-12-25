@@ -11,7 +11,7 @@
   "sections": {
     "main": {
       "type": "page-puppy-checklist",
-      "settings": {}
+      "settings": { "amazon_affiliate_tag": "1246005-20" }
     }
   },
   "order": ["main"]
