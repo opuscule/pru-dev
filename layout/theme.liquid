@@ -191,7 +191,7 @@
                                         <ul class="pru-breeds-menu__list pru-breeds-menu__list--cols" role="list" aria-labelledby="breeds-menu-more">
                                             {%- for collection in pru_breed_collections -%}
                                                 {%- assign active_count = collection.products | where: 'available', true | size -%}
-                                                {%- if active_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
+                                                {%- if active_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'small-apartment-friendly' and collection.handle != 'hypoallergenic-low-shedding' and collection.handle != 'family-friendly' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
                                                     {%- unless pru_popular_handles contains collection.handle -%}
                                                         <li>
                                                             <a href="{{ collection.url }}" class="pru-nav__sublink">{{ collection.title }}</a>
@@ -318,7 +318,7 @@
                                     <ul class="pru-mobile-breeds__list" role="list">
                                         {%- for collection in pru_breed_collections -%}
                                             {%- assign active_count = collection.products | where: 'available', true | size -%}
-                                            {%- if active_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
+                                            {%- if active_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'small-apartment-friendly' and collection.handle != 'hypoallergenic-low-shedding' and collection.handle != 'family-friendly' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
                                                 {%- unless pru_popular_handles contains collection.handle -%}
                                                     <li><a href="{{ collection.url }}" class="pru-nav__sublink">{{ collection.title }}</a></li>
                                                 {%- endunless -%}

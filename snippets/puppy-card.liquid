@@ -18,7 +18,7 @@
   {%- assign hero = p.featured_image | default: p.images.first -%}
   {%- assign breed = nil -%}
   {%- for pru_c in p.collections -%}
-    {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
+    {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'small-apartment-friendly' and pru_c.handle != 'hypoallergenic-low-shedding' and pru_c.handle != 'family-friendly' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
       {%- assign breed = pru_c -%}
       {%- break -%}
     {%- endif -%}

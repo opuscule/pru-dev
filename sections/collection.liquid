@@ -83,7 +83,7 @@
                                             <span>All Puppies</span>
                                         </a>
                                         {% for c in collections %}
-                                            {% if c.products_count > 0 and c.handle != 'orderly-emails-recommended-products' and c.handle != 'all' and c.handle != 'frontpage' %}
+                                            {% if c.products_count > 0 and c.handle != 'orderly-emails-recommended-products' and c.handle != 'small-apartment-friendly' and c.handle != 'hypoallergenic-low-shedding' and c.handle != 'family-friendly' and c.handle != 'all' and c.handle != 'frontpage' %}
                                                 {%- assign pru_cur = false -%}
                                                 {%- if collection.handle == c.handle -%}{%- assign pru_cur = true -%}{%- endif -%}
                                                 <a
@@ -207,7 +207,7 @@
                                     {%- assign pru_about_name = collection.title | append: 's' -%}
                                 {%- endif -%}
                         {%- endcase -%}
-                        {%- if collection.handle != 'orderly-emails-recommended-products' -%}
+                        {%- if collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'small-apartment-friendly' and collection.handle != 'hypoallergenic-low-shedding' and collection.handle != 'family-friendly' -%}
                             {%- assign pru_seo_heading = 'About ' | append: pru_about_name -%}
                         {%- endif -%}
                     {%- endif -%}
@@ -796,6 +796,8 @@
                 if (sexParam === 'male' || sexParam === 'female') sex = sexParam;
                 var readyParam = (params.get('ready') || '').toLowerCase();
                 if (readyParam === '1' || readyParam === 'true' || readyParam === 'yes') ready = true;
+                var travelParam = (params.get('travel') || '').toLowerCase();
+                if (travelParam === 'ready') ready = true;
                 var sortParam = (params.get('sort') || '').toLowerCase();
                 if (SORTS.indexOf(sortParam) !== -1) sort = sortParam;
             } catch (e) {}

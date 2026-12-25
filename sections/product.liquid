@@ -353,7 +353,7 @@
         "additionalProperty": [
             {%- assign pru_breed = nil -%}
             {%- for pru_c in product.collections -%}
-                {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
+                {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'small-apartment-friendly' and pru_c.handle != 'hypoallergenic-low-shedding' and pru_c.handle != 'family-friendly' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
                     {%- assign pru_breed = pru_c -%}
                     {%- break -%}
                 {%- endif -%}
@@ -392,7 +392,7 @@
 {%- liquid
   assign pru_breed = nil
   for pru_c in product.collections
-    if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage'
+    if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'small-apartment-friendly' and pru_c.handle != 'hypoallergenic-low-shedding' and pru_c.handle != 'family-friendly' and pru_c.handle != 'all' and pru_c.handle != 'frontpage'
       assign pru_breed = pru_c
       break
     endif
@@ -1177,7 +1177,7 @@
 
 {%- assign current_collection = nil -%}
 {%- for pru_c in product.collections -%}
-    {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
+    {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'small-apartment-friendly' and pru_c.handle != 'hypoallergenic-low-shedding' and pru_c.handle != 'family-friendly' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
         {%- assign current_collection = pru_c -%}
         {%- break -%}
     {%- endif -%}
