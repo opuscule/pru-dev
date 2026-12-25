@@ -1,5 +1,5 @@
 {%- comment -%}
-  New Puppy Checklist — branded Amazon Associates page with interactive progress.
+  New Puppy Checklist — branded Amazon Associates page with interactive Got it checkmarks.
   Amazon links are verified product pages. If amazon_affiliate_tag is set, ?tag= is appended.
 {%- endcomment -%}
 {%- assign pru_tag = section.settings.amazon_affiliate_tag | strip -%}
@@ -15,23 +15,6 @@
       <span class="pru-npc__rule" aria-hidden="true"></span>
       <p class="pru-npc__intro">Homecoming day is almost here! Check off each puppy essential as you get it, and watch your progress fill up on the way to a happy first day home.</p>
     </header>
-
-    <div class="pru-npc__progress" data-progress>
-      <div class="pru-npc__progress-row">
-        <p class="pru-npc__progress-label"><span class="pru-npc__progress-name">Puppy Prep Progress</span> <span class="pru-npc__progress-count" data-progress-count aria-live="polite">0 of 19 ready</span></p>
-        <div class="pru-npc__progress-side">
-          <button type="button" class="pru-npc__reset" data-reset hidden>Reset</button>
-          <span class="pru-npc__pct" data-progress-pct>0%</span>
-        </div>
-      </div>
-      <div class="pru-npc__track" role="progressbar" aria-label="Puppy prep progress" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" data-progress-track>
-        <div class="pru-npc__fill" data-progress-fill></div>
-      </div>
-      <div class="pru-npc__celebrate" data-celebrate hidden>
-        <span class="pru-npc__confetti" data-confetti aria-hidden="true"></span>
-        <p class="pru-npc__celebrate-text">You&rsquo;re all set for puppy homecoming day!</p>
-      </div>
-    </div>
 
     <p class="pru-npc__disclosure">As an Amazon Associate, Puppys R Us earns from qualifying purchases. Every item below is something we genuinely recommend to help your new puppy settle in smoothly.</p>
 
@@ -484,91 +467,6 @@
     line-height: 1.55;
     color: #204462;
   }
-  .pru-npc__progress {
-    position: sticky;
-    top: 8px;
-    z-index: 20;
-    background: #FFFFFF;
-    border: 1px solid #E2DAC8;
-    border-radius: 16px;
-    padding: 10px 14px 12px;
-    margin: 0 0 16px;
-    box-shadow: 0 6px 18px rgba(32, 68, 98, 0.10);
-  }
-  .pru-npc__progress-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-  .pru-npc__progress-label { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
-  .pru-npc__progress-name { font-weight: 700; font-size: 0.95rem; color: #204462; }
-  .pru-npc__progress-count { font-size: 0.88rem; font-weight: 600; color: #2B5F88; }
-  .pru-npc__progress-side { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-  .pru-npc__reset {
-    background: none;
-    border: 0;
-    padding: 4px 2px;
-    font: inherit;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: #2B5F88;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  .pru-npc__reset[hidden] { display: none; }
-  .pru-npc__pct {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 48px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: #E6F0F7;
-    color: #204462;
-    font-weight: 700;
-    font-size: 0.82rem;
-  }
-  .pru-npc__progress.is-complete .pru-npc__pct { background: #2F8F83; color: #FFFFFF; }
-  .pru-npc__track {
-    height: 10px;
-    border-radius: 999px;
-    background: #EAE3D2;
-    overflow: hidden;
-  }
-  .pru-npc__fill {
-    height: 100%;
-    width: 0%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #EE6A5C 0%, #F59E42 50%, #2F8F83 100%);
-    transition: width 0.45s ease;
-  }
-  .pru-npc__celebrate {
-    position: relative;
-    overflow: hidden;
-    margin-top: 10px;
-    border-radius: 12px;
-    background: #E8F5F3;
-    border: 1px solid #BBE0DA;
-    padding: 8px 12px;
-    text-align: center;
-  }
-  .pru-npc__celebrate[hidden] { display: none; }
-  .pru-npc__celebrate-text { position: relative; margin: 0; font-weight: 700; color: #1F6B62; font-size: 0.95rem; }
-  .pru-npc__confetti { position: absolute; inset: 0; pointer-events: none; }
-  .pru-npc__dot {
-    position: absolute;
-    top: -8px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    animation: pru-npc-fall 1.6s ease-in forwards;
-  }
-  @keyframes pru-npc-fall {
-    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(70px) rotate(220deg); opacity: 0; }
-  }
   .pru-npc__disclosure {
     background: #EAE3D2;
     border: 1px solid #E2DAC8;
@@ -785,7 +683,7 @@
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
   }
-  .pru-npc__got:focus-visible, .pru-npc__reset:focus-visible, .pru-npc__btn:focus-visible { outline: 3px solid #2B5F88; outline-offset: 2px; }
+  .pru-npc__got:focus-visible, .pru-npc__btn:focus-visible { outline: 3px solid #2B5F88; outline-offset: 2px; }
   .pru-npc__cta {
     background: #204462;
     color: #FFFFFF;
@@ -822,15 +720,13 @@
     .pru-npc__hero-paws svg:first-child { width: 26px; height: 26px; }
     .pru-npc__cat-head { flex-wrap: wrap; padding: 12px; gap: 10px; }
     .pru-npc__cat-count { margin-left: 52px; }
-    .pru-npc__progress { padding: 9px 12px 10px; }
   }
   @media (max-width: 380px) {
     .pru-npc__actions { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .pru-npc__fill, .pru-npc__card, .pru-npc__btn span { transition: none; }
+    .pru-npc__card, .pru-npc__btn span { transition: none; }
     .pru-npc__card:hover { transform: none; }
-    .pru-npc__dot { display: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
@@ -844,18 +740,6 @@
     root.setAttribute('data-ready', '1');
     var KEY = 'pru_puppy_checklist_v1';
     var cards = Array.prototype.slice.call(root.querySelectorAll('.pru-npc__card[data-item]'));
-    var total = cards.length;
-    var countEl = root.querySelector('[data-progress-count]');
-    var pctEl = root.querySelector('[data-progress-pct]');
-    var fillEl = root.querySelector('[data-progress-fill]');
-    var trackEl = root.querySelector('[data-progress-track]');
-    var resetBtn = root.querySelector('[data-reset]');
-    var progress = root.querySelector('[data-progress]');
-    var celebrate = root.querySelector('[data-celebrate]');
-    var confetti = root.querySelector('[data-confetti]');
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var colors = ['#EE6A5C', '#F59E42', '#2F8F83', '#2B5F88', '#5D6EC2', '#C85A82', '#D98A1B'];
-    var celebrated = false;
 
     function load() {
       try {
@@ -867,26 +751,13 @@
     function save(ids) {
       try { window.localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
     }
-    function burst() {
-      if (!confetti || reduce) return;
-      confetti.innerHTML = '';
-      for (var i = 0; i < 22; i++) {
-        var d = document.createElement('span');
-        d.className = 'pru-npc__dot';
-        d.style.left = (4 + Math.random() * 92) + '%';
-        d.style.background = colors[i % colors.length];
-        d.style.animationDelay = (Math.random() * 0.4) + 's';
-        confetti.appendChild(d);
-      }
-    }
     function render(ids) {
       var set = {};
       ids.forEach(function (id) { set[id] = true; });
-      var done = 0;
+      
       cards.forEach(function (card) {
         var id = card.getAttribute('data-item');
         var on = !!set[id];
-        if (on) done++;
         card.classList.toggle('is-got', on);
         var btn = card.querySelector('[data-got]');
         if (btn) {
@@ -895,18 +766,6 @@
           if (label) label.textContent = on ? 'Got it \u2713' : 'Got it';
         }
       });
-      var pct = total ? Math.round(done / total * 100) : 0;
-      if (countEl) countEl.textContent = done + ' of ' + total + ' ready';
-      if (pctEl) pctEl.textContent = pct + '%';
-      if (fillEl) fillEl.style.width = pct + '%';
-      if (trackEl) trackEl.setAttribute('aria-valuenow', String(done));
-      if (resetBtn) resetBtn.hidden = done === 0;
-      var complete = total > 0 && done === total;
-      if (progress) progress.classList.toggle('is-complete', complete);
-      if (celebrate) celebrate.hidden = !complete;
-      if (complete && !celebrated) { burst(); celebrated = true; }
-      if (!complete) { celebrated = false; if (confetti) confetti.innerHTML = ''; }
-
       Array.prototype.forEach.call(root.querySelectorAll('.pru-npc__cat[data-cat]'), function (cat) {
         var items = cat.querySelectorAll('.pru-npc__card[data-item]');
         var n = 0;
@@ -928,11 +787,6 @@
         save(ids);
         render(ids);
         return;
-      }
-      var reset = e.target.closest ? e.target.closest('[data-reset]') : null;
-      if (reset && root.contains(reset)) {
-        save([]);
-        render([]);
       }
     });
     render(load());
