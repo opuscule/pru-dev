@@ -13,8 +13,47 @@
       </span>
       <h1 class="pru-npc__title">New Puppy Checklist</h1>
       <span class="pru-npc__rule" aria-hidden="true"></span>
-      <p class="pru-npc__intro">Homecoming day is almost here! Check off each puppy essential as you get it, and watch your progress fill up on the way to a happy first day home.</p>
+      <p class="pru-npc__intro">Homecoming day is almost here! Everything we recommend for a smooth, happy first week home&mdash;check off what you already have and shop the rest in one place.</p>
     </header>
+
+    <section class="pru-npc__videos" aria-labelledby="npc-videos-title">
+      <div class="pru-npc__videos-head">
+        <h2 class="pru-npc__videos-title" id="npc-videos-title">See Two Puppy Favorites in Action</h2>
+        <p class="pru-npc__videos-sub">Tap to watch two of our most-loved first-week essentials.</p>
+      </div>
+      <div class="pru-npc__videos-grid">
+      <article class="pru-npc__video" style="--vid-accent: #C85A82;">
+        <div class="pru-npc__facade-wrap" data-video="YLPm0Z61cd4" data-video-title="Snuggle Puppy Original Heartbeat Stuffed Toy">
+          <button type="button" class="pru-npc__facade" data-video-play aria-label="Play video: Snuggle Puppy Original Heartbeat Stuffed Toy">
+            <img src="https://i.ytimg.com/vi/YLPm0Z61cd4/hqdefault.jpg" alt="Snuggle Puppy video thumbnail showing a French bulldog beside the Snuggle Puppy toy" width="480" height="360" loading="lazy" decoding="async">
+            <span class="pru-npc__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="#FFFFFF"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="pru-npc__dur" aria-hidden="true">0:30</span>
+          </button>
+        </div>
+        <div class="pru-npc__video-body">
+          <h3 class="pru-npc__video-title">Snuggle Puppy Original Heartbeat Stuffed Toy</h3>
+          <p class="pru-npc__video-desc">A cuddly heartbeat toy that helps a new puppy settle in on those first nights.</p>
+          {%- assign pru_url = 'https://www.amazon.com/dp/B000C9YHFS' -%}
+          <a class="pru-npc__video-link" href="{{ pru_url }}{% if pru_tag != blank %}?tag={{ pru_tag | url_encode }}{% endif %}" target="_blank" rel="nofollow sponsored noopener noreferrer">Shop Snuggle Puppy <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="pru-npc__video" style="--vid-accent: #EE6A5C;">
+        <div class="pru-npc__facade-wrap" data-video="8s0C9BQHlkM" data-video-title="Outward Hound Hide-A-Squirrel Plush Puzzle Toy">
+          <button type="button" class="pru-npc__facade" data-video-play aria-label="Play video: Outward Hound Hide-A-Squirrel Plush Puzzle Toy">
+            <img src="https://i.ytimg.com/vi/8s0C9BQHlkM/hqdefault.jpg" alt="Hide-A-Squirrel video thumbnail showing the plush tree stump with squeaky squirrels" width="480" height="360" loading="lazy" decoding="async">
+            <span class="pru-npc__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="#FFFFFF"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="pru-npc__dur" aria-hidden="true">0:18</span>
+          </button>
+        </div>
+        <div class="pru-npc__video-body">
+          <h3 class="pru-npc__video-title">Outward Hound Hide-A-Squirrel Plush Puzzle Toy</h3>
+          <p class="pru-npc__video-desc">A plush puzzle with squeaky squirrels to sniff out, perfect for curious play.</p>
+          {%- assign pru_url = 'https://www.amazon.com/dp/B000HHQ3AM' -%}
+          <a class="pru-npc__video-link" href="{{ pru_url }}{% if pru_tag != blank %}?tag={{ pru_tag | url_encode }}{% endif %}" target="_blank" rel="nofollow sponsored noopener noreferrer">Shop Hide-A-Squirrel <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      </div>
+    </section>
 
     <p class="pru-npc__disclosure">As an Amazon Associate, Puppys R Us earns from qualifying purchases. Every item below is something we genuinely recommend to help your new puppy settle in smoothly.</p>
 
@@ -467,6 +506,136 @@
     line-height: 1.55;
     color: #204462;
   }
+
+  .pru-npc__videos { margin: 0 0 32px; }
+  .pru-npc__videos-head { text-align: center; margin-bottom: 16px; }
+  .pru-npc__videos-title {
+    font-family: 'Amatic SC', cursive;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    line-height: 1;
+    color: #204462;
+    margin: 0;
+  }
+  .pru-npc__videos-sub { margin: 6px 0 0; font-size: 0.95rem; color: #204462; }
+  .pru-npc__videos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .pru-npc__video {
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E2DAC8;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(32, 68, 98, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+  .pru-npc__video::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--vid-accent);
+    z-index: 2;
+  }
+  .pru-npc__facade-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    overflow: hidden;
+  }
+  .pru-npc__facade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #000000;
+    cursor: pointer;
+    display: block;
+  }
+  .pru-npc__facade img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pru-npc__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-radius: 50%;
+    background: #EE6A5C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(32, 68, 98, 0.28);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .pru-npc__play svg { margin-left: 3px; }
+  .pru-npc__facade:hover .pru-npc__play { transform: scale(1.08); background: #D95648; }
+  .pru-npc__facade:focus-visible { outline: 3px solid #2B5F88; outline-offset: -3px; }
+  .pru-npc__dur {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(32, 68, 98, 0.86);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .pru-npc__facade-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .pru-npc__video-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 auto;
+  }
+  .pru-npc__video-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    color: #204462;
+    margin: 0;
+  }
+  .pru-npc__video-desc { margin: 0; font-size: 0.93rem; line-height: 1.5; color: #204462; }
+  .pru-npc__video-link {
+    align-self: flex-start;
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #EE6A5C;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 10px 16px;
+    min-height: 44px;
+    box-sizing: border-box;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .pru-npc__video-link:hover { background: #D95648; }
+  .pru-npc__video-link span { display: inline-block; transition: transform 0.2s ease; }
+  .pru-npc__video-link:hover span { transform: translateX(3px); }
+  .pru-npc__video-link:focus-visible { outline: 3px solid #2B5F88; outline-offset: 2px; }
   .pru-npc__disclosure {
     background: #EAE3D2;
     border: 1px solid #E2DAC8;
@@ -713,6 +882,7 @@
     .pru-npc__grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 620px) {
+    .pru-npc__videos-grid { grid-template-columns: 1fr; }
     .pru-npc { padding: 24px 14px 56px; }
     .pru-npc__grid { grid-template-columns: 1fr; }
     .pru-npc__hero { padding: 28px 16px 24px; }
@@ -725,6 +895,7 @@
     .pru-npc__actions { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .pru-npc__play, .pru-npc__video-link span { transition: none; }
     .pru-npc__card, .pru-npc__btn span { transition: none; }
     .pru-npc__card:hover { transform: none; }
   }
@@ -790,6 +961,31 @@
       }
     });
     render(load());
+  })();
+</script>
+
+<script>
+  (function () {
+    var strip = document.querySelector('.pru-npc__videos');
+    if (!strip || strip.getAttribute('data-ready') === '1') return;
+    strip.setAttribute('data-ready', '1');
+    strip.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-video-play]') : null;
+      if (!btn || !strip.contains(btn)) return;
+      var wrap = btn.closest('[data-video]');
+      if (!wrap) return;
+      var id = wrap.getAttribute('data-video');
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      frame.title = wrap.getAttribute('data-video-title') || 'Puppy video';
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      frame.setAttribute('allowfullscreen', '');
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      wrap.innerHTML = '';
+      wrap.appendChild(frame);
+      frame.focus();
+    });
   })();
 </script>
 
