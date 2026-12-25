@@ -62,7 +62,6 @@
         <div class="pru-npc__cat-row">
         <span class="pru-npc__cat-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-1.5 1-1.5 1-3"/><path d="M12 7c0-1.5 1-1.5 1-3"/><path d="M16 7c0-1.5 1-1.5 1-3"/></svg></span>
         <h2 class="pru-npc__cat-title">Food &amp; Feeding</h2>
-        <span class="pru-npc__cat-count" data-cat-count>0 / 6 ready</span>
         </div>
         <p class="pru-npc__cat-sub">Meals, bowls, and tiny training treats for a happy belly.</p>
       </div>
@@ -176,7 +175,6 @@
         <div class="pru-npc__cat-row">
         <span class="pru-npc__cat-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg></span>
         <h2 class="pru-npc__cat-title">Crate &amp; Sleep</h2>
-        <span class="pru-npc__cat-count" data-cat-count>0 / 6 ready</span>
         </div>
         <p class="pru-npc__cat-sub">A cozy den, a soft bed, and a safe space to play.</p>
       </div>
@@ -290,7 +288,6 @@
         <div class="pru-npc__cat-row">
         <span class="pru-npc__cat-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M19 3l.6 1.4L21 5l-1.4.6L19 7l-.6-1.4L17 5l1.4-.6z"/></svg></span>
         <h2 class="pru-npc__cat-title">Potty Training &amp; Cleanup</h2>
-        <span class="pru-npc__cat-count" data-cat-count>0 / 2 ready</span>
         </div>
         <p class="pru-npc__cat-sub">Quick cleanups and fresh-smelling floors.</p>
       </div>
@@ -336,7 +333,6 @@
         <div class="pru-npc__cat-row">
         <span class="pru-npc__cat-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><circle cx="7" cy="8" r="2"/><circle cx="12" cy="5.5" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="4.5" cy="12.5" r="1.8"/><path d="M12 10c-3 0-5.5 2.6-5.5 5.2 0 1.8 1.4 2.8 3 2.8 1 0 1.7-.5 2.5-.5s1.5.5 2.5.5c1.6 0 3-1 3-2.8C17.5 12.6 15 10 12 10z"/></svg></span>
         <h2 class="pru-npc__cat-title">Walking &amp; Everyday Gear</h2>
-        <span class="pru-npc__cat-count" data-cat-count>0 / 3 ready</span>
         </div>
         <p class="pru-npc__cat-sub">Comfy gear for first walks and everyday adventures.</p>
       </div>
@@ -399,7 +395,6 @@
         <div class="pru-npc__cat-row">
         <span class="pru-npc__cat-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="8" rx="3"/><path d="M7 11v3M10 11v3M14 11v3M17 11v3"/><path d="M12 14v7"/></svg></span>
         <h2 class="pru-npc__cat-title">Grooming &amp; Coat Care</h2>
-        <span class="pru-npc__cat-count" data-cat-count>0 / 2 ready</span>
         </div>
         <p class="pru-npc__cat-sub">Gentle brushing and bath time made easy.</p>
       </div>
@@ -445,7 +440,6 @@
         <div class="pru-npc__cat-row">
         <span class="pru-npc__cat-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8a2.5 2.5 0 1 1 2-4 2.5 2.5 0 0 1 4 0"/><path d="M7 8 17 16"/><path d="M17 16a2.5 2.5 0 1 0-2 4 2.5 2.5 0 0 0-4 0 2.5 2.5 0 1 0-2-4"/></svg></span>
         <h2 class="pru-npc__cat-title">Toys &amp; First-Night Comfort</h2>
-        <span class="pru-npc__cat-count" data-cat-count>0 / 5 ready</span>
         </div>
         <p class="pru-npc__cat-sub">Chews, cuddles, and puzzles for the first nights home.</p>
       </div>
@@ -748,7 +742,7 @@
   .pru-npc__cat-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 10px;
   }
   .pru-npc__cat-icon {
@@ -762,29 +756,16 @@
     align-items: center;
     justify-content: center;
   }
-  .pru-npc__cat-row .pru-npc__cat-title { flex: 1 1 auto; min-width: 0; }
-  .pru-npc__cat-title {
+    .pru-npc__cat-title {
     font-family: 'Amatic SC', cursive;
     font-weight: 700;
     font-size: clamp(2.1rem, 5vw, 2.8rem);
     line-height: 1;
     color: #204462;
     margin: 0;
-    text-align: left;
+    text-align: center;
   }
-  .pru-npc__cat-sub { margin: 4px 0 0 42px; font-size: 0.85rem; line-height: 1.35; color: #204462; }
-  .pru-npc__cat-count {
-    flex: 0 0 auto;
-    background: #FFFFFF;
-    border: 1px solid var(--cat-border);
-    color: var(--cat-accent);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .pru-npc__cat-count.is-done { background: #2F8F83; border-color: #2F8F83; color: #FFFFFF; }
+  .pru-npc__cat-sub { margin: 4px 0 0; text-align: center; font-size: 0.85rem; line-height: 1.35; color: #204462; }
   .pru-npc__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -983,7 +964,6 @@
     .pru-npc__cat-title { font-size: 1.9rem; }
     .pru-npc__cat-icon { flex-basis: 30px; width: 30px; height: 30px; }
     .pru-npc__cat-icon svg { width: 16px; height: 16px; }
-    .pru-npc__cat-sub { margin-left: 40px; }
   }
   @media (max-width: 380px) {
     .pru-npc__actions { grid-template-columns: 1fr; }
@@ -1029,16 +1009,6 @@
           btn.setAttribute('aria-pressed', on ? 'true' : 'false');
           var label = btn.querySelector('.pru-npc__got-label');
           if (label) label.textContent = on ? 'Got it \u2713' : 'Got it';
-        }
-      });
-      Array.prototype.forEach.call(root.querySelectorAll('.pru-npc__cat[data-cat]'), function (cat) {
-        var items = cat.querySelectorAll('.pru-npc__card[data-item]');
-        var n = 0;
-        Array.prototype.forEach.call(items, function (c) { if (set[c.getAttribute('data-item')]) n++; });
-        var el = cat.querySelector('[data-cat-count]');
-        if (el) {
-          el.textContent = n + ' / ' + items.length + ' ready';
-          el.classList.toggle('is-done', items.length > 0 && n === items.length);
         }
       });
     }
