@@ -376,7 +376,7 @@
             {%- endfor -%}
             {%- assign na_breed = 'no-breed' -%}
             {%- for na_c in product.collections -%}
-              {%- if na_c.handle != 'orderly-emails-recommended-products' and na_c.handle != 'small-apartment-friendly' and na_c.handle != 'hypoallergenic-low-shedding' and na_c.handle != 'family-friendly' and na_c.handle != 'all' and na_c.handle != 'frontpage' -%}
+              {%- if na_c.handle != 'orderly-emails-recommended-products' and na_c.handle != 'small-apartment-friendly' and na_c.handle != 'hypoallergenic-low-shedding' and na_c.handle != 'active-outdoor-companions' and na_c.handle != 'all' and na_c.handle != 'frontpage' -%}
                 {%- assign na_breed = na_c.handle -%}
                 {%- break -%}
               {%- endif -%}
@@ -431,7 +431,7 @@
               {%- assign na_d_product = na_pool[na_d_num] -%}
               {%- assign na_d_breed = 'no-breed' -%}
               {%- for na_c in na_d_product.collections -%}
-                {%- if na_c.handle != 'orderly-emails-recommended-products' and na_c.handle != 'small-apartment-friendly' and na_c.handle != 'hypoallergenic-low-shedding' and na_c.handle != 'family-friendly' and na_c.handle != 'all' and na_c.handle != 'frontpage' -%}
+                {%- if na_c.handle != 'orderly-emails-recommended-products' and na_c.handle != 'small-apartment-friendly' and na_c.handle != 'hypoallergenic-low-shedding' and na_c.handle != 'active-outdoor-companions' and na_c.handle != 'all' and na_c.handle != 'frontpage' -%}
                   {%- assign na_d_breed = na_c.handle -%}
                   {%- break -%}
                 {%- endif -%}
@@ -494,7 +494,7 @@
               {%- endfor -%}
               {%- assign na_breed = 'no-breed' -%}
               {%- for na_c in product.collections -%}
-                {%- if na_c.handle != 'orderly-emails-recommended-products' and na_c.handle != 'small-apartment-friendly' and na_c.handle != 'hypoallergenic-low-shedding' and na_c.handle != 'family-friendly' and na_c.handle != 'all' and na_c.handle != 'frontpage' -%}
+                {%- if na_c.handle != 'orderly-emails-recommended-products' and na_c.handle != 'small-apartment-friendly' and na_c.handle != 'hypoallergenic-low-shedding' and na_c.handle != 'active-outdoor-companions' and na_c.handle != 'all' and na_c.handle != 'frontpage' -%}
                   {%- assign na_breed = na_c.handle -%}
                   {%- break -%}
                 {%- endif -%}
@@ -540,7 +540,7 @@
                 {%- assign na_d_product = na_pool[na_d_num] -%}
                 {%- assign na_d_breed = 'no-breed' -%}
                 {%- for na_c in na_d_product.collections -%}
-                  {%- if na_c.handle != 'orderly-emails-recommended-products' and na_c.handle != 'small-apartment-friendly' and na_c.handle != 'hypoallergenic-low-shedding' and na_c.handle != 'family-friendly' and na_c.handle != 'all' and na_c.handle != 'frontpage' -%}
+                  {%- if na_c.handle != 'orderly-emails-recommended-products' and na_c.handle != 'small-apartment-friendly' and na_c.handle != 'hypoallergenic-low-shedding' and na_c.handle != 'active-outdoor-companions' and na_c.handle != 'all' and na_c.handle != 'frontpage' -%}
                     {%- assign na_d_breed = na_c.handle -%}
                     {%- break -%}
                   {%- endif -%}
@@ -611,7 +611,7 @@
               <option value="/collections/all">Breed</option>
               {%- for collection in collections -%}
                 {%- assign active_breed_count = collection.products | where: 'available', true | size -%}
-                {%- if active_breed_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'small-apartment-friendly' and collection.handle != 'hypoallergenic-low-shedding' and collection.handle != 'family-friendly' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
+                {%- if active_breed_count >= 1 and collection.handle != 'orderly-emails-recommended-products' and collection.handle != 'small-apartment-friendly' and collection.handle != 'hypoallergenic-low-shedding' and collection.handle != 'active-outdoor-companions' and collection.handle != 'all' and collection.handle != 'frontpage' -%}
                   <option value="{{ collection.url }}">{{ collection.title | escape }}</option>
                 {%- endif -%}
               {%- endfor -%}

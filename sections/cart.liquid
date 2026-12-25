@@ -193,7 +193,7 @@
                           
                           {%- assign cart_item_breed = nil -%}
                           {%- for pru_c in item.product.collections -%}
-                              {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'small-apartment-friendly' and pru_c.handle != 'hypoallergenic-low-shedding' and pru_c.handle != 'family-friendly' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
+                              {%- if pru_c.handle != 'orderly-emails-recommended-products' and pru_c.handle != 'small-apartment-friendly' and pru_c.handle != 'hypoallergenic-low-shedding' and pru_c.handle != 'active-outdoor-companions' and pru_c.handle != 'all' and pru_c.handle != 'frontpage' -%}
                                   {%- assign cart_item_breed = pru_c -%}
                                   {%- break -%}
                               {%- endif -%}
