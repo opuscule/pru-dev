@@ -2,6 +2,14 @@
   <div class="pru-container">
     <div class="pru-hero__grid">
     <div class="pru-hero__content">
+      <h1 class="pru-hero__title">
+        {{ section.settings.hero_title | default: 'Healthy, Happy Puppies — From Our Family to Yours' | escape }}
+      </h1>
+
+      <p class="pru-hero__subtitle">
+        {{ section.settings.hero_subtitle | default: "Safe nationwide delivery or personal pickup. We'll guide you every step of the way." | escape }}
+      </p>
+
       {%- if section.settings.hero_badge != blank -%}
         <div class="pru-hero__badge">
           {%- assign pru_badge_parts = section.settings.hero_badge | split: '•' -%}
@@ -17,14 +25,6 @@
           {%- endif -%}
         </div>
       {%- endif -%}
-
-      <h1 class="pru-hero__title">
-        {{ section.settings.hero_title | default: 'Healthy, Happy Puppies — From Our Family to Yours' | escape }}
-      </h1>
-
-      <p class="pru-hero__subtitle">
-        {{ section.settings.hero_subtitle | default: "Safe nationwide delivery or personal pickup. We'll guide you every step of the way." | escape }}
-      </p>
 
     </div>
 
@@ -92,8 +92,47 @@
     }
   }
 
+  /* Ready to Go Home Now highlight button under the Our Newest Additions heading. */
+  #newest-additions .pru-newest-ready { display: flex; justify-content: center; margin: 1.1rem 0 0; }
+  #newest-additions .pru-newest-ready__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.7rem 1.35rem;
+    border-radius: 999px;
+    background-color: #C85A82;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(200, 90, 130, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  #newest-additions .pru-newest-ready__btn:hover,
+  #newest-additions .pru-newest-ready__btn:focus-visible {
+    background-color: #B44C73;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(200, 90, 130, 0.34);
+    color: #FFFFFF;
+  }
+  #newest-additions .pru-newest-ready__btn:focus-visible { outline: 3px solid #2B5F88; outline-offset: 2px; }
+  #newest-additions .pru-newest-ready__btn svg { flex: 0 0 auto; }
+  @media (max-width: 480px) {
+    #newest-additions .pru-newest-ready__btn { width: 100%; max-width: 360px; padding: 0.7rem 1rem; font-size: 0.92rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #newest-additions .pru-newest-ready__btn { transition: none; }
+  }
+
   /* SB-63: hero now ends with the intro line; tighten the join into Our Newest Additions. */
   #homepage-hero .pru-hero__subtitle { margin-bottom: 0; }
+  /* Hero trust pill now sits under the subtitle. */
+  #homepage-hero .pru-hero__title { margin-top: 0; }
+  #homepage-hero .pru-hero__badge { margin-top: 16px; margin-bottom: 0; }
   @media (min-width: 768px) {
     #homepage-hero { padding-bottom: 1rem; }
     #newest-additions { padding-top: 2rem; }
@@ -286,6 +325,13 @@
           {{ section.settings.newest_subheading | escape }}
         </p>
       {%- endif -%}
+      <div class="pru-newest-ready">
+        <a href="/collections/all?travel=ready" class="pru-newest-ready__btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7v-7Z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><path d="m5.8 11.8 1.4 1.4 2.8-2.8"/></svg>
+          <span>Ready to Go Home Now (8+ Weeks)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
     </div>
 
     {%- assign newest_shown = 0 -%}

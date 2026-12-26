@@ -1,4 +1,4 @@
-{%- comment -%} Uniform 1px #E2DAC8 border on all 4 cards + centered Logo Coral accent bar under each card title. {%- endcomment -%}
+{%- comment -%} Uniform 1px #E2DAC8 border on all 3 cards + centered Logo Coral accent bar under each card title. {%- endcomment -%}
 <style>
   /* SB-83: warm Soft Cream band with framed borders; colorful 5px top accent bars,
      matching tinted icon circles and bold accent CTA buttons on the lifestyle cards. */
@@ -90,6 +90,14 @@
     filter: brightness(0.95);
   }
   #browse-by-lifestyle .pru-lifestyle-card__link svg { flex: 0 0 auto; }
+  /* Three lifestyle cards: 1 column on phones, 3 equal columns from tablet up. */
+  #browse-by-lifestyle .pru-lifestyle-grid { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) {
+    #browse-by-lifestyle .pru-lifestyle-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    #browse-by-lifestyle .pru-lifestyle-grid { gap: 1.1rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
     #browse-by-lifestyle .pru-lifestyle-card .pru-lifestyle-card__link { transition: none; }
   }
@@ -170,25 +178,6 @@
         <p class="pru-lifestyle-card__examples">Compact breeds for condos, apartments &amp; smaller homes</p>
         <span class="pru-lifestyle-card__link">
           View Small Breeds
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </span>
-      </a>
-
-      <a href="/collections/all?travel=ready" class="pru-lifestyle-card pru-lifestyle-card--ready">
-        <span class="pru-lifestyle-card__icon" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2B5F88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 7h11v10H3z"/>
-            <path d="M14 10h4l3 3v4h-7v-7Z"/>
-            <circle cx="7.5" cy="17.5" r="2"/>
-            <circle cx="17.5" cy="17.5" r="2"/>
-            <path d="m5.8 11.8 1.4 1.4 2.8-2.8"/>
-          </svg>
-        </span>
-        <h3 class="pru-lifestyle-card__title">Ready to Go Home Now</h3>
-        <p class="pru-lifestyle-card__desc">Puppies 8+ weeks old, ready for pickup or nationwide delivery right away.</p>
-        <p class="pru-lifestyle-card__examples">Pickup &bull; Regional hubs &bull; Doorstep delivery</p>
-        <span class="pru-lifestyle-card__link">
-          See Ready Puppies
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </span>
       </a>
