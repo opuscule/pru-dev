@@ -1,16 +1,54 @@
 {%- comment -%} Uniform 1px #E2DAC8 border on all 4 cards + centered Logo Coral accent bar under each card title. {%- endcomment -%}
 <style>
+  /* SB-83: warm Soft Cream band with framed borders; colorful 5px top accent bars,
+     matching tinted icon circles and bold accent CTA buttons on the lifestyle cards. */
+  #browse-by-lifestyle.pru-lifestyle {
+    background-color: #F3EFE4;
+    border-top: 1px solid #E2DAC8;
+    border-bottom: 1px solid #E2DAC8;
+  }
   #browse-by-lifestyle .pru-lifestyle-card,
   #browse-by-lifestyle .pru-lifestyle-card--ready {
+    --life-accent: #2B5F88;
+    --life-tint: #E6F0F7;
+    position: relative;
+    overflow: hidden;
+    background-color: #FFFFFF;
     border: 1px solid #E2DAC8;
+    box-shadow: 0 8px 24px rgba(32, 68, 98, 0.07);
   }
+  #browse-by-lifestyle .pru-lifestyle-card--active { --life-accent: #EE6A5C; --life-tint: #FEF1EF; }
+  #browse-by-lifestyle .pru-lifestyle-card--hypo { --life-accent: #2F8F83; --life-tint: #E8F5F3; }
+  #browse-by-lifestyle .pru-lifestyle-card--small { --life-accent: #2B5F88; --life-tint: #E6F0F7; }
+  #browse-by-lifestyle .pru-lifestyle-card--ready { --life-accent: #C85A82; --life-tint: #FBEDF3; border-top: 1px solid #E2DAC8; }
+  #browse-by-lifestyle .pru-lifestyle-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--life-accent);
+  }
+  #browse-by-lifestyle .pru-lifestyle-card:hover,
+  #browse-by-lifestyle .pru-lifestyle-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--life-accent);
+    box-shadow: 0 14px 30px rgba(32, 68, 98, 0.14);
+  }
+  #browse-by-lifestyle .pru-lifestyle-card .pru-lifestyle-card__icon,
+  #browse-by-lifestyle .pru-lifestyle-card:hover .pru-lifestyle-card__icon,
+  #browse-by-lifestyle .pru-lifestyle-card:focus-visible .pru-lifestyle-card__icon {
+    background-color: var(--life-tint);
+  }
+  #browse-by-lifestyle .pru-lifestyle-card .pru-lifestyle-card__icon svg { stroke: var(--life-accent); }
   #browse-by-lifestyle .pru-lifestyle-card__title::after {
     content: "";
     display: block;
     width: 36px;
     height: 2.5px;
     border-radius: 999px;
-    background: #EE6A5C;
+    background: var(--life-accent);
     margin: 8px auto 2px;
   }
   #browse-by-lifestyle .pru-lifestyle-card__desc {
@@ -24,6 +62,36 @@
     font-size: 1.15rem;
     line-height: 1.3;
     color: #204462;
+  }
+  #browse-by-lifestyle .pru-lifestyle-card .pru-lifestyle-card__link,
+  #browse-by-lifestyle .pru-lifestyle-card:hover .pru-lifestyle-card__link,
+  #browse-by-lifestyle .pru-lifestyle-card:focus-visible .pru-lifestyle-card__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 1.1rem;
+    border-radius: 999px;
+    background-color: var(--life-accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(32, 68, 98, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  #browse-by-lifestyle .pru-lifestyle-card:hover .pru-lifestyle-card__link,
+  #browse-by-lifestyle .pru-lifestyle-card:focus-visible .pru-lifestyle-card__link {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(32, 68, 98, 0.18);
+    filter: brightness(0.95);
+  }
+  #browse-by-lifestyle .pru-lifestyle-card__link svg { flex: 0 0 auto; }
+  @media (prefers-reduced-motion: reduce) {
+    #browse-by-lifestyle .pru-lifestyle-card .pru-lifestyle-card__link { transition: none; }
   }
 </style>
 {% doc %}
@@ -49,7 +117,7 @@
     </div>
 
     <div class="pru-lifestyle-grid">
-      <a href="/collections/active-outdoor-companions" class="pru-lifestyle-card">
+      <a href="/collections/active-outdoor-companions" class="pru-lifestyle-card pru-lifestyle-card--active">
         <span class="pru-lifestyle-card__icon" aria-hidden="true">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2B5F88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="17.5" cy="6" r="2.2"/>
@@ -67,7 +135,7 @@
         </span>
       </a>
 
-      <a href="/collections/hypoallergenic-low-shedding" class="pru-lifestyle-card">
+      <a href="/collections/hypoallergenic-low-shedding" class="pru-lifestyle-card pru-lifestyle-card--hypo">
         <span class="pru-lifestyle-card__icon" aria-hidden="true">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2B5F88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 21c4.5-2.2 7-5.6 7-9.5C19 7 16 4.5 12 3 8 4.5 5 7 5 11.5c0 3.9 2.5 7.3 7 9.5Z"/>
@@ -85,7 +153,7 @@
         </span>
       </a>
 
-      <a href="/collections/small-apartment-friendly" class="pru-lifestyle-card">
+      <a href="/collections/small-apartment-friendly" class="pru-lifestyle-card pru-lifestyle-card--small">
         <span class="pru-lifestyle-card__icon" aria-hidden="true">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2B5F88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="3" width="16" height="18" rx="1.5"/>
