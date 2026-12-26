@@ -454,7 +454,7 @@
    ========================================================================== */
 .pru-hero {
   position: relative;
-  background: linear-gradient(135deg, #EAE3D2 0%, #F3EFE4 100%);
+  background: #EAE3D2;
   padding-top: 2.75rem;
   padding-bottom: 3rem;
   color: #1F2937;
