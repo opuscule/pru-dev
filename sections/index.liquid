@@ -10,21 +10,17 @@
         {{ section.settings.hero_subtitle | default: "Safe nationwide delivery or personal pickup. We'll guide you every step of the way." | escape }}
       </p>
 
-      {%- if section.settings.hero_badge != blank -%}
-        <div class="pru-hero__badge">
-          {%- assign pru_badge_parts = section.settings.hero_badge | split: '•' -%}
-          {%- if pru_badge_parts.size > 1 -%}
-            {%- for pru_badge_part in pru_badge_parts -%}
-              {%- unless forloop.first -%}
-                <span class="pru-hero__badge-sep{% if forloop.last %} pru-hero__badge-sep--trail{% endif %}" aria-hidden="true"> &bull; </span>
-              {%- endunless -%}
-              <span class="pru-hero__badge-item{% if forloop.last %} pru-hero__badge-item--last{% endif %}">{{ pru_badge_part | strip | escape }}</span>
-            {%- endfor -%}
-          {%- else -%}
-            <span>{{ section.settings.hero_badge | escape }}</span>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
+      <div class="pru-hero__ctas pru-hero__ctas--hero">
+        <a
+          href="{{ section.settings.hero_primary_cta_url | default: '/collections/all' }}"
+          class="pru-btn pru-hero__browse"
+        >
+          {{ section.settings.hero_primary_cta_label | default: 'Browse Available Puppies' | escape }}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+          </svg>
+        </a>
+      </div>
 
     </div>
 
@@ -128,11 +124,67 @@
     #newest-additions .pru-newest-ready__btn { transition: none; }
   }
 
-  /* SB-63: hero now ends with the intro line; tighten the join into Our Newest Additions. */
-  #homepage-hero .pru-hero__subtitle { margin-bottom: 0; }
-  /* Hero trust pill now sits under the subtitle. */
+  /* SB-63: tighten the join into Our Newest Additions. */
   #homepage-hero .pru-hero__title { margin-top: 0; }
-  #homepage-hero .pru-hero__badge { margin-top: 16px; margin-bottom: 0; }
+
+  /* SB-89: trust pill removed; coral "Browse Available Puppies" button under the subtitle;
+     desktop/laptop hero gives the family photo a wider right column (about 58%). */
+  #homepage-hero .pru-hero__subtitle { margin-bottom: 1.5rem; }
+  #homepage-hero .pru-hero__ctas--hero {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 0;
+  }
+  #homepage-hero .pru-hero__browse {
+    background-color: #EE6A5C;
+    border-color: #EE6A5C;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 1rem;
+    min-height: 50px;
+    padding: 0.85rem 1.7rem;
+    border-radius: 9999px;
+    gap: 0.5rem;
+    box-shadow: 0 6px 16px rgba(238, 106, 92, 0.28);
+  }
+  #homepage-hero .pru-hero__browse:hover,
+  #homepage-hero .pru-hero__browse:focus-visible {
+    background-color: #D95648;
+    border-color: #D95648;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+  #homepage-hero .pru-hero__browse:focus-visible { outline: 3px solid #2B5F88; outline-offset: 3px; }
+  #homepage-hero .pru-hero__browse svg { flex: 0 0 auto; }
+
+  @media (min-width: 768px) {
+    #homepage-hero > .pru-container { max-width: 1280px; }
+  }
+  @media (min-width: 960px) {
+    #homepage-hero .pru-hero__grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 2.75rem;
+      align-items: center;
+    }
+    #homepage-hero .pru-hero__media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+    #homepage-hero .pru-hero__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+  }
+  @media (max-width: 767px) {
+    #homepage-hero .pru-hero__subtitle { margin-bottom: 1.25rem; }
+    #homepage-hero .pru-hero__ctas--hero { justify-content: center; }
+    #homepage-hero .pru-hero__browse { width: 100%; max-width: 340px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #homepage-hero .pru-hero__browse { transition: none; }
+  }
   @media (min-width: 768px) {
     #homepage-hero { padding-bottom: 1rem; }
     #newest-additions { padding-top: 2rem; }
