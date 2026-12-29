@@ -1,16 +1,46 @@
-<section id="homepage-hero" class="pru-hero">
-  <div class="pru-container">
-    <div class="pru-hero__grid">
-    <div class="pru-hero__content">
-      <h1 class="pru-hero__title">
+{%- comment -%} SB-92: full-width looping puppy video banner (Option B, smiling apricot poodle puppy), PuppySpot style. Hosted in Shopify Files. {%- endcomment -%}
+{%- assign pru_hero_poster = 'https://cdn.shopify.com/s/files/1/0603/0471/9957/files/pru-hero-puppy-b-poster-1920.jpg?v=1798578265' -%}
+<section id="homepage-video-hero" class="pru-video-hero" aria-label="Welcome to Puppys R Us">
+  <div class="pru-video-hero__media">
+    <img
+      class="pru-video-hero__poster"
+      src="{{ pru_hero_poster }}"
+      alt=""
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      decoding="async"
+    >
+    <video
+      class="pru-video-hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      webkit-playsinline
+      preload="metadata"
+      poster="{{ pru_hero_poster }}"
+      width="1920"
+      height="1080"
+      aria-hidden="true"
+      tabindex="-1"
+      disablepictureinpicture
+    >
+      <source src="https://cdn.shopify.com/videos/c/vp/f6c578d1821545ad9cdea06ef18d9f73/f6c578d1821545ad9cdea06ef18d9f73.HD-720p-1.6Mbps-107158027.mp4" media="(max-width: 767px)" type="video/mp4">
+      <source src="https://cdn.shopify.com/videos/c/vp/f6c578d1821545ad9cdea06ef18d9f73/f6c578d1821545ad9cdea06ef18d9f73.HD-1080p-2.5Mbps-107158027.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="pru-video-hero__overlay">
+    <div class="pru-video-hero__copy">
+      <h1 class="pru-hero__title pru-video-hero__title">
         {{ section.settings.hero_title | default: 'Healthy, Happy Puppies — From Our Family to Yours' | escape }}
       </h1>
 
-      <p class="pru-hero__subtitle">
+      <p class="pru-hero__subtitle pru-video-hero__subtitle">
         {{ section.settings.hero_subtitle | default: "Safe nationwide delivery or personal pickup. We'll guide you every step of the way." | escape }}
       </p>
 
-      <div class="pru-hero__ctas pru-hero__ctas--hero">
+      <div class="pru-hero__ctas pru-hero__ctas--hero pru-video-hero__ctas">
         <a
           href="{{ section.settings.hero_primary_cta_url | default: '/collections/all' }}"
           class="pru-btn pru-hero__browse"
@@ -21,9 +51,32 @@
           </svg>
         </a>
       </div>
-
     </div>
-
+  </div>
+</section>
+<script>
+  (function () {
+    var video = document.querySelector('#homepage-video-hero .pru-video-hero__video');
+    if (!video) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce && reduce.matches) {
+      video.autoplay = false;
+      video.removeAttribute('autoplay');
+      video.pause();
+      video.removeAttribute('src');
+      var sources = video.querySelectorAll('source');
+      for (var i = 0; i < sources.length; i++) sources[i].removeAttribute('src');
+      return;
+    }
+    video.muted = true;
+    video.defaultMuted = true;
+    var play = video.play();
+    if (play && play.catch) play.catch(function () {});
+  })();
+</script>
+{%- comment -%} SB-92: the family photo keeps its current size and look, now in its own section directly below the video banner. {%- endcomment -%}
+<section id="homepage-hero" class="pru-hero pru-hero--family">
+  <div class="pru-container">
     <div class="pru-hero__media">
       {%- if section.settings.hero_image != blank -%}
         <img
@@ -46,7 +99,6 @@
           loading="eager"
         >
       {%- endif -%}
-    </div>
     </div>
   </div>
 </section>
