@@ -860,10 +860,10 @@
     background: #FFFFFF;
     border: 1px solid #E2DAC8;
     border-radius: 16px;
-    padding: 22px 18px 16px;
+    padding: 22px 18px 14px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     box-shadow: 0 2px 8px rgba(32, 68, 98, 0.06);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   }
@@ -925,9 +925,10 @@
     line-height: 1.55;
   }
   .pru-npc__actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 102px;
     margin-top: auto;
   }
   .pru-npc__btn {
@@ -947,11 +948,25 @@
     box-sizing: border-box;
   }
   .pru-npc__card .pru-npc__btn {
+    display: inline-flex;
+    width: auto;
+    max-width: 100%;
     background: #EE6A5C;
     border-color: #EE6A5C;
     color: #FFFFFF;
-    padding: 10px 12px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    min-height: 40px;
     white-space: nowrap;
+  }
+  @media (min-width: 861px) {
+    .pru-npc__actions { padding-left: 110px; }
+  }
+  @media (max-width: 336px), (min-width: 621px) and (max-width: 672px), (min-width: 861px) and (max-width: 1020px) {
+    .pru-npc__actions { padding-left: 0; justify-content: flex-end; }
+    .pru-npc__card .pru-npc__btn { flex-shrink: 0; }
   }
   .pru-npc__card .pru-npc__btn:hover { background: #D95648; border-color: #D95648; }
   .pru-npc__btn span { display: inline-block; transition: transform 0.2s ease; }
