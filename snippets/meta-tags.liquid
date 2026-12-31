@@ -71,6 +71,9 @@
                 assign base_description = 'Read puppy care articles from Puppys R Us, including feeding, health, travel, and choosing the right puppy for your family.'
             endif
         endif
+        if page and page.handle == 'cocker-spaniels-for-sale'
+            assign base_title = 'Cocker Spaniel Puppies for Sale - Find Your Perfect Purebred Match'
+        endif
         if page and page.handle == 'new-puppy-checklist'
             if page_title == blank
                 assign base_title = 'Shop Puppy Essentials | Puppys R Us'

@@ -42,11 +42,11 @@
     {%- comment -%} Background Image {%- endcomment -%}
     {%- if collection.metafields.custom.landing_page_banner_image -%}
         <div class="absolute inset-0 z-0">
-            {{ collection.metafields.custom.landing_page_banner_image | image_url: width: 2000 | image_tag: loading: 'eager', class: 'w-full h-full object-cover' }}
+            {% assign pru_hero_alt = collection.title | append: ' puppies for sale' %}{{ collection.metafields.custom.landing_page_banner_image | image_url: width: 2000 | image_tag: loading: 'eager', class: 'w-full h-full object-cover', alt: pru_hero_alt }}
         </div>
     {%- elsif collection.image -%}
         <div class="absolute inset-0 z-0">
-            {{ collection.image | image_url: width: 2000 | image_tag: loading: 'eager', class: 'w-full h-full object-cover' }}
+            {% assign pru_hero_alt = collection.title | append: ' puppies for sale' %}{{ collection.image | image_url: width: 2000 | image_tag: loading: 'eager', class: 'w-full h-full object-cover', alt: pru_hero_alt }}
         </div>
     {%- else -%}
         <div class="absolute inset-0 z-0 bg-gradient-to-br from-gray-700 to-gray-900"></div>
