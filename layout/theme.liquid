@@ -58,47 +58,181 @@
         </script>
         <!-- End Google Tag Manager -->
 
-        <!-- GCLID capture: store in cookie, populate hidden form fields -->
+        <!-- GCLID capture + inquiry routing: store click IDs, fill hidden form fields, copy inquiries to Karen and sales -->
         <script>
             (function () {
-                var COOKIE_NAME = '_pru_gclid';
-                var COOKIE_DAYS = 90;
+                var COOKIE_NAME = '_pru_gclid'
+                var STORE_KEY = '_pru_click_ids'
+                var COOKIE_DAYS = 90
+                var MAX_AGE = COOKIE_DAYS * 864e5
+                var KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']
+                var NOTIFY_URL = 'https://hook.us1.make.com/wipooluf9wl3d0439q1xr42tkamvjzfb'
+                var NOTIFY_FORMS = {
+                    'contact-form': 'Contact Us page',
+                    'breed-contact-form': 'Breed landing page inquiry',
+                    'form': 'Puppy page - Ask About this puppy'
+                }
 
                 function setCookie(name, value, days) {
-                    var d = new Date();
-                    d.setTime(d.getTime() + days * 864e5);
+                    var d = new Date()
+                    d.setTime(d.getTime() + days * 864e5)
                     document.cookie = name + '=' + encodeURIComponent(value) +
                         ';expires=' + d.toUTCString() +
-                        ';path=/;SameSite=Lax';
+                        ';path=/;SameSite=Lax'
                 }
 
                 function getCookie(name) {
-                    var m = document.cookie.match('(^|;)\\s*' + name + '=([^;]*)');
-                    return m ? decodeURIComponent(m[2]) : '';
+                    var m = document.cookie.match('(^|;)\\s*' + name + '=([^;]*)')
+                    return m ? decodeURIComponent(m[2]) : ''
                 }
 
-                // 1. If gclid is in the URL, save it to a cookie
-                var params = new URLSearchParams(window.location.search);
-                var gclid = params.get('gclid');
-                if (gclid) {
-                    setCookie(COOKIE_NAME, gclid, COOKIE_DAYS);
+                function readStore() {
+                    try {
+                        var raw = localStorage.getItem(STORE_KEY)
+                        if (!raw) return null
+                        var obj = JSON.parse(raw)
+                        if (!obj || !obj.saved_at || (Date.now() - obj.saved_at) > MAX_AGE) return null
+                        return obj
+                    } catch (e) {
+                        return null
+                    }
+                }
+
+                function writeStore(obj) {
+                    try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)) } catch (e) {}
+                }
+
+                // 1. Collect click IDs and utm_* params: URL wins, then cookie / localStorage (90 days)
+                var params = new URLSearchParams(window.location.search)
+                var stored = readStore()
+                if (!stored) stored = {}
+                var fromUrl = false
+                for (var k = 0; k < KEYS.length; k++) {
+                    var key = KEYS[k]
+                    var v = params.get(key)
+                    if (v) {
+                        stored[key] = v
+                        fromUrl = true
+                    }
+                }
+                // Back-compat: older visitors only have the _pru_gclid cookie
+                if (!stored.gclid) {
+                    var legacy = getCookie(COOKIE_NAME)
+                    if (legacy) stored.gclid = legacy
+                }
+                if (!stored.gclid) {
+                    var packed = getCookie(STORE_KEY)
+                    if (packed) {
+                        try {
+                            var pc = JSON.parse(packed)
+                            if (pc && pc.saved_at && (Date.now() - pc.saved_at) <= MAX_AGE) {
+                                for (var q = 0; q < KEYS.length; q++) {
+                                    if (!stored[KEYS[q]] && pc[KEYS[q]]) stored[KEYS[q]] = pc[KEYS[q]]
+                                }
+                            }
+                        } catch (e) {}
+                    }
+                }
+                if (fromUrl || stored.gclid) {
+                    if (fromUrl) stored.saved_at = Date.now()
+                    if (!stored.saved_at) stored.saved_at = Date.now()
+                    writeStore(stored)
+                    try { setCookie(STORE_KEY, JSON.stringify(stored), COOKIE_DAYS) } catch (e) {}
+                    if (stored.gclid) setCookie(COOKIE_NAME, stored.gclid, COOKIE_DAYS)
+                }
+                var gclid = stored.gclid ? stored.gclid : ''
+                window.pruClickIds = stored
+
+                function fillFields(root) {
+                    var scope = root ? root : document
+                    // Zoho's zc_gad fields
+                    var gadFields = scope.querySelectorAll('input[name="zc_gad"]')
+                    for (var i = 0; i < gadFields.length; i++) { if (gclid) gadFields[i].value = gclid }
+
+                    // Explicit gclid field (e.g. breed-landing form)
+                    var gclidField = document.getElementById('gclid')
+                    if (gclidField && gclid) gclidField.value = gclid
+
+                    for (var j = 0; j < KEYS.length; j++) {
+                        var fields = scope.querySelectorAll('input[name="pru_' + KEYS[j] + '"]')
+                        for (var n = 0; n < fields.length; n++) {
+                            fields[n].value = stored[KEYS[j]] ? stored[KEYS[j]] : ''
+                        }
+                    }
+                }
+
+                function val(form, name) {
+                    var el = form.querySelector('[name="' + name + '"]')
+                    if (!el) return ''
+                    if (el.type === 'checkbox') return el.checked ? 'Yes' : 'No'
+                    return el.value ? el.value : ''
+                }
+
+                function notify(form) {
+                    var label = NOTIFY_FORMS[form.id]
+                    if (!label) return
+                    if (form.getAttribute('data-pru-notified') === '1') return
+                    form.setAttribute('data-pru-notified', '1')
+                    setTimeout(function () { form.removeAttribute('data-pru-notified') }, 5000)
+                    fillFields(form)
+                    var phone = [val(form, 'PhoneNumber_countrycode'), val(form, 'PhoneNumber_first'), val(form, 'PhoneNumber_second')].join('')
+                    var payload = {
+                        form_name: label,
+                        form_id: form.id,
+                        page_url: window.location.href,
+                        submitted_at: new Date().toISOString(),
+                        first_name: val(form, 'Name_First'),
+                        last_name: val(form, 'Name_Last'),
+                        email: val(form, 'Email'),
+                        phone: phone,
+                        subject: form.id === 'contact-form' ? val(form, 'SingleLine') : '',
+                        puppy_name: form.id === 'form' ? val(form, 'SingleLine') : '',
+                        puppy_id: form.id === 'form' ? val(form, 'Number') : '',
+                        breed: form.id === 'breed-contact-form' ? val(form, 'SingleLine') : '',
+                        how_soon: form.id === 'breed-contact-form' ? val(form, 'Dropdown') : '',
+                        message: val(form, 'MultiLine'),
+                        home_family: form.id === 'form' ? val(form, 'MultiLine1') : '',
+                        sms_ok: form.querySelector('[name="DecisionBox"]') ? val(form, 'DecisionBox') : '',
+                        gclid: gclid,
+                        gbraid: stored.gbraid ? stored.gbraid : '',
+                        wbraid: stored.wbraid ? stored.wbraid : '',
+                        utm_source: stored.utm_source ? stored.utm_source : '',
+                        utm_medium: stored.utm_medium ? stored.utm_medium : '',
+                        utm_campaign: stored.utm_campaign ? stored.utm_campaign : '',
+                        utm_term: stored.utm_term ? stored.utm_term : '',
+                        utm_content: stored.utm_content ? stored.utm_content : ''
+                    }
+                    var body = JSON.stringify(payload)
+                    try {
+                        // JSON so Make parses the fields; keepalive lets it finish if the page navigates away
+                        fetch(NOTIFY_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: body,
+                            keepalive: true,
+                            mode: 'cors'
+                        }).catch(function () {})
+                    } catch (e) {
+                        try { navigator.sendBeacon(NOTIFY_URL, new Blob([body], { type: 'text/plain' })) } catch (e2) {}
+                    }
+                }
+
+                // Fill hidden fields right before any Zoho form is submitted
+                document.addEventListener('submit', function (e) {
+                    var form = e.target
+                    if (!form || form.tagName !== 'FORM') return
+                    var action = form.getAttribute('action')
+                    if (!action || action.indexOf('zohopublic.com') === -1) return
+                    fillFields(form)
+                    notify(form)
+                }, true)
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', function () { fillFields(document) })
                 } else {
-                    gclid = getCookie(COOKIE_NAME);
+                    fillFields(document)
                 }
-
-                // 2. Once DOM is ready, fill every matching hidden field
-                if (gclid) {
-                    document.addEventListener('DOMContentLoaded', function () {
-                        // Zoho's zc_gad fields
-                        var gadFields = document.querySelectorAll('input[name="zc_gad"]');
-                        for (var i = 0; i < gadFields.length; i++) gadFields[i].value = gclid;
-
-                        // Explicit gclid field (e.g. breed-landing form)
-                        var gclidField = document.getElementById('gclid');
-                        if (gclidField) gclidField.value = gclid;
-                    });
-                }
-            })();
+            })()
         </script>
     </head>
 
