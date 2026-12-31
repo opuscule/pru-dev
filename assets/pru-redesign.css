@@ -3556,21 +3556,42 @@ a.pru-puppy-card-link > .pru-puppy-card {
   display: none !important;
 }
 
-/* Puppy cards: single sold banner along the bottom edge */
-.pru-puppy-card > .pru-puppy-card__bottom-sold {
-  display: block;
-  flex: 0 0 auto;
+/* Puppy cards: single sold banner overlaid at the bottom of the photo */
+.pru-puppy-card .pru-puppy-card__photo {
   position: relative;
+}
+.pru-puppy-card .pru-puppy-card__photo > .pru-puppy-card__bottom-sold {
+  display: block;
+  position: absolute;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
   width: 100%;
   box-sizing: border-box;
-  margin: auto 0 0;
+  margin: 0;
   padding: 0.55rem 0.6rem;
-  border-radius: 0 0 15px 15px;
+  border-radius: 0;
   background-color: #EE6A5C;
   color: #FFFFFF;
   text-align: center;
+  text-transform: uppercase;
   opacity: 1;
+  filter: none;
   white-space: nowrap;
+  pointer-events: none;
+}
+/* Reserved puppy cards: matching banner and full-color photo */
+.pru-puppy-card.pru-puppy-card--reserved .pru-puppy-card__photo > .pru-puppy-card__bottom-sold {
+  background-color: #204462;
+}
+.pru-puppy-card.pru-puppy-card--reserved .pru-puppy-card__img,
+.pru-puppy-card.pru-puppy-card--reserved .pru-breed-card__placeholder,
+.pru-puppy-card-link:hover .pru-puppy-card.pru-puppy-card--reserved .pru-puppy-card__img,
+.pru-puppy-card.pru-puppy-card--reserved:hover .pru-puppy-card__img {
+  opacity: 1;
+  filter: none;
 }
 .pru-puppy-card--sold > .pru-puppy-card__body > .pru-puppy-card__footer:empty {
   display: none;
