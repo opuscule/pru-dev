@@ -145,7 +145,7 @@
                     </div>
                 </div>
 
-                {% paginate collection.products by 24 %}
+                {% paginate collection.products by 250 %}
                     {% if paginate.items == 0 %}
                         <div class="text-center px-4 w-full max-w-3xl mx-auto mb-32">
                             <div class="bg-white border border-primary p-12 mx-auto md:w-3xl">
@@ -159,12 +159,27 @@
                             </div>
                         </div>
                     {% else %}
-                        <div class="collection-products grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center w-[95%] mx-auto gap-8 {% unless paginate.next or paginate.previous %}no-pagination{% endunless %} {% unless collection.handle == 'all' %}is-collection{% endunless %}">
-                            {% assign sorted_products = collection.products | sort: "metafields.custom.sort_order_by_date" %}
-                            {% for product in sorted_products %}
-                                {% render 'puppy-card', product: product %}
+                        {% assign sorted_products = collection.products | sort: "metafields.custom.sort_order_by_date" %}
+                        <div class="collection-products grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center w-[95%] mx-auto gap-8 {% unless paginate.next or paginate.previous %}{% unless sorted_products.size > 24 %}no-pagination{% endunless %}{% endunless %} {% unless collection.handle == 'all' %}is-collection{% endunless %}">
+                            {% for pru_pass in (0..1) %}
+                              {% assign pru_pass_key = pru_pass | append: '' %}
+                              {% for product in sorted_products %}
+                                {%- capture pru_sold -%}{%- render 'puppy-sold', product: product -%}{%- endcapture -%}
+                                {% if pru_sold == pru_pass_key %}
+                                  {% render 'puppy-card', product: product %}
+                                {% endif %}
+                              {% endfor %}
                             {% endfor %}
                         </div>
+                        <script>
+                          (function () {
+                            var grid = document.querySelector('.collection-products');
+                            if (!grid) return;
+                            var cards = grid.querySelectorAll(':scope > .pru-puppy-card-link, :scope > .pru-puppy-card');
+                            for (var i = 24; i < cards.length; i++) cards[i].setAttribute('data-pru-page-hidden', 'true');
+                          })();
+                        </script>
+                        <noscript><style>.collection-products > [data-pru-page-hidden="true"] { display: flex !important; }</style></noscript>
 
                         <p class="pru-filter-count" id="pru-filter-count" aria-live="polite" hidden></p>
 
@@ -175,7 +190,7 @@
                         </div>
                     {% endif %}
 
-                    {% if paginate.next %}
+                    {% if paginate.next or paginate.items > 24 %}
                         <div class="load-more-wrapper text-center mt-8 mb-12">
                             <button class="load-more-btn btn btn-primary" data-next-url="{{ paginate.next.url }}">Load More Puppies</button>
                         </div>
@@ -502,6 +517,7 @@
         var SORTS = ['featured', 'color', 'name', 'age-asc', 'age-desc', 'price-asc', 'price-desc'];
         var state = { sex: '', ready: false, sort: 'featured' };
         var featuredCounter = 0;
+        var localLimit = 24;
 
         function outerCards() {
             return Array.prototype.slice.call(document.querySelectorAll('.collection-products > .puppy-card'));
@@ -615,6 +631,9 @@
             var cards = outerCards();
             var key = state.sort;
             cards.sort(function (a, b) {
+                var aSold = attr(a, 'data-sold') === 'true' ? 1 : 0;
+                var bSold = attr(b, 'data-sold') === 'true' ? 1 : 0;
+                if (aSold !== bSold) return aSold - bSold;
                 var r = 0;
                 if (key === 'name') r = textCmp(attr(a, 'data-name'), attr(b, 'data-name'));
                 else if (key === 'color') r = textCmp(attr(a, 'data-color'), attr(b, 'data-color')) || textCmp(attr(a, 'data-name'), attr(b, 'data-name'));
@@ -694,8 +713,35 @@
                 noResultsEl.hidden = !(filtersActive && outers.length > 0 && visibleCount === 0);
             }
 
+            applyLocalPagination();
+
             if (updateUrl !== false) syncUrl();
             else updateBreedLinks();
+        }
+
+        function applyLocalPagination() {
+            var shown = 0;
+            var remaining = false;
+            outerCards().forEach(function (card) {
+                var sex = attr(card, 'data-sex').toLowerCase();
+                var readyHome = attr(card, 'data-ready-to-go-home').toLowerCase();
+                var matches = (!state.sex || sex === state.sex) && (!isReadyOn() || readyHome === 'true');
+                if (matches && shown < localLimit) {
+                    card.removeAttribute('data-pru-page-hidden');
+                    shown++;
+                } else if (matches) {
+                    card.setAttribute('data-pru-page-hidden', 'true');
+                    remaining = true;
+                } else {
+                    card.removeAttribute('data-pru-page-hidden');
+                }
+            });
+            var btn = document.querySelector('.load-more-btn');
+            if (btn) {
+                var more = remaining || !!btn.getAttribute('data-next-url');
+                var wrapper = btn.closest('.load-more-wrapper');
+                if (wrapper) wrapper.hidden = !more;
+            }
         }
 
         function resetFilters() {
@@ -811,6 +857,12 @@
             const btn = e.target.closest('.load-more-btn');
             if (!btn) return;
 
+            if (document.querySelector('.collection-products > [data-pru-page-hidden="true"]')) {
+                localLimit += 24;
+                applyFilters(false);
+                return;
+            }
+
             const nextUrl = btn.getAttribute('data-next-url');
             if (!nextUrl) return;
 
@@ -831,6 +883,7 @@
                 // Append new product cards
                 newCards.forEach((card) => container.appendChild(card));
 
+                localLimit += 24;
                 // Re-apply active filters + sort to the newly loaded puppies
                 applyFilters(false);
 
@@ -841,8 +894,9 @@
                     btn.setAttribute('data-next-url', freshBtn.getAttribute('data-next-url'));
                     btn.innerText = 'Load More Puppies';
                 } else {
-                    btn.remove();
+                    btn.setAttribute('data-next-url', '');
                 }
+                applyLocalPagination();
             } catch (error) {
                 console.error('Load more failed:', error);
                 btn.innerText = 'Error';

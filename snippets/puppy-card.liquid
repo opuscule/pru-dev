@@ -59,6 +59,11 @@
     {%- assign card_status = 'sold' -%}
   {%- endif -%}
 
+  {%- capture pru_sold -%}{%- render 'puppy-sold', product: p -%}{%- endcapture -%}
+  {%- if pru_sold == '1' and card_status == 'available' -%}
+    {%- assign card_status = 'sold' -%}
+  {%- endif -%}
+
   {%- assign wrap_link = link_entire_card | default: true -%}
 
   {%- capture card_inner -%}
@@ -69,6 +74,7 @@
       data-ready-to-go-home="{% if ready_to_go_home %}true{% else %}false{% endif %}"
       data-age-days="{{ age_days }}"
       data-status="{{ card_status }}"
+      data-sold="{% if pru_sold == '1' %}true{% else %}false{% endif %}"
       data-name="{{ p.title | strip | downcase | escape }}"
       data-price="{{ p.price }}"
       data-color="{{ pru_color | strip | downcase | escape }}"
@@ -111,19 +117,23 @@
 
         {%- if sex != blank or weeks != blank and weeks >= 0 -%}
           <div class="pru-puppy-card__meta">
-            {%- if sex != blank -%}{{ sex | escape }}{%- endif -%}
-            {%- if sex != blank and weeks != blank and weeks >= 0 %} &middot; {% endif -%}
-            {%- if weeks != blank and weeks >= 0 -%}{{ weeks }} {% if weeks == 1 %}week{% else %}weeks{% endif %} old{%- endif -%}
+            {%- if sex != blank -%}<span class="pru-puppy-card__sex">{{ sex | escape }}</span>{%- endif -%}
+            {%- if sex != blank and weeks != blank and weeks >= 0 -%}<span class="pru-puppy-card__sep" aria-hidden="true">&middot;</span>{%- endif -%}
+            {%- if weeks != blank and weeks >= 0 -%}<span class="pru-puppy-card__age">{{ weeks }} {% if weeks == 1 %}week{% else %}weeks{% endif %} old</span>{%- endif -%}
           </div>
         {%- endif -%}
 
+        <div class="pru-puppy-card__footer">
         {%- if card_status == 'available' -%}
           {%- if ready_to_go_home -%}
             <div class="pru-puppy-card__ready">Ready to go home</div>
           {%- elsif ready_date != blank -%}
             <div class="pru-puppy-card__ready">Ready by {{ ready_date }}</div>
           {%- endif -%}
+        {%- elsif card_status == 'sold' -%}
+          <div class="pru-puppy-card__sold-note">Found my new home</div>
         {%- endif -%}
+        </div>
       </div>
     </div>
   {%- endcapture -%}
@@ -132,6 +142,7 @@
     <a
       href="{{ p.url }}"
       class="pru-puppy-card-link puppy-card"
+      data-sold="{% if pru_sold == '1' %}true{% else %}false{% endif %}"
       data-sex="{{ sex | escape }}"
       data-travel="{% if weeks != blank and weeks < 8 %}false{% else %}true{% endif %}"
       data-ready-to-go-home="{% if ready_to_go_home %}true{% else %}false{% endif %}"

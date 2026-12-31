@@ -100,10 +100,19 @@
                                     <div class="splide__track">
                                         <ul class="splide__list">
                                             {% assign sorted_products = collection.products | sort: "metafields.custom.sort_order_by_date" %}
-                                            {%- for product in sorted_products limit: 8 -%}
-                                                <li class="splide__slide">
-                                                    {% render 'puppy-card', product: product %}
-                                                </li>
+                                            {%- assign pru_breed_shown = 0 -%}
+                                            {%- for pru_pass in (0..1) -%}
+                                              {%- assign pru_pass_key = pru_pass | append: '' -%}
+                                              {%- for product in sorted_products -%}
+                                                {%- if pru_breed_shown >= 8 -%}{%- break -%}{%- endif -%}
+                                                {%- capture pru_sold -%}{%- render 'puppy-sold', product: product -%}{%- endcapture -%}
+                                                {%- if pru_sold == pru_pass_key -%}
+                                                  <li class="splide__slide">
+                                                      {% render 'puppy-card', product: product %}
+                                                  </li>
+                                                  {%- assign pru_breed_shown = pru_breed_shown | plus: 1 -%}
+                                                {%- endif -%}
+                                              {%- endfor -%}
                                             {%- endfor -%}
                                         </ul>
                                     </div>

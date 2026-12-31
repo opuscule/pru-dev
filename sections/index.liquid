@@ -369,7 +369,8 @@
           {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
           {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
           {%- assign na_base = false -%}
-          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' -%}
+          {%- capture na_sold -%}{%- render 'puppy-sold', product: product -%}{%- endcapture -%}
+          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' and na_sold != '1' -%}
             {%- assign na_base = true -%}
           {%- endif -%}
           {%- comment -%} Age in whole weeks, same calculation as snippets/puppy-card.liquid. Missing birthdate = not in the 15-weeks-or-younger pool. {%- endcomment -%}
@@ -392,7 +393,8 @@
           {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
           {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
           {%- assign na_base = false -%}
-          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' -%}
+          {%- capture na_sold -%}{%- render 'puppy-sold', product: product -%}{%- endcapture -%}
+          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' and na_sold != '1' -%}
             {%- assign na_base = true -%}
           {%- endif -%}
           {%- comment -%} Age in whole weeks, same calculation as snippets/puppy-card.liquid. Missing birthdate = not in the 15-weeks-or-younger pool. {%- endcomment -%}
@@ -510,7 +512,8 @@
             {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
             {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
             {%- assign na_base = false -%}
-            {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' -%}
+            {%- capture na_sold -%}{%- render 'puppy-sold', product: product -%}{%- endcapture -%}
+            {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' and na_sold != '1' -%}
               {%- assign na_base = true -%}
             {%- endif -%}
             {%- comment -%} Age in whole weeks, same calculation as snippets/puppy-card.liquid. Missing birthdate = not in the 15-weeks-or-younger pool. {%- endcomment -%}
@@ -606,6 +609,51 @@
                 {%- endunless -%}
               {%- endif -%}
             {%- endfor -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- comment -%} Fill any remaining slots only after available puppies, with sold puppies last. Honor hide_on_website. {%- endcomment -%}
+        {%- if newest_shown < newest_limit -%}
+          {%- for na_fill_pass in (0..1) -%}
+            {%- assign na_fill_keys = '' -%}
+            {%- for product in na_pool -%}
+              {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
+              {%- if hide_flag != true and hide_flag != 'true' and product.handle != 'puppy-delivery-option' -%}
+                {%- capture na_sold -%}{%- render 'puppy-sold', product: product -%}{%- endcapture -%}
+                {%- assign na_fill_pass_key = na_fill_pass | append: '' -%}
+                {%- if na_sold == na_fill_pass_key -%}
+                  {%- assign na_fill_id = product.metafields.custom.pruid.value | default: product.metafields.custom.pruid | plus: 0 | append: '' -%}
+                  {%- assign na_fill_pad = '00000000' | append: na_fill_id -%}
+                  {%- assign na_fill_start = na_fill_pad.size | minus: 8 -%}
+                  {%- assign na_fill_id = na_fill_pad | slice: na_fill_start, 8 -%}
+                  {%- assign na_fill_idx_pad = '000' | append: forloop.index0 -%}{%- assign na_fill_idx_start = na_fill_idx_pad.size | minus: 3 -%}{%- assign na_fill_idx_pad = na_fill_idx_pad | slice: na_fill_idx_start, 3 -%}{%- assign na_fill_keys = na_fill_keys | append: na_fill_id | append: '|' | append: na_fill_idx_pad | append: ',' -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- assign na_fill_has_sold = false -%}
+            {%- if na_fill_pass == 0 -%}
+              {%- for product in na_pool -%}
+                {%- assign hide_flag = product.metafields.custom.hide_on_website.value | default: product.metafields.custom.hide_on_website -%}
+                {%- if hide_flag != true and hide_flag != 'true' and product.handle != 'puppy-delivery-option' -%}
+                  {%- capture na_sold -%}{%- render 'puppy-sold', product: product -%}{%- endcapture -%}
+                  {%- if na_sold == '1' -%}{%- assign na_fill_has_sold = true -%}{%- break -%}{%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign na_fill_has_sold = true -%}
+            {%- endif -%}
+            {%- if na_fill_has_sold -%}
+              {%- assign na_fill_sorted = na_fill_keys | split: ',' | sort | reverse -%}
+              {%- for na_fill_entry in na_fill_sorted -%}
+                {%- if newest_shown >= newest_limit -%}{%- break -%}{%- endif -%}
+                {%- assign na_fill_parts = na_fill_entry | split: '|' -%}
+                {%- assign na_fill_idx = na_fill_parts[1] -%}
+                {%- assign na_fill_token = ',' | append: na_fill_idx | append: ',' -%}
+                {%- unless na_selected contains na_fill_token -%}
+                  {%- assign na_selected = na_selected | append: na_fill_idx | append: ',' -%}
+                  {%- assign newest_shown = newest_shown | plus: 1 -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- endif -%}
           {%- endfor -%}
         {%- endif -%}
         {%- comment -%} Render the selected puppies in order, by index in the paginated pool (no all_products lookup). {%- endcomment -%}

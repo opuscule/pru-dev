@@ -1196,12 +1196,18 @@
                 <div id="related-carousel" class="splide">
                     <div class="splide__track">
                         <ul class="splide__list">
-                            {% for related_product in current_collection.products %}
+                            {% for pru_pass in (0..1) %}
+                              {% assign pru_pass_key = pru_pass | append: '' %}
+                              {% for related_product in current_collection.products %}
                                 {% if related_product.id != product.id %}
+                                  {%- capture pru_sold -%}{%- render 'puppy-sold', product: related_product -%}{%- endcapture -%}
+                                  {% if pru_sold == pru_pass_key %}
                                     <li class="splide__slide">
                                         {% render 'puppy-card', product: related_product %}
                                     </li>
+                                  {% endif %}
                                 {% endif %}
+                              {% endfor %}
                             {% endfor %}
                         </ul>
                     </div>
@@ -1226,7 +1232,7 @@
                     type: 'loop',
                     perMove: 1,
                     autoplay: false,
-                    autoHeight: true,
+                    autoHeight: false,
                     gap: '2rem',
 
                     perPage: 4,
