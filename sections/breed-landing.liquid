@@ -55,7 +55,7 @@
     {%- comment -%} Hero Content {%- endcomment -%}
     <div class="max-w-[var(--width-container-content)] w-full mx-auto relative z-10 px-4">
         <div class="max-w-lg">
-            <h1 class="text-6xl md:text-7xl text-white mb-6 font-titles">Purebred {{ collection.title }} Puppies for Sale</h1>
+            <h1 class="text-6xl md:text-7xl text-white mb-6 font-titles">{% if collection.handle == 'goldendoodle' %}{{ collection.title }} Puppies for Sale{% else %}Purebred {{ collection.title }} Puppies for Sale{% endif %}</h1>
 
             {%- comment -%} Feature Bullets {%- endcomment -%}
             <div class="flex flex-col gap-4 text-base md:text-lg">
@@ -325,7 +325,7 @@
                                     {%- comment -%} Timeframe Dropdown {%- endcomment -%}
                                     <div>
                                         <label for="Dropdown" class="block text-sm font-semibold text-[var(--color-body-copy)] mb-1">
-                                            How Soon Are you Looking to Buy a Puppy?
+                                            How soon are you looking to buy a puppy?
                                             <span class="text-red-500">*</span>
                                         </label>
                                         <select

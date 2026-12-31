@@ -51,6 +51,25 @@
 {% endif %}
 
 {% stylesheet %}
+  #MainContent form[role="search"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+  #MainContent form[role="search"] input[type="search"] {
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  #MainContent > h1,
+  #MainContent > p {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
   .search-results {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

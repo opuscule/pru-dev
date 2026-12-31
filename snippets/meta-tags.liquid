@@ -55,6 +55,31 @@
             assign base_description = shop.description | default: shop.name
         endif
 
+        if page and page.handle == 'faq'
+            if page_title == blank
+                assign base_title = 'Frequently Asked Questions | Puppys R Us'
+            endif
+            if page_description == blank
+                assign base_description = 'Answers to common questions about reserving a puppy, payment, financing, health, and travel and delivery from Puppys R Us.'
+            endif
+        endif
+        if page and page.handle == 'learning-center'
+            if page_title == blank
+                assign base_title = 'Puppy Learning Center | Puppys R Us'
+            endif
+            if page_description == blank
+                assign base_description = 'Read puppy care articles from Puppys R Us, including feeding, health, travel, and choosing the right puppy for your family.'
+            endif
+        endif
+        if page and page.handle == 'new-puppy-checklist'
+            if page_title == blank
+                assign base_title = 'Shop Puppy Essentials | Puppys R Us'
+            endif
+            if page_description == blank
+                assign base_description = 'Shop puppy essentials recommended by Puppys R Us, including food, bowls, beds, crates, and supplies for a new puppy.'
+            endif
+        endif
+
         comment
             Homepage SEO overrides (set in settings) – only applied on index template
         endcomment
