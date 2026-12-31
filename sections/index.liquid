@@ -370,7 +370,7 @@
           {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
           {%- assign na_base = false -%}
           {%- capture na_sold -%}{%- render 'puppy-sold', product: product -%}{%- endcapture -%}
-          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' and na_sold != '1' -%}
+          {%- if hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' and na_sold != '1' -%}
             {%- assign na_base = true -%}
           {%- endif -%}
           {%- comment -%} Age in whole weeks, same calculation as snippets/puppy-card.liquid. Missing birthdate = not in the 15-weeks-or-younger pool. {%- endcomment -%}
@@ -394,7 +394,7 @@
           {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
           {%- assign na_base = false -%}
           {%- capture na_sold -%}{%- render 'puppy-sold', product: product -%}{%- endcapture -%}
-          {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' and na_sold != '1' -%}
+          {%- if hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' and na_sold != '1' -%}
             {%- assign na_base = true -%}
           {%- endif -%}
           {%- comment -%} Age in whole weeks, same calculation as snippets/puppy-card.liquid. Missing birthdate = not in the 15-weeks-or-younger pool. {%- endcomment -%}
@@ -513,7 +513,7 @@
             {%- assign avail_val = product.metafields.custom.availability.value | default: product.metafields.custom.availability -%}
             {%- assign na_base = false -%}
             {%- capture na_sold -%}{%- render 'puppy-sold', product: product -%}{%- endcapture -%}
-            {%- if product.available and hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' and na_sold != '1' -%}
+            {%- if hide_flag != true and hide_flag != 'true' and avail_val != 'Sold' and avail_val != 'Sold, but Show' and product.handle != 'puppy-delivery-option' and na_sold != '1' -%}
               {%- assign na_base = true -%}
             {%- endif -%}
             {%- comment -%} Age in whole weeks, same calculation as snippets/puppy-card.liquid. Missing birthdate = not in the 15-weeks-or-younger pool. {%- endcomment -%}

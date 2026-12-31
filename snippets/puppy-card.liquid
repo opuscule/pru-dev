@@ -55,7 +55,7 @@
   {%- assign card_status = 'available' -%}
   {%- if availability_val == 'Reserved' or availability_val == 'Deposit' or pru_tags contains "|reserved|" or pru_tags contains "|pending|" or pru_tags contains "|deposit|" -%}
     {%- assign card_status = 'reserved' -%}
-  {%- elsif availability_val == 'Sold' or availability_val == 'Sold, but Show' or pru_tags contains "|sold|" or pru_tags contains "|adopted|" or p.available == false -%}
+  {%- elsif availability_val == 'Sold' or availability_val == 'Sold, but Show' or pru_tags contains "|sold|" or pru_tags contains "|adopted|" -%}
     {%- assign card_status = 'sold' -%}
   {%- endif -%}
 
@@ -82,8 +82,6 @@
       <div class="pru-puppy-card__media">
         {%- if card_status == 'reserved' -%}
           <span class="pru-puppy-card__ribbon pru-puppy-card__ribbon--reserved">Reserved</span>
-        {%- elsif card_status == 'sold' -%}
-          <span class="pru-puppy-card__ribbon pru-puppy-card__ribbon--sold">I Found My New Home!</span>
         {%- endif -%}
 
         <div class="pru-puppy-card__photo">
@@ -130,11 +128,12 @@
           {%- elsif ready_date != blank -%}
             <div class="pru-puppy-card__ready">Ready by {{ ready_date }}</div>
           {%- endif -%}
-        {%- elsif card_status == 'sold' -%}
-          <div class="pru-puppy-card__sold-note">Found my new home</div>
         {%- endif -%}
         </div>
       </div>
+      {%- if card_status == 'sold' -%}
+        <div class="pru-puppy-card__ribbon pru-puppy-card__ribbon--sold pru-puppy-card__bottom-sold">I Found My New Home!</div>
+      {%- endif -%}
     </div>
   {%- endcapture -%}
 

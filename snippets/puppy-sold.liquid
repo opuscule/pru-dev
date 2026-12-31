@@ -1,4 +1,4 @@
-{%- comment -%} Outputs 1 when a puppy is sold or out of stock, otherwise 0. {%- endcomment -%}
+{%- comment -%} Outputs 1 when a puppy is sold, otherwise 0. Inventory does not determine sold status. {%- endcomment -%}
 {%- assign ps_avail = product.metafields.custom.availability.value | default: product.metafields.custom.availability | append: '' | strip | downcase -%}
 {%- assign ps_tags = product.tags | join: "|" | downcase | prepend: "|" | append: "|" -%}
 {%- assign ps_sold = false -%}
@@ -6,23 +6,5 @@
   {%- assign ps_sold = true -%}
 {%- elsif ps_tags contains "|sold|" or ps_tags contains "|adopted|" -%}
   {%- assign ps_sold = true -%}
-{%- elsif product.available == false -%}
-  {%- assign ps_sold = true -%}
-{%- else -%}
-  {%- assign ps_has_stock = false -%}
-  {%- assign ps_count = 0 -%}
-  {%- for ps_v in product.variants -%}
-    {%- assign ps_count = ps_count | plus: 1 -%}
-    {%- if ps_v.inventory_management == blank -%}
-      {%- assign ps_has_stock = true -%}
-      {%- break -%}
-    {%- elsif ps_v.inventory_quantity > 0 -%}
-      {%- assign ps_has_stock = true -%}
-      {%- break -%}
-    {%- endif -%}
-  {%- endfor -%}
-  {%- if ps_count > 0 and ps_has_stock == false -%}
-    {%- assign ps_sold = true -%}
-  {%- endif -%}
 {%- endif -%}
 {%- if ps_sold -%}1{%- else -%}0{%- endif -%}

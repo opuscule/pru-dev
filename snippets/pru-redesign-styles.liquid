@@ -3677,4 +3677,23 @@ a.pru-puppy-card-link > .pru-puppy-card {
 .collection-products > [data-pru-page-hidden="true"] {
   display: none !important;
 }
+/* Puppy cards: single sold banner along the bottom edge */
+.pru-puppy-card > .pru-puppy-card__bottom-sold {
+  display: block;
+  flex: 0 0 auto;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin: auto 0 0;
+  padding: 0.55rem 0.6rem;
+  border-radius: 0 0 15px 15px;
+  background-color: #EE6A5C;
+  color: #FFFFFF;
+  text-align: center;
+  opacity: 1;
+  white-space: nowrap;
+}
+.pru-puppy-card--sold > .pru-puppy-card__body > .pru-puppy-card__footer:empty {
+  display: none;
+}
 </style>
