@@ -1,32 +1,58 @@
 {% comment %}
-  This section is used in the blog template to render the blog page listing all
-  articles within a blog.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/blog
+  Blog listing using the Learning Center article card layout.
 {% endcomment %}
 
-<h1>{{ blog.title }}</h1>
-
-{% paginate blog.articles by 5 %}
-  {% for article in blog.articles %}
-    <div>
-      {% if article.image %}
-        {% assign pru_blog_alt = article.image.alt | default: article.title %}
-        {{ article.image | image_url: width: 1000 | image_tag: alt: pru_blog_alt }}
-      {% endif %}
-      <h2>
-        {{ article.title | link_to: article.url }}
-      </h2>
-      {% assign date = article.published_at | time_tag: format: 'date' %}
-      <p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
-      <p>{{ article.excerpt }}</p>
-    </div>
-  {% endfor %}
-
-  {%- if paginate.pages > 1 -%}
-    {{- paginate | default_pagination -}}
-  {%- endif -%}
-{% endpaginate %}
+<div class="pru-content-page">
+  <div class="pru-content-head">
+    <h1>{{ blog.title | escape }}</h1>
+    <span class="pru-content-underline" aria-hidden="true"></span>
+  </div>
+  <div class="pru-content-body">
+    {% paginate blog.articles by 6 %}
+      {%- if blog.articles.size > 0 -%}
+      <div class="pru-content-list">
+        {% for article in blog.articles %}
+          <a href="{{ article.url }}" class="pru-content-row">
+            {%- if article.image -%}
+              <span class="pru-content-row__thumb">
+                {% assign pru_blog_alt = article.image.alt | default: article.title %}
+                {{ article.image | image_url: width: 240, height: 240, crop: 'center' | image_tag: alt: pru_blog_alt, loading: 'lazy', widths: '120, 180, 240', sizes: '80px' }}
+              </span>
+            {%- endif -%}
+            <span class="pru-content-row__text">
+              <span class="pru-content-row__meta">{{ article.published_at | date: '%B %d, %Y' }}</span>
+              <h2>{{ article.title | escape }}</h2>
+              {%- assign pru_excerpt = article.excerpt | strip_html | strip -%}
+              {%- if pru_excerpt == blank -%}
+                {%- assign pru_excerpt = article.content | strip_html | strip_newlines | strip -%}
+              {%- endif -%}
+              {%- if pru_excerpt != blank -%}
+                <span class="pru-content-row__excerpt">{{ pru_excerpt | truncate: 120 | escape }}</span>
+              {%- endif -%}
+            </span>
+            <span class="pru-content-row__chev" aria-hidden="true">›</span>
+          </a>
+        {% endfor %}
+      </div>
+      {%- else -%}
+        <div class="pru-content-empty"><p>There are no articles here yet. Please check back soon.</p></div>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+      <nav class="pru-content-pagination" aria-label="Pagination">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">Previous</a>{%- endif -%}
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}">{{ part.title }}</a>
+          {%- else -%}
+            <span{% if part.title == paginate.current_page %} class="pru-current" aria-current="page"{% endif %}>{{ part.title }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}">Next</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+    {% endpaginate %}
+  </div>
+</div>
 
 {% schema %}
 {

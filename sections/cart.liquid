@@ -118,6 +118,17 @@
 
 </style>
 
+{%- if cart.item_count == 0 -%}
+<section class="pru-empty-cart" data-cart-section>
+  <div class="pru-empty-cart__card">
+    <h1>Your Cart Is Empty</h1>
+    <p>No puppies here yet. Take a look at the puppies waiting to meet their families.</p>
+    <div class="pru-layout-actions">
+      <a href="/collections/all" class="pru-layout-btn">Browse Available Puppies</a>
+    </div>
+  </div>
+</section>
+{%- else -%}
 <section class="bg-bg-extralight pt-16 pb-[200px] -mb-[200px]" data-cart-section>
   <h1 class="font-titles font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl text-center">Order Summary</h1>
   <p class="text-center mt-2">You're securing this puppy—final details confirmed at checkout.</p>
@@ -1048,6 +1059,8 @@
     });
   });
 </script>
+
+{%- endif -%}
 
 {% schema %}
 {

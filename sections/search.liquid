@@ -1,85 +1,94 @@
 {% comment %}
-  This section is used in the search template to render search results for
-  products, articles, and pages.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/search
+  Search results for products, articles, and pages.
 {% endcomment %}
 
-<h1>{{ 'search.title' | t }}</h1>
-
-<form action="{{ routes.search_url }}" method="get" role="search">
-  <input
-    type="search"
-    size="50"
-    name="q"
-    value="{{ search.terms | escape }}"
-    placeholder="{{ 'search.placeholder' | t }}"
-  >
-  <button type="submit">{{ 'search.submit' | t }}</button>
-</form>
-
-{% if search.performed %}
-  {% if search.results_count == 0 %}
-    <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
-  {% else %}
-    <p>{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
-
-    <div class="search-results">
-      {% paginate search.results by 20 %}
-        {% # Search result items may be an article, a page, or a product. %}
-        {% for result in search.results %}
-          <div class="search-result">
-            {% assign featured_image = result.featured_image | default: result.image %}
-            {% if featured_image %}
-              {% render 'image', class: 'search-result__image', image: featured_image, url: result.url, width: 400 %}
-            {% endif %}
-            <div class="search-result__content">
-              <p>
-                {{ result.title | link_to: result.url }}
-                {% if result.price %}
-                  {{ result.price | money_with_currency }}
-                {% endif %}
-              </p>
-            </div>
+<div class="pru-content-page">
+  <div class="pru-content-head">
+    <h1>{{ 'search.title' | t }}</h1>
+    <span class="pru-content-underline" aria-hidden="true"></span>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="pru-search-form">
+      <label for="pru-search-query" class="pru-sr-only">{{ 'search.placeholder' | t }}</label>
+      <input id="pru-search-query" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+      <button type="submit" class="pru-layout-btn">{{ 'search.submit' | t }}</button>
+    </form>
+  </div>
+  <div class="pru-content-body">
+    {% if search.performed %}
+      {% if search.results_count == 0 %}
+        <div class="pru-content-empty">
+          <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+          <div class="pru-layout-actions">
+            <a href="/collections/all" class="pru-layout-btn">Browse Available Puppies</a>
           </div>
-        {% endfor %}
-
-        {{ paginate | default_pagination }}
-      {% endpaginate %}
-    </div>
-  {% endif %}
-{% endif %}
-
-{% stylesheet %}
-  #MainContent form[role="search"] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    max-width: 100%;
-    padding: 0 16px;
-    box-sizing: border-box;
-  }
-  #MainContent form[role="search"] input[type="search"] {
-    flex: 1 1 180px;
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  #MainContent > h1,
-  #MainContent > p {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-  .search-results {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  }
-  .search-results .prev,
-  .search-results .page,
-  .search-results .next {
-    grid-column: 1 / -1;
-  }
-{% endstylesheet %}
+        </div>
+      {% else %}
+        <p class="pru-content-summary">{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
+        {% paginate search.results by 20 %}
+          {%- assign pru_search_products = search.results | where: 'object_type', 'product' -%}
+          {%- if pru_search_products.size > 0 -%}
+            <div class="pru-search-group">
+              <h2 class="pru-content-subhead">Puppies</h2>
+              <div class="pru-search-products">
+                {% for result in pru_search_products %}
+                  {% render 'puppy-card', product: result %}
+                {% endfor %}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if pru_search_products.size < search.results.size -%}
+            <div class="pru-search-group">
+              {%- if pru_search_products.size > 0 -%}<h2 class="pru-content-subhead">Articles and Pages</h2>{%- endif -%}
+              <div class="pru-content-list">
+                {% for result in search.results %}
+                  {%- unless result.object_type == 'product' -%}
+                    <a href="{{ result.url }}" class="pru-content-row">
+                      {%- assign pru_result_image = result.image -%}
+                      {%- if pru_result_image -%}
+                        <span class="pru-content-row__thumb">
+                          {%- assign pru_result_alt = pru_result_image.alt | default: result.title -%}
+                          {{ pru_result_image | image_url: width: 240, height: 240, crop: 'center' | image_tag: alt: pru_result_alt, loading: 'lazy' }}
+                        </span>
+                      {%- endif -%}
+                      <span class="pru-content-row__text">
+                        <span class="pru-content-row__meta">{% if result.object_type == 'article' %}Article{% else %}Page{% endif %}</span>
+                        <h3>{{ result.title | escape }}</h3>
+                        {%- assign pru_result_excerpt = result.content | strip_html | strip_newlines | strip -%}
+                        {%- if pru_result_excerpt != blank -%}
+                          <span class="pru-content-row__excerpt">{{ pru_result_excerpt | truncate: 120 | escape }}</span>
+                        {%- endif -%}
+                      </span>
+                      <span class="pru-content-row__chev" aria-hidden="true">›</span>
+                    </a>
+                  {%- endunless -%}
+                {% endfor %}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if paginate.pages > 1 -%}
+      <nav class="pru-content-pagination" aria-label="Pagination">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">Previous</a>{%- endif -%}
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}">{{ part.title }}</a>
+          {%- else -%}
+            <span{% if part.title == paginate.current_page %} class="pru-current" aria-current="page"{% endif %}>{{ part.title }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}">Next</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+        {% endpaginate %}
+      {% endif %}
+    {% else %}
+      <div class="pru-content-empty">
+        <p>Search for a puppy, a breed, or a puppy care article.</p>
+        <div class="pru-layout-actions">
+          <a href="/collections/all" class="pru-layout-btn">Browse Available Puppies</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
 
 {% schema %}
 {
