@@ -567,6 +567,12 @@
                   id="delivery-selection-error"
                   class="hidden text-center text-sm py-2 px-4 bg-white rounded-lg text-red-600 mb-4"
                 ></div>
+                <div
+                  id="agreement-save-error"
+                  role="alert"
+                  class="text-center text-sm py-2 px-4 bg-white rounded-lg text-red-600 mb-4"
+                  style="display:none"
+                ></div>
               {% endif %}
             </div>
               <!-- Google Reviews Box -->
@@ -652,7 +658,19 @@
     }
   }
 
-  async function requestCartJson(url, payload) {
+  let cartMutationQueue = Promise.resolve();
+
+  function enqueueCartMutation(action) {
+    const result = cartMutationQueue.then(action);
+    cartMutationQueue = result.then(() => undefined, () => undefined);
+    return result;
+  }
+
+  function requestCartJson(url, payload) {
+    return enqueueCartMutation(() => performCartJson(url, payload));
+  }
+
+  async function performCartJson(url, payload) {
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -787,6 +805,7 @@
   
   document.querySelectorAll('input[name="delivery"]').forEach((radio) => {
     radio.addEventListener('change', async (e) => {
+      window.pruCheckoutRetryable = false;
       const selectedMethod = e.target.value;
       const selectedPrice = parseInt(e.target.dataset.price, 10) || 0;
       const productId = e.target.dataset.productId;
@@ -926,7 +945,12 @@
     const deliveryOptions = document.querySelectorAll('input[name="delivery"]');
 
     function syncCheckoutState() {
-      if (window.deliverySelectionError === true) {
+      if (window.pruCartCheckoutPending) {
+        checkoutBtn?.setAttribute('disabled', 'disabled');
+        checkoutBtn?.setAttribute('aria-disabled', 'true');
+        return;
+      }
+      if (window.deliverySelectionError === true && !window.pruCheckoutRetryable) {
         checkoutBtn?.classList.add('is-disabled');
         checkoutBtn?.setAttribute('disabled', 'disabled');
         checkoutBtn?.setAttribute('aria-disabled', 'true');
@@ -934,7 +958,7 @@
         return;
       }
 
-      const allCheckboxesChecked = checks.length === 0 || checks.every((cb) => cb.checked);
+      const allCheckboxesChecked = checks.length === 5 && checks.every((cb) => cb.checked);
 
       // Check if delivery option is selected (only if delivery options exist)
       const deliverySelected =
@@ -959,26 +983,62 @@
 
     // Handle checkout button click - remove delivery products before proceeding
     checkoutBtn?.addEventListener('click', async () => {
-      if (checkoutBtn.disabled) return;
+      if (checkoutBtn.disabled || window.pruCartCheckoutPending) return;
+      if (!window.pruCartAgreements || !window.pruCartAgreements.allAccepted()) {
+        syncCheckoutState();
+        checkoutBtn.disabled = true;
+        return;
+      }
+      window.pruCartCheckoutPending = true;
+      window.pruCheckoutRetryable = false;
+      setDeliverySelectionError('');
 
       // Disable button and show loading state
       checkoutBtn.disabled = true;
       const originalText = checkoutBtn.textContent;
+      window.pruCartCheckoutOriginalText = originalText;
       if (window.PRULoader) window.PRULoader.start(checkoutBtn); else checkoutBtn.textContent = 'Processing...';
 
       try {
         // Remove all delivery products from cart
         await removeDeliveryProducts();
+        await window.pruCartAgreements.saveForCheckout();
+        if (!window.pruCartAgreements.allAccepted()) {
+          throw new Error('All required agreements must be accepted');
+        }
         
         // Redirect to checkout
         window.location.href = '/checkout';
       } catch (error) {
+        window.pruCartCheckoutPending = false;
         console.error('Checkout error:', error);
         setDeliverySelectionError('Unable to proceed to checkout. Please try again.');
-        checkoutBtn.disabled = false;
         if (window.PRULoader) window.PRULoader.stop(checkoutBtn);
         checkoutBtn.textContent = originalText;
+        window.pruCheckoutRetryable = true;
+        enableCheckoutRetry();
       }
+    });
+
+    function enableCheckoutRetry() {
+      const allAccepted = !!(window.pruCartAgreements && window.pruCartAgreements.allAccepted());
+      const deliverySelected =
+        deliveryOptions.length === 0 || Array.from(deliveryOptions).some((radio) => radio.checked);
+      const blocked = !allAccepted || !deliverySelected;
+      checkoutBtn.disabled = blocked;
+      checkoutBtn.classList.toggle('is-disabled', blocked);
+      checkoutBtn.setAttribute('aria-disabled', String(blocked));
+      document.getElementById('checkout-text1').style.display = blocked ? 'inline-block' : 'none';
+    }
+
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted || !window.pruCartCheckoutPending || !checkoutBtn) return;
+      window.pruCartCheckoutPending = false;
+      if (window.PRULoader) window.PRULoader.stop(checkoutBtn);
+      if (window.pruCartCheckoutOriginalText != null) {
+        checkoutBtn.textContent = window.pruCartCheckoutOriginalText;
+      }
+      syncCheckoutState();
     });
 
     // Update accordion status indicators
@@ -1064,6 +1124,175 @@
       }
     });
   });
+</script>
+
+{%- liquid
+  assign pru_hg_page = pages['health-guarantee']
+  assign pru_hg_version = ''
+  assign pru_hg_html = pru_hg_page.content | replace: '</p>', '[[pru-hg]]' | replace: '</div>', '[[pru-hg]]' | replace: '<br>', '[[pru-hg]]' | replace: '<br/>', '[[pru-hg]]' | replace: '<br />', '[[pru-hg]]' | replace: '</h1>', '[[pru-hg]]' | replace: '</h2>', '[[pru-hg]]' | replace: '</h3>', '[[pru-hg]]'
+  assign pru_hg_blocks = pru_hg_html | split: '[[pru-hg]]'
+  for pru_hg_block in pru_hg_blocks
+    assign pru_hg_text = pru_hg_block | strip_html | replace: '&nbsp;', ' ' | strip
+    assign pru_hg_lower = pru_hg_text | downcase
+    if pru_hg_lower contains 'last updated' or pru_hg_lower contains 'last modified' or pru_hg_lower contains 'updated on' or pru_hg_lower contains 'effective date'
+      assign pru_hg_candidate = pru_hg_text
+      if pru_hg_text contains ':'
+        assign pru_hg_parts = pru_hg_text | split: ':'
+        assign pru_hg_prefix = pru_hg_parts.first | append: ':'
+        assign pru_hg_candidate = pru_hg_text | remove_first: pru_hg_prefix | strip
+      endif
+      if pru_hg_candidate != blank
+        assign pru_hg_version = pru_hg_candidate
+        break
+      endif
+    endif
+  endfor
+  if pru_hg_version == blank and pru_hg_page.updated_at != blank
+    assign pru_hg_version = pru_hg_page.updated_at | date: '%Y-%m-%d'
+  endif
+  if pru_hg_version == blank
+    assign pru_hg_version = '2026-12-20'
+  endif
+-%}
+<script>
+  (function () {
+    const agreements = [
+      ['certifyAge', 'Agreed: Health Guarantee'],
+      ['understandTerms', 'Agreed: Terms (18+)'],
+      ['acknowledgeAgreement', 'Agreed: Vet exam within 72 hours'],
+      ['acknowledgeAgreement1', 'Agreed: Transportation'],
+      ['acknowledgeAgreement2', 'Agreed: Puppy Confirmation']
+    ];
+    const version = {{ pru_hg_version | json }};
+    const initialAttributes = {{ cart.attributes | json }} || {};
+    const errorBox = document.getElementById('agreement-save-error');
+    let revision = 0;
+
+    function allAccepted() {
+      return agreements.every(function (entry) {
+        const checkbox = document.getElementById(entry[0]);
+        return !!(checkbox && checkbox.checked);
+      });
+    }
+
+    function showError(message) {
+      if (!errorBox) return;
+      errorBox.textContent = message;
+      errorBox.style.display = message ? 'block' : 'none';
+    }
+
+    function currentStates() {
+      const attributes = {};
+      agreements.forEach(function (entry) {
+        const checkbox = document.getElementById(entry[0]);
+        attributes[entry[1]] = checkbox && checkbox.checked ? 'Yes' : 'No';
+      });
+      return attributes;
+    }
+
+    function snapshot() {
+      const attributes = currentStates();
+      attributes['Agreements accepted at'] = '';
+      if (allAccepted()) {
+        const now = new Date();
+        const central = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          second: '2-digit',
+          timeZoneName: 'short'
+        }).format(now);
+        attributes['Agreements accepted at'] = now.toISOString() + ' (' + central + ')';
+      }
+      attributes['Health Guarantee version'] = version;
+      return attributes;
+    }
+
+    async function persist(forCheckout) {
+      if (forCheckout && !allAccepted()) {
+        throw new Error('All required agreements must be accepted');
+      }
+      const savedRevision = revision;
+      const attributes = snapshot();
+      const controller = new AbortController();
+      const timeout = setTimeout(function () { controller.abort(); }, 20000);
+      try {
+        const response = await fetch('/cart/update.js', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ attributes: attributes }),
+          keepalive: true,
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error('Unable to save agreements');
+        const savedCart = await response.json();
+        if (!savedCart || !savedCart.attributes) throw new Error('Unable to confirm saved agreements');
+        Object.keys(attributes).forEach(function (key) {
+          const actual = savedCart.attributes[key];
+          const expected = attributes[key];
+          const cleared = expected === '' && (actual == null || actual === '');
+          if (!cleared && actual !== expected) {
+            throw new Error('Cart did not save agreement attribute: ' + key);
+          }
+        });
+        if (forCheckout && (savedRevision !== revision || !allAccepted())) {
+          throw new Error('Agreements changed before checkout');
+        }
+        if (savedRevision === revision) showError('');
+        return savedCart;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function saveOnChange() {
+      revision += 1;
+      const changeRevision = revision;
+      return enqueueCartMutation(function () {
+        if (changeRevision !== revision) return;
+        return persist(false);
+      }).catch(function (error) {
+        console.error('Agreement save error:', error);
+        if (changeRevision === revision) {
+          showError('Unable to save your agreements. We will try again when you proceed to checkout, and checkout will stay blocked until they are saved.');
+        }
+      });
+    }
+
+    agreements.forEach(function (entry) {
+      const checkbox = document.getElementById(entry[0]);
+      if (checkbox) checkbox.addEventListener('change', saveOnChange);
+    });
+
+    window.pruCartAgreements = {
+      allAccepted: allAccepted,
+      saveForCheckout: function () {
+        return enqueueCartMutation(function () { return persist(true); });
+      }
+    };
+
+    function reconcileRestoredPage() {
+      const states = currentStates();
+      const keys = Object.keys(states);
+      const previouslySaved = keys.some(function (key) {
+        return initialAttributes[key] != null && initialAttributes[key] !== '';
+      }) || !!initialAttributes['Agreements accepted at'];
+      if (!previouslySaved) return;
+      const differs = keys.some(function (key) {
+        return initialAttributes[key] !== states[key];
+      });
+      const timestamp = initialAttributes['Agreements accepted at'] || '';
+      if (differs || (allAccepted() ? !timestamp : !!timestamp) || initialAttributes['Health Guarantee version'] !== version) {
+        saveOnChange();
+      }
+    }
+
+    window.addEventListener('load', reconcileRestoredPage);
+  })();
 </script>
 
 {%- endif -%}
