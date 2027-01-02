@@ -8,7 +8,7 @@
   All styles are scoped to .pru-au-* inside this section.
 {%- endcomment -%}
 
-{%- assign pru_au_default_photo = 'about-owners-live.webp' | asset_url -%}
+{%- assign pru_au_default_photo = 'https://cdn.shopify.com/s/files/1/0603/0471/9957/files/IMG_0306.jpg?v=1772120872' -%}
 
 <div class="pru-au">
 
@@ -33,9 +33,9 @@
         </div>
         <figure class="pru-au-story__photo">
           {%- if section.settings.owner_photo != blank -%}
-            {{ section.settings.owner_photo | image_url: width: 1000 | image_tag: class: 'pru-au-story__img', alt: 'Owners Amy and Sonny Smith', loading: 'lazy', widths: '400, 600, 800, 1000' }}
+            {{ section.settings.owner_photo | image_url: width: 1000 | image_tag: class: 'pru-au-story__img', alt: 'Amy and Sonny Smith', loading: 'lazy', widths: '400, 600, 800, 1000' }}
           {%- else -%}
-            <img class="pru-au-story__img" src="{{ pru_au_default_photo }}" alt="Owners Amy and Sonny Smith" title="Owners Amy and Sonny Smith" width="600" height="601" decoding="async" loading="lazy">
+            <img class="pru-au-story__img" src="{{ pru_au_default_photo }}" alt="Amy and Sonny Smith" title="Amy and Sonny Smith" width="905" height="964" decoding="async" loading="lazy">
           {%- endif -%}
         </figure>
       </section>
@@ -196,7 +196,7 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 600 / 601;
+    aspect-ratio: 905 / 964;
     object-fit: contain;
     object-position: center top;
     border-radius: 16px;
