@@ -298,6 +298,34 @@
     .pru-au-banner { padding: 34px 20px; }
     .pru-au-btn { width: 100%; max-width: 320px; }
   }
+/* Option D: subtle blue accents for the existing About Us layout */
+.pru-au .pru-au-hero {
+  background: #E6F0F7;
+}
+.pru-au .pru-au-h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 3px;
+  background: #EE6A5C;
+}
+.pru-au .pru-au-subtitle {
+  color: #204462;
+}
+.pru-au .pru-au-story {
+  box-shadow: inset 0 3px 0 #2B5F88;
+}
+.pru-au .pru-au-story__img {
+  border-color: #2B5F88;
+  box-shadow: 8px 8px 0 #2B5F88;
+}
+@media (max-width: 749px) {
+  .pru-au .pru-au-story__img {
+    box-shadow: 6px 6px 0 #2B5F88;
+  }
+}
 {% endstylesheet %}
 
 {% schema %}
