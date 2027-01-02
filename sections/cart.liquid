@@ -793,6 +793,8 @@
       const variantId = e.target.dataset.variantId;
 
       setDeliverySelectionError('');
+      const waitingStatus = document.getElementById('delivery-status');
+      if (window.PRULoader && waitingStatus) window.PRULoader.start(waitingStatus);
 
       try {
         // First, remove any existing delivery products
@@ -813,10 +815,13 @@
           }
         });
       } catch (error) {
+        if (window.PRULoader && waitingStatus) window.PRULoader.stop(waitingStatus);
         setDeliverySelectionError(error.message || 'We could not save your delivery option. Please try again.');
         return;
       }
       
+      if (window.PRULoader && waitingStatus) window.PRULoader.stop(waitingStatus);
+
       // Update delivery status display
       const deliveryStatus = document.getElementById('delivery-status');
       if (deliveryStatus) {
@@ -959,7 +964,7 @@
       // Disable button and show loading state
       checkoutBtn.disabled = true;
       const originalText = checkoutBtn.textContent;
-      checkoutBtn.textContent = 'Processing...';
+      if (window.PRULoader) window.PRULoader.start(checkoutBtn); else checkoutBtn.textContent = 'Processing...';
 
       try {
         // Remove all delivery products from cart
@@ -971,6 +976,7 @@
         console.error('Checkout error:', error);
         setDeliverySelectionError('Unable to proceed to checkout. Please try again.');
         checkoutBtn.disabled = false;
+        if (window.PRULoader) window.PRULoader.stop(checkoutBtn);
         checkoutBtn.textContent = originalText;
       }
     });

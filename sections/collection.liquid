@@ -866,7 +866,7 @@
             const nextUrl = btn.getAttribute('data-next-url');
             if (!nextUrl) return;
 
-            btn.innerText = 'Loading...';
+            if (window.PRULoader) window.PRULoader.start(btn); else btn.innerText = 'Loading...';
 
             try {
                 const response = await fetch(nextUrl);
@@ -887,6 +887,7 @@
                 // Re-apply active filters + sort to the newly loaded puppies
                 applyFilters(false);
 
+                if (window.PRULoader) window.PRULoader.stop(btn);
                 // Update next button
                 const freshBtn = htmlDoc.querySelector('.load-more-btn');
 
@@ -895,10 +896,12 @@
                     btn.innerText = 'Load More Puppies';
                 } else {
                     btn.setAttribute('data-next-url', '');
+                    btn.innerText = 'Load More Puppies';
                 }
                 applyLocalPagination();
             } catch (error) {
                 console.error('Load more failed:', error);
+                if (window.PRULoader) window.PRULoader.stop(btn);
                 btn.innerText = 'Error';
             }
         });

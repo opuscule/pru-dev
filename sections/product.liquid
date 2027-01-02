@@ -1119,7 +1119,7 @@
                 
                 try {
                     submitBtn.disabled = true;
-                    submitBtn.textContent = 'Sending...';
+                    if (window.PRULoader) window.PRULoader.start(submitBtn); else submitBtn.textContent = 'Sending...';
                     
                     const response = await fetch(askForm.action, {
                         method: 'POST',
@@ -1145,6 +1145,7 @@
                 } catch (error) {
                     console.error('Form submission error:', error);
                     submitBtn.disabled = false;
+                    if (window.PRULoader) window.PRULoader.stop(submitBtn);
                     submitBtn.textContent = originalText;
                     alert('There was an error sending your message. Please try again or contact us directly.');
                 }

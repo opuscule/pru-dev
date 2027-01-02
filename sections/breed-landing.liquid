@@ -455,12 +455,15 @@
                 const formData = new FormData(form);
 
                 // Submit the form via fetch
+                const busyButton = form.querySelector('[type="submit"]');
+                if (window.PRULoader && busyButton) window.PRULoader.start(busyButton);
                 fetch(form.action, {
                     method: 'POST',
                     body: formData,
                     mode: 'no-cors', // Zoho forms require no-cors mode
                 })
                     .then(function () {
+                        if (window.PRULoader && busyButton) window.PRULoader.stop(busyButton);
                         // Hide form and show success message
                         formWrapper.style.display = 'none';
                         successMessage.classList.remove('hidden');
@@ -469,6 +472,7 @@
                         successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     })
                     .catch(function (error) {
+                        if (window.PRULoader && busyButton) window.PRULoader.stop(busyButton);
                         console.error('Form submission error:', error);
                         // Still show success message even on error due to no-cors mode
                         formWrapper.style.display = 'none';

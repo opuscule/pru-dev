@@ -234,6 +234,133 @@
                 }
             })()
         </script>
+<script id="pru-paw-loader-script">
+(function () {
+  if (window.PRULoader) return;
+  var messages = [
+    "Fetching your new best friend…",
+    "Wagging our way there…",
+    "Rounding up the puppies…",
+    "Sniffing out the cutest pups…",
+    "Almost there, tails are wagging…"
+  ];
+  var active = [];
+  var motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  function pick(previous) {
+    if (previous < 0) return Math.floor(Math.random() * messages.length);
+    var next = Math.floor(Math.random() * (messages.length - 1));
+    return next >= previous ? next + 1 : next;
+  }
+
+  function start(host, options) {
+    if (!host) return null;
+    options = options || {};
+    for (var i = 0; i < active.length; i++) {
+      if (active[i].host === host) return active[i].loader;
+    }
+    var loader = document.createElement('span');
+    loader.className = 'pru-paw-loader' + (options.after ? ' pru-paw-loader--block' : '');
+    loader.setAttribute('role', 'status');
+    loader.setAttribute('aria-live', 'polite');
+    var icon = document.createElement('span');
+    icon.className = 'pru-paw-loader__icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="16" rx="5.2" ry="4.3"/><ellipse cx="5.5" cy="10.5" rx="2.3" ry="3" transform="rotate(-25 5.5 10.5)"/><ellipse cx="9.5" cy="6.8" rx="2.3" ry="3" transform="rotate(-8 9.5 6.8)"/><ellipse cx="14.5" cy="6.8" rx="2.3" ry="3" transform="rotate(8 14.5 6.8)"/><ellipse cx="18.5" cy="10.5" rx="2.3" ry="3" transform="rotate(25 18.5 10.5)"/></svg>';
+    var label = document.createElement('span');
+    label.className = 'pru-paw-loader__text';
+    loader.appendChild(icon);
+    loader.appendChild(label);
+
+    var index = pick(-1);
+    label.textContent = messages[index];
+    var state = {
+      host: host, loader: loader, after: !!options.after,
+      children: Array.prototype.slice.call(host.childNodes),
+      busy: host.getAttribute('aria-busy'), timer: null
+    };
+    if (options.after) {
+      host.insertAdjacentElement('afterend', loader);
+    } else {
+      host.replaceChildren(loader);
+      if (host.tagName === 'BUTTON') host.classList.add('pru-paw-loading');
+    }
+    host.setAttribute('aria-busy', 'true');
+
+    function rotate() {
+      if (!loader.isConnected) {
+        stop(host, true);
+        return;
+      }
+      index = pick(index);
+      label.textContent = messages[index];
+    }
+    if (!motion || !motion.matches) state.timer = window.setInterval(rotate, 2200);
+    active.push(state);
+    return loader;
+  }
+
+  function stop(host, detachedOnly) {
+    if (!host) return;
+    for (var i = active.length - 1; i >= 0; i--) {
+      var state = active[i];
+      if (state.host !== host) continue;
+      if (state.timer) window.clearInterval(state.timer);
+      if (state.after) {
+        state.loader.remove();
+      } else if (!detachedOnly && state.loader.parentNode === host) {
+        host.replaceChildren.apply(host, state.children);
+      }
+      host.classList.remove('pru-paw-loading');
+      if (state.busy === null) host.removeAttribute('aria-busy');
+      else host.setAttribute('aria-busy', state.busy);
+      active.splice(i, 1);
+    }
+  }
+
+  window.PRULoader = { start: start, stop: stop };
+
+  function button(form, submitter) {
+    return submitter || form.querySelector('button[type="submit"], input[type="submit"], button:not([type])');
+  }
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.matches) return;
+    if (form.matches('#pru-quick-finder, form.pru-search-form')) {
+      if (form.matches('form.pru-search-form') && e.defaultPrevented) return;
+      start(form, { after: true });
+    } else if (form.matches('#contact-form')) {
+      if (!e.defaultPrevented) start(button(form, e.submitter));
+    }
+  });
+
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) active.slice().forEach(function (state) { stop(state.host); });
+  });
+
+  function init() {
+    document.querySelectorAll('[data-pru-paw-initial]').forEach(function (el) {
+      var loader = document.createElement('span');
+      start(el);
+      loader = null;
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  if (motion) {
+    var onChange = function (e) {
+      if (!e.matches) return;
+      active.forEach(function (state) {
+        if (state.timer) window.clearInterval(state.timer);
+        state.timer = null;
+      });
+    };
+    if (motion.addEventListener) motion.addEventListener('change', onChange);
+  }
+})();
+</script>
     </head>
 
     <body>

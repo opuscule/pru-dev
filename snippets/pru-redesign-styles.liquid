@@ -3825,4 +3825,75 @@ a.pru-puppy-card-link > .pru-puppy-card {
   #footer .pru-footer__legal { gap: 0 1.15rem; }
   #footer .pru-footer__legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; box-sizing: border-box; font-size: .9375rem; line-height: 1.35; }
 }
+/* Shared puppy loading indicator */
+.pru-paw-loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: #204462;
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  vertical-align: middle;
+}
+.pru-paw-loader__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  color: #2B5F88;
+}
+.pru-paw-loader__icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: #2B5F88;
+  stroke: none;
+  animation: pru-paw-pulse 1.2s ease-in-out infinite;
+}
+.pru-paw-loader--block {
+  display: flex;
+  width: 100%;
+  margin: 12px auto;
+}
+.pru-paw-loader--inline-action {
+  width: 100%;
+  grid-column: 1 / -1;
+  flex: 0 0 100%;
+}
+html body button.pru-paw-loading,
+html body button.pru-paw-loading:hover,
+html body button.pru-paw-loading:focus,
+html body button.pru-paw-loading:focus-visible {
+  background: #E6F0F7 !important;
+  background-color: #E6F0F7 !important;
+  border-color: #E2DAC8 !important;
+  color: #204462 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  cursor: progress;
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+@keyframes pru-paw-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(.88); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pru-paw-loader__icon svg { animation: none; transform: none; opacity: 1; }
+  html body button.pru-paw-loading { transition: none !important; }
+}
 </style>
