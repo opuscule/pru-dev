@@ -317,6 +317,59 @@
 .pru-au .pru-au-story {
   box-shadow: inset 0 3px 0 #2B5F88;
 }
+.pru-au .pru-au-story {
+  position: relative;
+  padding: 0;
+  gap: 0;
+  align-items: stretch;
+  overflow: hidden;
+}
+.pru-au .pru-au-story::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #2B5F88;
+  pointer-events: none;
+  z-index: 1;
+}
+.pru-au .pru-au-story .pru-au-story__text {
+  align-self: center;
+  padding: 36px 40px;
+}
+.pru-au .pru-au-story__photo {
+  align-self: stretch;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.pru-au .pru-au-story__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+@media (max-width: 899px) {
+  .pru-au .pru-au-story__photo {
+    order: -1;
+  }
+}
+@media (min-width: 750px) and (max-width: 899px) {
+  .pru-au .pru-au-story .pru-au-story__text {
+    padding: 32px 32px 28px;
+  }
+}
+@media (max-width: 749px) {
+  .pru-au .pru-au-story .pru-au-story__text {
+    padding: 24px 18px;
+    align-self: stretch;
+  }
+}
 {% endstylesheet %}
 
 {% schema %}
